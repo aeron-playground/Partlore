@@ -199,6 +199,18 @@ class PackReaderSearchTest {
     }
 
     @Test
+    fun aUnitSignInAGotchaIsFound() {
+        val hits = search("10KΩ") {
+            boards()
+            edit("parts/makera/alpha-board/gotchas.yaml") {
+                it.replace("title: GPIO0 must be high at reset", "title: Add a 10 kΩ pull-up")
+                    .replace("Pulling it low", "A 10kΩ resistor stops it. Pulling it low")
+            }
+        }
+        assertEquals(listOf("Add a 10 kΩ pull-up"), hits.gotchas.map { it.title })
+    }
+
+    @Test
     fun aGotchaNeedsAWordOfItsOwn() {
         assertEquals(emptyList<String>(), search("alpha").gotchas.map { it.id })
     }

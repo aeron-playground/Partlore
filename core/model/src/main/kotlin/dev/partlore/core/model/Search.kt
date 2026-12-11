@@ -16,7 +16,9 @@ data class SearchQuery(val words: List<String>) {
         fun parse(text: String): SearchQuery {
             val words = mutableListOf<String>()
             text.split(SEPARATORS).filter { it.isNotEmpty() }.forEach { raw ->
-                val word = raw.lowercase()
+                // SQLite's LIKE ignores case for A to Z only: an Ω lowered to ω would stop matching.
+                // ponytail: the packer lowers pin names fully; same result while they are ASCII (all are today).
+                val word = raw.map { if (it in 'A'..'Z') it.lowercaseChar() else it }.joinToString("")
                 val previous = words.lastOrNull()
                 when {
                     !isNumber(word) -> words += word

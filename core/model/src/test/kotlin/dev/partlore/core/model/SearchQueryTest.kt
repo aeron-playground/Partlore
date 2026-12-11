@@ -11,6 +11,12 @@ class SearchQueryTest {
         assertEquals(listOf("esp32", "devkitc"), words("  ESP32 \t DevKitC "))
     }
 
+    // SQLite's LIKE ignores case for A to Z only, so lowering Ω to ω would stop it matching a text with Ω.
+    @Test
+    fun onlyLatinLettersAreLowered() {
+        assertEquals(listOf("10kΩ"), words("10KΩ"))
+    }
+
     @Test
     fun nothingTypedMeansNoWords() {
         assertEquals(emptyList<String>(), words(""))
