@@ -187,14 +187,13 @@ internal class SearchQueries(private val db: SQLiteConnection) {
     }
 
     private data class PartRow(val id: String, val name: String, val manufacturer: String, val kind: String) {
-        /** 0: the whole name. 1: the start of the name. 2: every word in the name. 3: only the maker or an alias. */
-        fun rank(phrase: String, words: List<String>): Int {
+        fun rank(phrase: String, words: List<String>): NameMatch {
             val lower = name.lowercase()
             return when {
-                lower == phrase -> 0
-                lower.startsWith(phrase) -> 1
-                words.all { it in lower } -> 2
-                else -> 3
+                lower == phrase -> NameMatch.Whole
+                lower.startsWith(phrase) -> NameMatch.Start
+                words.all { it in lower } -> NameMatch.EveryWord
+                else -> NameMatch.MakerOrAlias
             }
         }
 
@@ -204,6 +203,9 @@ internal class SearchQueries(private val db: SQLiteConnection) {
             return aliases.firstOrNull { alias -> unexplained.any { it in alias.lowercase() } }
         }
     }
+
+    /** How a part's name matches the words, best first: lists sort by this order. */
+    private enum class NameMatch { Whole, Start, EveryWord, MakerOrAlias }
 
     private data class PinRow(val partId: String, val pinId: String, val label: String, val exact: Boolean)
 

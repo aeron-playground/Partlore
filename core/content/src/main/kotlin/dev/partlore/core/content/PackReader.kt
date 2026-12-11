@@ -75,9 +75,6 @@ class PackReader private constructor(private val db: SQLiteConnection) : AutoClo
         }
             .toMap()
 
-    private fun tile(row: CategoryRow, all: List<CategoryRow>, counts: Map<String, Int>) =
-        CategoryTile(row.id, row.name, subtree(row.id, all).sumOf { counts[it] ?: 0 })
-
     /**
      * Part cards matching [where] (SQL over the `part` table), A–Z, with tags and the level of their
      * least checked file.
@@ -135,6 +132,9 @@ class PackReader private constructor(private val db: SQLiteConnection) : AutoClo
             listOf(id) +
                 all.filter { it.parentId == id }.flatMap { subtree(it.id, all, seen) }
         }
+
+        private fun tile(row: CategoryRow, all: List<CategoryRow>, counts: Map<String, Int>) =
+            CategoryTile(row.id, row.name, subtree(row.id, all).sumOf { counts[it] ?: 0 })
 
         /** Opens [file] read-only and checks that this app understands its format. */
         fun open(file: File): ContentResult<PackReader> {
