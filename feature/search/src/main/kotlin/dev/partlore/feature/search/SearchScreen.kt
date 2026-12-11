@@ -109,6 +109,7 @@ private fun NothingFound(query: String, modifier: Modifier = Modifier) {
         icon = PlIcons.Search,
         actionLabel = stringResource(R.string.search_request),
         onAction = { openLink(REQUEST_URL) },
+        announce = true,
     )
 }
 
