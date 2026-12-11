@@ -31,10 +31,8 @@ import dev.partlore.core.designsystem.components.rememberLinkOpener
 import dev.partlore.core.designsystem.theme.PartloreTheme
 import dev.partlore.core.model.ContentProblem
 import dev.partlore.core.model.ContentResult
+import dev.partlore.core.model.SearchQuery
 import org.koin.compose.viewmodel.koinViewModel
-
-// RealSearchTest proves each of these finds something in the real content.
-internal val SEARCH_SUGGESTIONS = listOf("esp32 gpio 34", "uno d4", "boot mode")
 
 private const val REQUEST_URL = "https://github.com/aeron-playground/Partlore/issues/new/choose"
 
@@ -98,7 +96,7 @@ fun SearchScreen(
 private fun Suggestions(onPick: (String) -> Unit, modifier: Modifier = Modifier) {
     Column(modifier.padding(top = PartloreTheme.spacing.space8)) {
         SectionTitle(R.string.search_try)
-        SEARCH_SUGGESTIONS.forEach { PlResultRow(AnnotatedString(it), detail = null, onClick = { onPick(it) }) }
+        SearchQuery.SUGGESTIONS.forEach { PlResultRow(AnnotatedString(it), detail = null, onClick = { onPick(it) }) }
     }
 }
 
@@ -111,6 +109,7 @@ private fun NothingFound(query: String, modifier: Modifier = Modifier) {
         icon = PlIcons.Search,
         actionLabel = stringResource(R.string.search_request),
         onAction = { openLink(REQUEST_URL) },
+        announce = true,
     )
 }
 

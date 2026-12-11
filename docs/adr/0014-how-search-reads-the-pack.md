@@ -46,5 +46,7 @@ must never look like a part or pin that doesn't exist.
   would need them in the index.
 - Rare words in the very last parts of a big maker can be cut by the 100-part limit. The screen says
   there is more.
+- Past 30 exact pin hits, the list is cut by part id and then sorted by name, so it can skip a board.
+  The screen says there is more. Cutting by name would sort every hit: 0.2 to 13.6 ms per word.
 - I²C addresses, glossary terms and tools join the results when that content exists. The speed test
   covers the slow shapes on a 5,000-part pack.

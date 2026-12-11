@@ -6,6 +6,9 @@ data class SearchQuery(val words: List<String>) {
         /** Prefixes of pin names: "gpio 34" means the pin GPIO34, and a plain 34 can mean any of them. */
         val PIN_PREFIXES: List<String> = listOf("gpio", "gp", "io", "d", "a")
 
+        /** Offered when the box is empty. RealSearchTest proves each finds something in the real content. */
+        val SUGGESTIONS: List<String> = listOf("esp32 gpio 34", "uno d4", "boot mode")
+
         private const val PIN_WORD = "pin"
 
         // Habits from web search. They name nothing, so a search that needs every word would fail.

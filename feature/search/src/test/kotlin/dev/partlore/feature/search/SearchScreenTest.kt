@@ -7,6 +7,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
@@ -192,6 +195,14 @@ class SearchScreenTest {
         compose.onNodeWithText("Nothing found for “gpio”.").assertExists()
         compose.onNodeWithText("Request this part").performClick()
         assertEquals(listOf("https://github.com/aeron-playground/Partlore/issues/new/choose"), links)
+    }
+
+    // Someone typing with TalkBack hears it, without losing what was being read.
+    @Test
+    fun nothingFoundIsReadOutPolitely() {
+        show(found(SearchResults()))
+        compose.onNodeWithText("Nothing found for “gpio”.")
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
     }
 
     @Test
