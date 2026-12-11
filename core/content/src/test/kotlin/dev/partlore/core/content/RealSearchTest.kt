@@ -32,6 +32,13 @@ class RealSearchTest {
     }
 
     @Test
+    fun wordsPeopleAddFromWebSearchStillFindThePin() {
+        assertPin("uno pin d4", "arduino/uno-r3", "d4")
+        assertPin("esp32 pin gpio 34", "espressif/esp32-devkitc-v4-wroom-32e", "gpio34")
+        assertTrue(search("esp32 pinout").parts.any { it.id == "espressif/esp32-devkitc-v4-wroom-32e" })
+    }
+
+    @Test
     fun theAppsSuggestionsAllFindSomething() {
         SEARCH_SUGGESTIONS_IN_THE_APP.forEach { assertTrue("\"$it\" finds nothing", !search(it).isEmpty) }
     }

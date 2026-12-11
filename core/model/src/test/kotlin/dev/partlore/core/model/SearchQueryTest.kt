@@ -48,6 +48,22 @@ class SearchQueryTest {
     }
 
     @Test
+    fun theWordPinBeforeAPinNameIsDropped() {
+        assertEquals(listOf("uno", "d4"), words("uno pin d4"))
+        assertEquals(listOf("esp32", "gpio34"), words("esp32 pin gpio 34"))
+        assertEquals(listOf("esp32", "gpio34"), words("esp32 Pin GPIO34"))
+    }
+
+    // "esp32 pinout" must find the ESP32, not say there is no such part.
+    @Test
+    fun pinoutAndPinsAreDroppedWhenOtherWordsRemain() {
+        assertEquals(listOf("esp32"), words("esp32 pinout"))
+        assertEquals(listOf("uno"), words("uno pinouts"))
+        assertEquals(listOf("boot"), words("boot pins"))
+        assertEquals(listOf("pinout"), words("pinout"))
+    }
+
+    @Test
     fun controlCharactersAndOtherSpacesSplitWords() {
         assertEquals(listOf("a", "b", "c", "d"), words("a\u0000b\nc d"))
     }

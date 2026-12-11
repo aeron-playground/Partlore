@@ -8,6 +8,11 @@ data class SearchQuery(val words: List<String>) {
 
         private const val PIN_WORD = "pin"
 
+        // Words people bring from web searches. They name no part, pin or gotcha, so a search that
+        // needs every word would find nothing. "pin" alone can be a real word ("pin header").
+        private val FILLER = setOf("pins", "pinout", "pinouts")
+        private val PIN_NAME = Regex("(${PIN_PREFIXES.joinToString("|")})?[0-9]+")
+
         // A paste can be any size; every word costs a few more checks in each query.
         private const val MAX_WORDS = 6
         private const val MAX_WORD_LENGTH = 64
@@ -17,17 +22,19 @@ data class SearchQuery(val words: List<String>) {
             val words = mutableListOf<String>()
             text.split(SEPARATORS).filter { it.isNotEmpty() }.forEach { raw ->
                 // SQLite's LIKE ignores case for A to Z only: an Ω lowered to ω would stop matching.
-                // ponytail: the packer lowers pin names fully; same result while they are ASCII (all are today).
+                // The packer lowers pin names fully; same result while they are ASCII, as all are today.
                 val word = raw.map { if (it in 'A'..'Z') it.lowercaseChar() else it }.joinToString("")
                 val previous = words.lastOrNull()
-                when {
-                    !isNumber(word) -> words += word
-                    previous == PIN_WORD -> words[words.lastIndex] = word
-                    previous in PIN_PREFIXES -> words[words.lastIndex] = previous + word
-                    else -> words += word
-                }
+                // "gpio 34" is the pin GPIO34.
+                val pinNumber = isNumber(word) && previous in PIN_PREFIXES
+                if (pinNumber) words[words.lastIndex] = previous + word else words += word
             }
-            return SearchQuery(words.take(MAX_WORDS).map { it.take(MAX_WORD_LENGTH) })
+            // "pin" before a pin name is filler too: "uno pin d4", "esp32 pin 34".
+            val named = words.filterIndexed { i, word ->
+                !(word == PIN_WORD && words.getOrNull(i + 1)?.matches(PIN_NAME) == true)
+            }
+            val kept = named.filterNot { it in FILLER }.ifEmpty { named }
+            return SearchQuery(kept.take(MAX_WORDS).map { it.take(MAX_WORD_LENGTH) })
         }
 
         fun isNumber(word: String): Boolean = word.isNotEmpty() && word.all { it in '0'..'9' }

@@ -30,7 +30,9 @@ Search splits the text into words, then asks for each group in the way that stay
 - **Gotchas:** every word is in the gotcha or names its part, and at least one is in the gotcha.
   Danger comes first.
 
-"gpio 34" joins into `gpio34`, because people type both. Words are quoted for FTS5 and escaped for
+"gpio 34" joins into `gpio34`, because people type both. Words people bring from web searches are
+dropped when other words remain: "pins", "pinout", and "pin" before a pin name. So "uno pin d4" and
+"esp32 pinout" find what they ask for, while "pin header" stays two words. Words are quoted for FTS5 and escaped for
 `LIKE`, so `"`, `*` and `%` are ordinary letters. A long paste is cut to 6 words of 64 letters.
 
 Each list stops at 30 results. When something was cut the screen says so, because a missing result
