@@ -8,14 +8,17 @@ class ShellNav(
     val openCategory: (id: String) -> Unit,
     val openPart: (id: String) -> Unit,
     val openSearch: () -> Unit,
-    val openPinout: (partId: String) -> Unit,
+    /** Opens the pinout, with [pinId] selected when given. */
+    val openPinout: (partId: String, pinId: String?) -> Unit,
+    val openGotchas: (partId: String) -> Unit,
 )
 
 /** The pages the shell shows. The app passes the real routes; tests pass stand-ins. */
 class ShellScreens(
     val library: @Composable (nav: ShellNav) -> Unit,
     val category: @Composable (id: String, nav: ShellNav) -> Unit,
-    val part: @Composable (id: String, nav: ShellNav) -> Unit,
-    val pinout: @Composable (partId: String, nav: ShellNav) -> Unit,
+    val part: @Composable (id: String, openGotchas: Boolean, nav: ShellNav) -> Unit,
+    val pinout: @Composable (partId: String, pinId: String?, nav: ShellNav) -> Unit,
+    val search: @Composable (nav: ShellNav) -> Unit,
     val settings: @Composable (nav: ShellNav) -> Unit,
 )

@@ -8,6 +8,7 @@ import dev.partlore.feature.library.libraryModule
 import dev.partlore.feature.onboarding.onboardingModule
 import dev.partlore.feature.part.partModule
 import dev.partlore.feature.pinout.pinoutModule
+import dev.partlore.feature.search.searchModule
 import dev.partlore.feature.settings.settingsModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.viewModelOf
@@ -38,5 +39,6 @@ val appModules =
         libraryModule,
         partModule,
         pinoutModule,
+        searchModule,
         appModule,
     )

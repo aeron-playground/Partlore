@@ -8,8 +8,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import dev.partlore.core.designsystem.components.PlCategoryTile
 import dev.partlore.core.designsystem.components.PlDangerBanner
 import dev.partlore.core.designsystem.components.PlErrorState
@@ -17,11 +21,14 @@ import dev.partlore.core.designsystem.components.PlGlanceGrid
 import dev.partlore.core.designsystem.components.PlGlanceItem
 import dev.partlore.core.designsystem.components.PlGotchaCard
 import dev.partlore.core.designsystem.components.PlPartCard
+import dev.partlore.core.designsystem.components.PlResultRow
 import dev.partlore.core.designsystem.components.PlSearchField
+import dev.partlore.core.designsystem.components.PlSearchInput
 import dev.partlore.core.designsystem.components.PlSectionChips
 import dev.partlore.core.designsystem.components.PlSpecRow
 import dev.partlore.core.designsystem.components.PlSpecTable
 import dev.partlore.core.designsystem.components.PlStatusBadge
+import dev.partlore.core.designsystem.components.plMatchStyle
 import dev.partlore.core.designsystem.theme.PartloreTheme
 import dev.partlore.core.model.ContentProblem
 import dev.partlore.core.model.ContentResult
@@ -47,7 +54,23 @@ fun ContentCatalog(modifier: Modifier = Modifier) {
 private fun ListSamples(modifier: Modifier = Modifier) {
     val spacing = PartloreTheme.spacing
     Column(modifier, verticalArrangement = Arrangement.spacedBy(spacing.space12)) {
-        PlSearchField("Search parts, pins, I²C addresses…", onClick = {})
+        PlSearchField("Search parts, pins, gotchas…", onClick = {})
+        PlSearchInput(rememberTextFieldState(), "Search parts, pins, gotchas…")
+        PlSearchInput(rememberTextFieldState("esp32 gpio 34"), "Search parts, pins, gotchas…")
+        PlResultRow(
+            title =
+            buildAnnotatedString {
+                withStyle(plMatchStyle()) { append("GPIO34") }
+            },
+            detail = "Example DevBoard V1 · IO34",
+            onClick = {},
+        )
+        PlResultRow(
+            title = AnnotatedString("Example Classic Board"),
+            detail = "Example Maker",
+            onClick = {},
+            badge = { PlStatusBadge(VerificationLevel.Imported) },
+        )
         // Badges wrap to the next line instead of squeezing the last one.
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(spacing.space8),

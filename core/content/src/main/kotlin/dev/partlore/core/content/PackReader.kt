@@ -11,6 +11,7 @@ import dev.partlore.core.model.LibraryHome
 import dev.partlore.core.model.PartCard
 import dev.partlore.core.model.PartPage
 import dev.partlore.core.model.Pinout
+import dev.partlore.core.model.SearchResults
 import dev.partlore.core.model.Tag
 import dev.partlore.core.model.VerificationLevel
 import dev.partlore.core.packformat.PackFormat
@@ -56,6 +57,8 @@ class PackReader private constructor(private val db: SQLiteConnection) : AutoClo
 
     fun pinout(partId: String): Pinout? = PartQueries(db).pinout(partId, meta("pack_version").orEmpty())
 
+    fun search(text: String): SearchResults = SearchQueries(db).search(text)
+
     override fun close() = db.close()
 
     private fun meta(key: String): String? = db.query("SELECT value FROM meta WHERE key = ?", listOf(key)) {
@@ -71,9 +74,6 @@ class PackReader private constructor(private val db: SQLiteConnection) : AutoClo
             it.text() to it.int()
         }
             .toMap()
-
-    private fun tile(row: CategoryRow, all: List<CategoryRow>, counts: Map<String, Int>) =
-        CategoryTile(row.id, row.name, subtree(row.id, all).sumOf { counts[it] ?: 0 })
 
     /**
      * Part cards matching [where] (SQL over the `part` table), A–Z, with tags and the level of their
@@ -132,6 +132,9 @@ class PackReader private constructor(private val db: SQLiteConnection) : AutoClo
             listOf(id) +
                 all.filter { it.parentId == id }.flatMap { subtree(it.id, all, seen) }
         }
+
+        private fun tile(row: CategoryRow, all: List<CategoryRow>, counts: Map<String, Int>) =
+            CategoryTile(row.id, row.name, subtree(row.id, all).sumOf { counts[it] ?: 0 })
 
         /** Opens [file] read-only and checks that this app understands its format. */
         fun open(file: File): ContentResult<PackReader> {

@@ -50,9 +50,9 @@ fun PartloreShell(screens: ShellScreens, modifier: Modifier = Modifier, tabs: Ta
         entryProvider<NavKey> {
             entry<LibraryHomeKey> { screens.library(nav) }
             entry<CategoryKey> { key -> screens.category(key.id, nav) }
-            entry<PartKey> { key -> screens.part(key.id, nav) }
-            entry<PinoutKey> { key -> screens.pinout(key.partId, nav) }
-            entry<SearchHomeKey> { SearchHomeScreen() }
+            entry<PartKey> { key -> screens.part(key.id, key.gotchas, nav) }
+            entry<PinoutKey> { key -> screens.pinout(key.partId, key.pinId, nav) }
+            entry<SearchHomeKey> { screens.search(nav) }
             entry<ToolsHomeKey> { ToolsHomeScreen() }
             entry<BenchHomeKey> { BenchHomeScreen(onOpenSettings = { tabs.navigate(SettingsKey) }) }
             entry<SettingsKey> { screens.settings(nav) }
@@ -99,7 +99,8 @@ private fun rememberShellNav(tabs: TabsState): ShellNav = remember(tabs) {
         openCategory = { tabs.navigate(CategoryKey(it)) },
         openPart = { tabs.navigate(PartKey(it)) },
         openSearch = { tabs.select(Tab.Search) },
-        openPinout = { tabs.navigate(PinoutKey(it)) },
+        openPinout = { part, pin -> tabs.navigate(PinoutKey(part, pin)) },
+        openGotchas = { tabs.navigate(PartKey(it, gotchas = true)) },
     )
 }
 
