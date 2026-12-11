@@ -40,8 +40,8 @@ internal fun Results(
     val shown = state.shown
     val words = state.words
     val (exactPins, otherPins) = found.pins.partition { it.exact }
-    // New words start at the top, where the best match is. Back from a result keeps the place.
-    val list = rememberSaveable(words, saver = LazyListState.Saver) { LazyListState() }
+    // New words start at the top, where the best match is.
+    val list = rememberSaveable(words, saver = LazyListState.Saver) { LazyListState() } // Back keeps the place.
     LazyColumn(
         modifier.fillMaxSize().imePadding(),
         state = list,

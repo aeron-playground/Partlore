@@ -9,7 +9,7 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
 
-// What a person gets from the real content in a release pack, so the app's suggestions never lead nowhere.
+// Searches on the real content in a release pack, as a person gets them.
 class RealSearchTest {
     private fun search(text: String) = openPack(pack).use { it.search(text) }
 

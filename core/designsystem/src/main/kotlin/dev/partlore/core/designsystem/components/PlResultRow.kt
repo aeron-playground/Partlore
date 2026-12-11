@@ -16,17 +16,14 @@ import androidx.compose.ui.text.font.FontWeight
 import dev.partlore.core.designsystem.theme.PartloreLayout
 import dev.partlore.core.designsystem.theme.PartloreTheme
 
-/** How a list picks out the letters that matched: heavier as well as coloured, so colour is never the only sign. */
+/** Matched letters are heavier as well as coloured, so colour is never the only sign. */
 @Composable
 fun plMatchStyle(): SpanStyle = SpanStyle(fontWeight = FontWeight.SemiBold, color = PartloreTheme.colors.primary)
 
-/**
- * One result in a list: a title that can pick out the matching letters, a line under it, and an
- * optional badge below that, where a long badge still fits at 200 % text. The whole row is one button.
- */
+/** One result in a list, all one button: a title, a detail line and an optional badge. */
 @Composable
 fun PlResultRow(
-    title: AnnotatedString,
+    title: AnnotatedString, // Can pick out the matched letters.
     detail: String?,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -44,6 +41,6 @@ fun PlResultRow(
     ) {
         Text(title, style = PartloreTheme.typography.bodyL, color = colors.textPrimary)
         if (detail != null) Text(detail, style = PartloreTheme.typography.caption, color = colors.textSecondary)
-        badge?.invoke()
+        badge?.invoke() // Under the text, so a long badge still fits at 200 % text.
     }
 }

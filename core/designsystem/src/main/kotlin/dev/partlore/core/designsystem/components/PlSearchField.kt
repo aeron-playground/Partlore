@@ -63,10 +63,7 @@ fun PlSearchField(hint: String, onClick: () -> Unit, modifier: Modifier = Modifi
     }
 }
 
-/**
- * The search box you type in. The text lives in [state], so typing never waits for results. The
- * keyboard's search key only closes the keyboard: results already follow every letter.
- */
+/** The search box you type in: the text lives in [state], so typing never waits for results. */
 @Composable
 fun PlSearchInput(
     state: TextFieldState,
@@ -95,7 +92,7 @@ fun PlSearchInput(
             autoCorrectEnabled = false,
             imeAction = ImeAction.Search,
         ),
-        onKeyboardAction = { focus.clearFocus() },
+        onKeyboardAction = { focus.clearFocus() }, // Only hides the keyboard: results follow every letter.
         cursorBrush = SolidColor(colors.primary),
         decorator = { field ->
             Row(
@@ -124,17 +121,17 @@ fun PlSearchInput(
     )
 }
 
-// A search reads at most 6 words of 64 letters. A long paste is cut here, so it isn't read again on every
-// letter. Cut, not refused: Compose's maxLength drops the whole paste, which looks like nothing happened.
+// Just over 6 words of 64 letters, the most a search reads.
 private const val MAX_SEARCH_LENGTH = 400
 
+// Cuts a longer paste so typing stays fast. Compose's maxLength would drop it whole.
 private object CutLongPaste : InputTransformation {
     override fun TextFieldBuffer.transformInput() {
         if (length > MAX_SEARCH_LENGTH) delete(MAX_SEARCH_LENGTH, length)
     }
 }
 
-// In the Bench theme the sunken fill is almost the page colour; the outline keeps the box visible.
+// The outline keeps the box visible in Bench, where the fill is almost the page colour.
 private fun Modifier.searchBox(fill: Color, outline: Color, shape: Shape): Modifier = this
     .heightIn(min = PartloreLayout.touchTarget)
     .clip(shape)

@@ -117,7 +117,7 @@ class PackReaderSearchTest {
     @Test
     fun aPlainNumberIsAPinNumber() {
         openPack(buildPack(tmp) { boards() }).use { reader ->
-            // gpio1 is the Arduino pin "1", and GPIO1 and D1 too; it still shows once.
+            // gpio1 matches as the Arduino pin "1", as GPIO1 and as D1, but shows once.
             assertEquals(listOf("makera/alpha-board:gpio1"), reader.search("alpha 1").pinKeys())
             assertEquals(listOf("makera/alpha-board:gpio0"), reader.search("alpha pin 0").pinKeys())
         }

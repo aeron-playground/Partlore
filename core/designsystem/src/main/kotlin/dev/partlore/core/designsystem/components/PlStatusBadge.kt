@@ -32,7 +32,7 @@ fun PlStatusBadge(level: VerificationLevel, modifier: Modifier = Modifier, onCli
             .clip(PartloreTheme.shapes.sm)
             .background(look.background)
             .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
-            // No merge of its own: the glyph says nothing, and a card or row around the badge must read its words.
+            // No merge: the glyph is silent, and a card or row around it must read the words.
             .padding(horizontal = spacing.space8, vertical = spacing.space4),
         horizontalArrangement = Arrangement.spacedBy(spacing.space4),
         verticalAlignment = Alignment.CenterVertically,

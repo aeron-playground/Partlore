@@ -103,7 +103,7 @@ class ContentComponentsTest {
         compose.onNodeWithText("Search parts").assertExists()
     }
 
-    // A huge paste stops at the cap instead of being read again on every letter.
+    // A huge paste is cut to the cap, not dropped.
     @Test
     fun theSearchInputKeepsAPasteShort() {
         val field = TextFieldState()

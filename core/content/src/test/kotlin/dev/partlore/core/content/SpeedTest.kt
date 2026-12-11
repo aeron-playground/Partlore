@@ -65,7 +65,7 @@ class SpeedTest {
         const val RUNS = 21
         const val LIMIT_MS = 20.0
 
-        // The slow shapes: a word on every part, a short word, a pin name on every board, part + pin, no match.
+        // Slow shapes: a word on every part, a short word, a pin on every board, part + pin, no match.
         val SEARCHES =
             listOf("board", "b", "io5", "gpio", "scale io5", "scale gpio", "test zzz", "zzz", "reset low", SIX_WORDS)
 

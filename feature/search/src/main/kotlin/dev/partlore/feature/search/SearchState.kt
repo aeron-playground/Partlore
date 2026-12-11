@@ -6,14 +6,11 @@ import dev.partlore.core.model.SearchResults
 
 enum class SearchFilter { All, Parts, Pins, Gotchas }
 
-/**
- * What the page shows. [result] is null while the box is empty. [query] is what [result] answers, so
- * the letters picked out always match the list, even while a newer search is still running.
- */
+/** What the page shows. */
 data class SearchState(
-    val query: String = "",
+    val query: String = "", // What [result] answers, so highlights match the list while a newer search runs.
     val filter: SearchFilter = SearchFilter.All,
-    val result: ContentResult<SearchResults>? = null,
+    val result: ContentResult<SearchResults>? = null, // Null while the box is empty.
 ) {
     val words: List<String> get() = SearchQuery.parse(query).words
 
@@ -30,7 +27,7 @@ data class SearchState(
             return if (groups.size < 2) emptyList() else listOf(SearchFilter.All) + groups
         }
 
-    /** A filter whose group has no hits in this result shows everything, so a list never looks empty by mistake. */
+    /** A filter whose group has no hits shows everything, so a list never looks empty by mistake. */
     val shown: SearchFilter get() = if (filter in filters) filter else SearchFilter.All
 }
 

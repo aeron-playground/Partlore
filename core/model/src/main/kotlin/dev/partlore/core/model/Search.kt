@@ -8,12 +8,11 @@ data class SearchQuery(val words: List<String>) {
 
         private const val PIN_WORD = "pin"
 
-        // Words people bring from web searches. They name no part, pin or gotcha, so a search that
-        // needs every word would find nothing. "pin" alone can be a real word ("pin header").
+        // Habits from web search. They name nothing, so a search that needs every word would fail.
         private val FILLER = setOf("pins", "pinout", "pinouts")
         private val PIN_NAME = Regex("(${PIN_PREFIXES.joinToString("|")})?[0-9]+")
 
-        // A paste can be any size; every word costs a few more checks in each query.
+        // A paste can be any size, and every word adds checks to each query.
         private const val MAX_WORDS = 6
         private const val MAX_WORD_LENGTH = 64
         private val SEPARATORS = Regex("[\\s\\p{Z}\\p{Cc}]+")
@@ -22,14 +21,13 @@ data class SearchQuery(val words: List<String>) {
             val words = mutableListOf<String>()
             text.split(SEPARATORS).filter { it.isNotEmpty() }.forEach { raw ->
                 // SQLite's LIKE ignores case for A to Z only: an Ω lowered to ω would stop matching.
-                // The packer lowers pin names fully; same result while they are ASCII, as all are today.
                 val word = raw.map { if (it in 'A'..'Z') it.lowercaseChar() else it }.joinToString("")
                 val previous = words.lastOrNull()
                 // "gpio 34" is the pin GPIO34.
                 val pinNumber = isNumber(word) && previous in PIN_PREFIXES
                 if (pinNumber) words[words.lastIndex] = previous + word else words += word
             }
-            // "pin" before a pin name is filler too: "uno pin d4", "esp32 pin 34".
+            // "pin" is filler only before a pin name: "uno pin d4", but not "pin header".
             val named = words.filterIndexed { i, word ->
                 !(word == PIN_WORD && words.getOrNull(i + 1)?.matches(PIN_NAME) == true)
             }
@@ -41,24 +39,24 @@ data class SearchQuery(val words: List<String>) {
     }
 }
 
-/** A part that matches every word. [alias] is the alias that matched, when the name and maker don't explain it. */
+/** A part that matches every word. */
 data class PartHit(
     val id: String,
     val name: String,
     val manufacturer: String,
     val kind: String,
     val level: VerificationLevel,
-    val alias: String?,
+    val alias: String?, // Shown when the name and maker don't explain the match.
 )
 
-/** A pin named by one word. [label] is the name that matched; [exact] means the whole name, not part of it. */
+/** A pin named by one word. */
 data class PinHit(
     val partId: String,
     val partName: String,
     val pinId: String,
-    val label: String,
+    val label: String, // The name that matched.
     val otherNames: List<String>,
-    val exact: Boolean,
+    val exact: Boolean, // The whole name matched, not just part of it.
 )
 
 data class GotchaHit(
@@ -69,12 +67,12 @@ data class GotchaHit(
     val severity: Severity,
 )
 
-/** What one search found. Each list is cut at the same length; [more] says the pack holds more than they show. */
+/** What one search found. Each list is cut at the same length. */
 data class SearchResults(
     val parts: List<PartHit> = emptyList(),
     val pins: List<PinHit> = emptyList(),
     val gotchas: List<GotchaHit> = emptyList(),
-    val more: Boolean = false,
+    val more: Boolean = false, // The pack may hold more than the lists show.
 ) {
     val isEmpty: Boolean get() = parts.isEmpty() && pins.isEmpty() && gotchas.isEmpty()
 }
