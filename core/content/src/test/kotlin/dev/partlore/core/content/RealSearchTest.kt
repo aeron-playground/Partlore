@@ -1,5 +1,6 @@
 package dev.partlore.core.content
 
+import dev.partlore.core.model.SearchQuery
 import dev.partlore.tools.content.ship.Mode
 import dev.partlore.tools.packer.Packer
 import org.junit.Assert.assertEquals
@@ -40,7 +41,7 @@ class RealSearchTest {
 
     @Test
     fun theAppsSuggestionsAllFindSomething() {
-        SEARCH_SUGGESTIONS_IN_THE_APP.forEach { assertTrue("\"$it\" finds nothing", !search(it).isEmpty) }
+        SearchQuery.SUGGESTIONS.forEach { assertTrue("\"$it\" finds nothing", !search(it).isEmpty) }
     }
 
     @Test
@@ -54,9 +55,6 @@ class RealSearchTest {
     }
 
     companion object {
-        // The same words as SEARCH_SUGGESTIONS in feature/search.
-        private val SEARCH_SUGGESTIONS_IN_THE_APP = listOf("esp32 gpio 34", "uno d4", "boot mode")
-
         @get:ClassRule
         @JvmStatic
         val tmp = TemporaryFolder()
