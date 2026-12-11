@@ -9,9 +9,11 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import dev.partlore.core.designsystem.components.PlChip
@@ -38,8 +40,11 @@ internal fun Results(
     val shown = state.shown
     val words = state.words
     val (exactPins, otherPins) = found.pins.partition { it.exact }
+    // New words start at the top, where the best match is. Back from a result keeps the place.
+    val list = rememberSaveable(words, saver = LazyListState.Saver) { LazyListState() }
     LazyColumn(
         modifier.fillMaxSize().imePadding(),
+        state = list,
         contentPadding = PaddingValues(top = spacing.space8, bottom = spacing.space24),
     ) {
         if (state.filters.isNotEmpty()) item(key = "filters") { Filters(state.filters, shown, onFilter) }

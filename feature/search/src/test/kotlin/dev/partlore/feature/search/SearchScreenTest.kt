@@ -2,21 +2,28 @@ package dev.partlore.feature.search
 
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextInput
 import dev.partlore.core.designsystem.theme.PartloreTheme
 import dev.partlore.core.model.ContentProblem
 import dev.partlore.core.model.ContentResult
+import dev.partlore.core.model.PinHit
 import dev.partlore.core.model.SearchResults
 import dev.partlore.core.testing.FakeContentRepository
 import dev.partlore.core.testing.SampleContent
@@ -142,6 +149,21 @@ class SearchScreenTest {
         compose.onNodeWithText(PART).assertDoesNotExist()
         compose.onNodeWithText("Keep GPIO0 high at boot").assertDoesNotExist()
         compose.onAllNodesWithText("Pins")[0].assertIsSelected()
+    }
+
+    // Typing more must show the new best match, not keep the place in the old list.
+    @Test
+    fun newResultsStartAtTheTop() {
+        val board = SampleContent.devBoard
+        val pins = (1..100).map { PinHit(board.id, board.name, "io$it", "GPIO$it", emptyList(), exact = false) }
+        val exact = PinHit(board.id, board.name, "io99", "GPIO99", emptyList(), exact = true)
+        var state by mutableStateOf(SearchState("gpio", result = ContentResult.Ok(SearchResults(pins = pins))))
+        compose.setContent { PartloreTheme { SearchScreen(state, TextFieldState(), onFilter = {}, actions = actions) } }
+        compose.onNode(hasScrollToIndexAction()).performScrollToIndex(100)
+        // The list really moved: its first title is off the screen.
+        compose.onNodeWithText("Pins").assertDoesNotExist()
+        state = SearchState("gpio 99", result = ContentResult.Ok(SearchResults(pins = listOf(exact) + pins)))
+        compose.onNodeWithText("Exact pin match").assertIsDisplayed()
     }
 
     @Test
