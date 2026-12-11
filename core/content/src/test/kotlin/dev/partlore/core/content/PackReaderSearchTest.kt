@@ -243,6 +243,20 @@ class PackReaderSearchTest {
     }
 
     @Test
+    fun aPinWordLooksInAHundredPartsAndSaysWhenItStopped() {
+        val many: ContentFixture.() -> Unit = {
+            repeat(100) { n -> addBoard("many/board-%03d".format(n)) }
+            addBoard("many/board-100", extraPins = 10) // IO4 to IO13, only on the 101st part.
+        }
+        openPack(buildPack(tmp, setup = many)).use { reader ->
+            assertEquals(listOf("many/board-100:io13"), reader.search("o13").pinKeys())
+            val cut = reader.search("many o13")
+            assertEquals(emptyList<String>(), cut.pinKeys())
+            assertTrue(cut.more)
+        }
+    }
+
+    @Test
     fun aShortListSaysThereIsNoMore() {
         assertFalse(search("board d1").more)
     }
