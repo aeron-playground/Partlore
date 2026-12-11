@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="library_title">Library</string>
-    <string name="library_search_hint">Search parts, pins, I²C addresses…</string>
+    <string name="library_search_hint">Search parts, pins, gotchas…</string>
     <string name="library_preview_note">Preview build: includes parts nobody has checked yet.</string>
     <string name="library_starter_boards">Starter boards</string>
     <string name="library_categories">Categories</string>

@@ -47,7 +47,7 @@ class RealSearchTest {
     }
 
     companion object {
-        // The same words as search_suggestions in feature/search.
+        // The same words as SEARCH_SUGGESTIONS in feature/search.
         private val SEARCH_SUGGESTIONS_IN_THE_APP = listOf("esp32 gpio 34", "uno d4", "boot mode")
 
         @get:ClassRule

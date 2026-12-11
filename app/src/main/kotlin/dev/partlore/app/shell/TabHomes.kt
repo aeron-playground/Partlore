@@ -15,11 +15,7 @@ import dev.partlore.core.designsystem.components.PlIcons
 import dev.partlore.core.designsystem.components.PlTopBar
 import dev.partlore.core.designsystem.theme.PartloreTheme
 
-// Start pages for the tabs that don't have content yet. Search and Tools fill up in later build steps.
-
-@Composable
-fun SearchHomeScreen(modifier: Modifier = Modifier) =
-    TabHome(stringResource(R.string.tab_search), stringResource(R.string.search_empty), PlIcons.Search, modifier)
+// Start pages for the tabs that don't have content yet. Tools fills up in a later build step.
 
 @Composable
 fun ToolsHomeScreen(modifier: Modifier = Modifier) =

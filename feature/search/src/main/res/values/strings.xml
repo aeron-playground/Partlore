@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_title">Search</string>
+    <string name="search_hint">Search parts, pins, gotchas…</string>
+    <string name="search_try">Try</string>
+    <string name="search_nothing">Nothing found for “%1$s”.</string>
+    <string name="search_request">Request this part</string>
+    <string name="search_more">There may be more. Type more to narrow them down.</string>
+    <string name="search_filter_all">All</string>
+    <string name="search_filter_parts">Parts</string>
+    <string name="search_filter_pins">Pins</string>
+    <string name="search_filter_gotchas">Gotchas</string>
+    <string name="search_section_exact">Exact pin match</string>
+</resources>
