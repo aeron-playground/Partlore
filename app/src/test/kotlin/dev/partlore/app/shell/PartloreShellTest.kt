@@ -93,4 +93,24 @@ class PartloreShellTest {
         compose.onNodeWithText("Close pinout").performClick()
         compose.onNodeWithText("Bench").assertExists()
     }
+
+    @Test
+    fun aFoundPinOpensItsPinoutAndBackReturnsToSearch() {
+        compose.setContent { PartloreTheme { PartloreShell(screens = fakeScreens()) } }
+        compose.onNodeWithText("Search").performClick()
+        compose.onNodeWithText("Open a found pin").performClick()
+        compose.onNodeWithText("Pinout example/devboard-v1 on io21").assertExists()
+        compose.onNodeWithText("Close pinout").performClick()
+        compose.onNodeWithText("Search page").assertExists()
+    }
+
+    @Test
+    fun aFoundGotchaOpensItsPartAtTheGotchasAndBackReturnsToSearch() {
+        compose.setContent { PartloreTheme { PartloreShell(screens = fakeScreens()) } }
+        compose.onNodeWithText("Search").performClick()
+        compose.onNodeWithText("Open a found gotcha").performClick()
+        compose.onNodeWithText("Part example/devboard-v1 at its gotchas").assertExists()
+        compose.onNodeWithText("Go back").performClick()
+        compose.onNodeWithText("Search page").assertExists()
+    }
 }

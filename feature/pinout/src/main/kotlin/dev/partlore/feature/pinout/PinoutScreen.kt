@@ -65,7 +65,8 @@ fun PinoutRoute(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     appVersion: String? = null,
-    viewModel: PinoutViewModel = koinViewModel(parameters = { parametersOf(partId) }),
+    pinId: String? = null,
+    viewModel: PinoutViewModel = koinViewModel(parameters = { parametersOf(partId, pinId) }),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     PinoutScreen(state, onBack, viewModel::onAction, modifier, appVersion)

@@ -15,7 +15,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.semantics
 import dev.partlore.core.designsystem.R
 import dev.partlore.core.designsystem.theme.PartloreColors
 import dev.partlore.core.designsystem.theme.PartloreTheme
@@ -33,8 +32,8 @@ fun PlStatusBadge(level: VerificationLevel, modifier: Modifier = Modifier, onCli
             .clip(PartloreTheme.shapes.sm)
             .background(look.background)
             .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
-            .padding(horizontal = spacing.space8, vertical = spacing.space4)
-            .semantics(mergeDescendants = true) {},
+            // No merge: the glyph is silent, and a card or row around it must read the words.
+            .padding(horizontal = spacing.space8, vertical = spacing.space4),
         horizontalArrangement = Arrangement.spacedBy(spacing.space4),
         verticalAlignment = Alignment.CenterVertically,
     ) {

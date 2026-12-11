@@ -7,19 +7,23 @@ import dev.partlore.core.model.Cite
 import dev.partlore.core.model.FileStatus
 import dev.partlore.core.model.FiveVoltTolerance
 import dev.partlore.core.model.Glance
+import dev.partlore.core.model.GotchaHit
 import dev.partlore.core.model.GotchaItem
 import dev.partlore.core.model.HeaderRun
 import dev.partlore.core.model.LibraryHome
 import dev.partlore.core.model.PartCard
+import dev.partlore.core.model.PartHit
 import dev.partlore.core.model.PartPage
 import dev.partlore.core.model.PartRef
 import dev.partlore.core.model.PinDirection
 import dev.partlore.core.model.PinFunction
 import dev.partlore.core.model.PinHeader
+import dev.partlore.core.model.PinHit
 import dev.partlore.core.model.PinInfo
 import dev.partlore.core.model.PinSafety
 import dev.partlore.core.model.Pinout
 import dev.partlore.core.model.RunAxis
+import dev.partlore.core.model.SearchResults
 import dev.partlore.core.model.Severity
 import dev.partlore.core.model.Side
 import dev.partlore.core.model.SourceItem
@@ -289,6 +293,22 @@ object SampleContent {
         cites = listOf(pinCite),
         gotchas = emptyList(),
     )
+
+    /** A search with one of everything: an exact pin, a part, another pin and a gotcha. */
+    val searchResults =
+        SearchResults(
+            parts =
+            listOf(
+                PartHit(devBoard.id, devBoard.name, "Example Maker", "board", VerificationLevel.Checked, alias = null),
+            ),
+            pins =
+            listOf(
+                PinHit(devBoard.id, devBoard.name, "io21", "GPIO21", listOf("D21", "SDA"), exact = true),
+                PinHit(devBoard.id, devBoard.name, "io2", "GPIO2", listOf("D2"), exact = false),
+            ),
+            gotchas =
+            listOf(GotchaHit(devBoard.id, devBoard.name, "boot-pin", "Keep GPIO0 high at boot", Severity.Caution)),
+        )
 
     private fun spec(
         label: String,

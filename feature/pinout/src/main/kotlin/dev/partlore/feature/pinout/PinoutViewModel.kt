@@ -28,10 +28,14 @@ private data class Local(
     val table: Boolean = false,
 )
 
-class PinoutViewModel(partId: String, content: ContentRepository, private val settings: UserSettingsRepository) :
-    ViewModel() {
+class PinoutViewModel(
+    partId: String,
+    content: ContentRepository,
+    private val settings: UserSettingsRepository,
+    pinId: String? = null,
+) : ViewModel() {
     private val loaded = MutableStateFlow<ContentResult<Pinout>?>(null)
-    private val local = MutableStateFlow(Local())
+    private val local = MutableStateFlow(Local(selected = pinId))
 
     /** Null until the pack has been read. */
     val state: StateFlow<ContentResult<PinoutState>?> =

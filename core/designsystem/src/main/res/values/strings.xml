@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="pl_back">Back</string>
+    <string name="pl_clear_search">Clear search</string>
     <string name="pl_status_draft">Not checked yet</string>
     <string name="pl_status_imported">Imported, pins not checked</string>
     <string name="pl_status_checked">Checked</string>

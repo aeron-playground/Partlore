@@ -81,6 +81,7 @@ dependencies {
     implementation(project(":feature:library"))
     implementation(project(":feature:part"))
     implementation(project(":feature:pinout"))
+    implementation(project(":feature:search"))
     implementation(project(":feature:onboarding"))
     implementation(project(":feature:settings"))
     implementation(platform(libs.koin.bom))
