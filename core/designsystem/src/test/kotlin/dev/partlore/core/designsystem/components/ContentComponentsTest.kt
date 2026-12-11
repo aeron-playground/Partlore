@@ -103,6 +103,15 @@ class ContentComponentsTest {
         compose.onNodeWithText("Search parts").assertExists()
     }
 
+    // A huge paste stops at the cap instead of being read again on every letter.
+    @Test
+    fun theSearchInputKeepsAPasteShort() {
+        val field = TextFieldState()
+        compose.setContent { PartloreTheme { PlSearchInput(field, hint = "Search") } }
+        compose.onNode(hasSetTextAction()).performTextInput("esp32 ".repeat(10_000))
+        assertEquals(400, field.text.length)
+    }
+
     @Test
     fun theSearchInputCanBeFocusedFromOutside() {
         val focus = FocusRequester()

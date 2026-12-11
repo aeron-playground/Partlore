@@ -11,9 +11,12 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.TextFieldBuffer
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.delete
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -84,6 +87,7 @@ fun PlSearchInput(
             .semantics { contentDescription = hint },
         textStyle = PartloreTheme.typography.bodyM.copy(color = colors.textPrimary),
         lineLimits = TextFieldLineLimits.SingleLine,
+        inputTransformation = CutLongPaste,
         // Part and pin names aren't words: no autocorrect, and no capital letter forced at the start.
         keyboardOptions =
         KeyboardOptions(
@@ -118,6 +122,16 @@ fun PlSearchInput(
             }
         },
     )
+}
+
+// A search reads at most 6 words of 64 letters. A long paste is cut here, so it isn't read again on every
+// letter. Cut, not refused: Compose's maxLength drops the whole paste, which looks like nothing happened.
+private const val MAX_SEARCH_LENGTH = 400
+
+private object CutLongPaste : InputTransformation {
+    override fun TextFieldBuffer.transformInput() {
+        if (length > MAX_SEARCH_LENGTH) delete(MAX_SEARCH_LENGTH, length)
+    }
 }
 
 // In the Bench theme the sunken fill is almost the page colour; the outline keeps the box visible.
