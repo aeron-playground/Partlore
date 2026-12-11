@@ -34,6 +34,20 @@ class PinoutViewModelTest {
     }
 
     @Test
+    fun theViewerCanOpenOnOnePinAndBackClosesIt() {
+        val vm = PinoutViewModel(id, FakeContentRepository(), FakeUserSettingsRepository(), pinId = "io21")
+        assertEquals("io21", vm.ready().selected?.id)
+        vm.onAction(PinoutAction.Select(null))
+        assertEquals(null, vm.ready().selected)
+    }
+
+    @Test
+    fun aPinTheBoardDoesNotHaveOpensNothing() {
+        val vm = PinoutViewModel(id, FakeContentRepository(), FakeUserSettingsRepository(), pinId = "nope")
+        assertEquals(null, vm.ready().selected)
+    }
+
+    @Test
     fun theBenchThemeKeepsTheScreenOnUnlessTurnedOff() {
         val settings = FakeUserSettingsRepository(UserSettings(theme = ThemeSetting.Bench))
         val vm = vm(settings)
