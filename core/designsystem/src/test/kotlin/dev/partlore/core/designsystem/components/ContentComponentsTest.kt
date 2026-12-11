@@ -1,25 +1,32 @@
 package dev.partlore.core.designsystem.components
 
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertTouchHeightIsEqualTo
 import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import dev.partlore.core.designsystem.theme.PartloreTheme
@@ -79,6 +86,42 @@ class ContentComponentsTest {
         var opened = 0
         compose.setContent { PartloreTheme { PlSearchField("Search parts", onClick = { opened++ }) } }
         compose.onNodeWithText("Search parts").performClick()
+        assertEquals(1, opened)
+    }
+
+    @Test
+    fun theSearchInputTakesTextAndClearsIt() {
+        val field = TextFieldState()
+        compose.setContent { PartloreTheme { PlSearchInput(field, hint = "Search parts") } }
+        compose.onNodeWithText("Search parts").assertExists()
+        compose.onNodeWithContentDescription("Clear search").assertDoesNotExist()
+        compose.onNode(hasSetTextAction()).performTextInput("gpio")
+        assertEquals("gpio", field.text.toString())
+        compose.onNodeWithText("Search parts").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Clear search").assertTouchHeightIsEqualTo(48.dp).performClick()
+        assertEquals("", field.text.toString())
+        compose.onNodeWithText("Search parts").assertExists()
+    }
+
+    @Test
+    fun theSearchInputCanBeFocusedFromOutside() {
+        val focus = FocusRequester()
+        compose.setContent { PartloreTheme { PlSearchInput(TextFieldState(), "Search", focusRequester = focus) } }
+        compose.runOnIdle { focus.requestFocus() }
+        compose.onNode(hasSetTextAction()).assertIsFocused()
+    }
+
+    @Test
+    fun aResultRowIsOneButtonOfAtLeastTouchSize() {
+        var opened = 0
+        compose.setContent {
+            PartloreTheme {
+                PlResultRow(AnnotatedString("GPIO34"), detail = "Example Board", onClick = { opened++ })
+            }
+        }
+        // Both texts merge into the button, so TalkBack reads the row once.
+        compose.onNodeWithText("GPIO34").assert(hasText("Example Board"))
+        compose.onNode(hasClickAction()).assert(hasRole(Role.Button)).assertHeightIsAtLeast(48.dp).performClick()
         assertEquals(1, opened)
     }
 
