@@ -33,13 +33,11 @@ private const val GOTCHA_WORD = "(g.title LIKE ? ESCAPE '\\' OR g.body LIKE ? ES
 
 /** Answers one search by the rules in ADR 0014: "esp32 gpio 34" is GPIO34 on parts called esp32. */
 internal class SearchQueries(private val db: SQLiteConnection) {
-    private var scopeCut = false
-
     fun search(text: String): SearchResults {
         val words = SearchQuery.parse(text).words
         if (words.isEmpty()) return SearchResults()
         val parts = parts(words)
-        val pins = pins(words)
+        val (pins, scopeCut) = pins(words)
         val gotchas = gotchas(words)
         return SearchResults(
             parts = parts.take(LIMIT),
@@ -80,20 +78,19 @@ internal class SearchQueries(private val db: SQLiteConnection) {
         }
     }
 
-    private fun pins(words: List<String>): List<PinHit> {
+    /** The pins, and whether a word's parts were cut before all were searched. */
+    private fun pins(words: List<String>): Pair<List<PinHit>, Boolean> {
         val scopes = if (words.size > 1) scopes(words) else null
+        val containing = words.indices.map { pinsContaining(words[it], scopes?.get(it)) }
         val rows =
-            (
-                words.indices.flatMap { exactPins(words[it], words.without(it)) } +
-                    words.indices.flatMap { pinsContaining(words[it], scopes?.get(it)) }
-                )
+            (words.indices.flatMap { exactPins(words[it], words.without(it)) } + containing.flatMap { it.first })
                 .distinctBy { it.partId to it.pinId }
         val partIds = rows.map { it.partId }.distinct()
         val partNames =
             db.query("SELECT id, name FROM part WHERE id IN (${marks(partIds)})", partIds) {
                 it.text() to it.text()
             }.toMap()
-        return rows
+        val hits = rows
             .sortedWith(
                 compareBy(
                     { !it.exact },
@@ -113,6 +110,7 @@ internal class SearchQueries(private val db: SQLiteConnection) {
                     exact = row.exact,
                 )
             }
+        return hits to containing.any { it.second }
     }
 
     /** Pins with exactly this name, via the name index: as fast for 2 letters as for any. */
@@ -131,28 +129,24 @@ internal class SearchQueries(private val db: SQLiteConnection) {
         ) { PinRow(it.text(), it.text(), it.text(), exact = true) }
     }
 
-    /** Pins with this word inside a name, from three letters up. No [scope] means the word is alone. */
-    private fun pinsContaining(word: String, scope: List<String>?): List<PinRow> = when {
-        word.codePointCount(0, word.length) < INDEX_MIN_LETTERS -> emptyList()
+    /** Pins with this word inside a name, from three letters up, and whether [scope] was cut. */
+    private fun pinsContaining(word: String, scope: List<String>?): Pair<List<PinRow>, Boolean> = when {
+        word.codePointCount(0, word.length) < INDEX_MIN_LETTERS -> emptyList<PinRow>() to false
 
-        scope == null ->
+        scope == null -> // The word is alone.
             db.query(
                 "SELECT part_id, ref, text FROM search WHERE search MATCH ? AND kind = 'pin' LIMIT $PIN_ROWS",
                 listOf(phraseOf(word)),
-            ) { PinRow(it.text(), it.text(), it.text(), exact = false) }
+            ) { PinRow(it.text(), it.text(), it.text(), exact = false) } to false
 
-        else -> pinsOfParts(word, scope)
+        else -> pinsOfParts(word, scope.take(SCOPE_LIMIT)) to (scope.size > SCOPE_LIMIT)
     }
 
-    private fun pinsOfParts(word: String, scope: List<String>): List<PinRow> {
-        if (scope.size > SCOPE_LIMIT) scopeCut = true
-        val ids = scope.take(SCOPE_LIMIT)
-        return db.query(
-            "SELECT part_id, pin_id, label FROM pin_alias WHERE part_id IN (${marks(ids)}) " +
-                "AND label_lower LIKE ? ESCAPE '\\' LIMIT $PIN_ROWS",
-            ids + patternOf(word),
-        ) { PinRow(it.text(), it.text(), it.text(), exact = false) }
-    }
+    private fun pinsOfParts(word: String, ids: List<String>): List<PinRow> = db.query(
+        "SELECT part_id, pin_id, label FROM pin_alias WHERE part_id IN (${marks(ids)}) " +
+            "AND label_lower LIKE ? ESCAPE '\\' LIMIT $PIN_ROWS",
+        ids + patternOf(word),
+    ) { PinRow(it.text(), it.text(), it.text(), exact = false) }
 
     /** For each word, the first parts that every other word names, from one pass over the parts. */
     private fun scopes(words: List<String>): List<List<String>> {

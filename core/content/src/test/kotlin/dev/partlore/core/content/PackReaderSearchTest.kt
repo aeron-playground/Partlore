@@ -1,5 +1,7 @@
 package dev.partlore.core.content
 
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import androidx.sqlite.driver.bundled.SQLITE_OPEN_READONLY
 import dev.partlore.core.model.SearchResults
 import dev.partlore.core.model.Severity
 import dev.partlore.core.model.VerificationLevel
@@ -242,17 +244,27 @@ class PackReaderSearchTest {
         }
     }
 
+    private val many: ContentFixture.() -> Unit = {
+        repeat(100) { n -> addBoard("many/board-%03d".format(n)) }
+        addBoard("many/board-100", extraPins = 10) // IO4 to IO13, only on the 101st part.
+    }
+
     @Test
     fun aPinWordLooksInAHundredPartsAndSaysWhenItStopped() {
-        val many: ContentFixture.() -> Unit = {
-            repeat(100) { n -> addBoard("many/board-%03d".format(n)) }
-            addBoard("many/board-100", extraPins = 10) // IO4 to IO13, only on the 101st part.
-        }
         openPack(buildPack(tmp, setup = many)).use { reader ->
             assertEquals(listOf("many/board-100:io13"), reader.search("o13").pinKeys())
             val cut = reader.search("many o13")
             assertEquals(emptyList<String>(), cut.pinKeys())
             assertTrue(cut.more)
+        }
+    }
+
+    @Test
+    fun aCutSearchLeavesNoMarkOnTheNextOne() {
+        BundledSQLiteDriver().open(buildPack(tmp, setup = many).path, SQLITE_OPEN_READONLY).use { db ->
+            val queries = SearchQueries(db)
+            assertTrue(queries.search("many o13").more)
+            assertFalse(queries.search("o13").more)
         }
     }
 
