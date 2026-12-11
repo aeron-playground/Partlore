@@ -81,10 +81,11 @@ internal class SearchQueries(private val db: SQLiteConnection) {
     }
 
     private fun pins(words: List<String>): List<PinHit> {
+        val scopes = if (words.size > 1) scopes(words) else null
         val rows =
             (
                 words.indices.flatMap { exactPins(words[it], words.without(it)) } +
-                    words.indices.flatMap { pinsContaining(words[it], words.without(it)) }
+                    words.indices.flatMap { pinsContaining(words[it], scopes?.get(it)) }
                 )
                 .distinctBy { it.partId to it.pinId }
         val partIds = rows.map { it.partId }.distinct()
@@ -117,7 +118,12 @@ internal class SearchQueries(private val db: SQLiteConnection) {
     /** Pins with exactly this name, via the name index: as fast for 2 letters as for any. */
     private fun exactPins(word: String, others: List<String>): List<PinRow> {
         val labels = labelsFor(word)
-        val scope = if (others.isEmpty()) "" else "AND part_id IN (SELECT p.id FROM part p WHERE ${partWhere(others)})"
+        // EXISTS lets the name index lead: only the parts of pins with this name are checked.
+        val scope = if (others.isEmpty()) {
+            ""
+        } else {
+            "AND EXISTS (SELECT 1 FROM part p WHERE p.id = pin_alias.part_id AND ${partWhere(others)})"
+        }
         return db.query(
             "SELECT part_id, pin_id, min(label) FROM pin_alias WHERE label_lower IN (${marks(labels)}) $scope " +
                 "GROUP BY part_id, pin_id ORDER BY part_id, pin_id LIMIT ${LIMIT + 1}",
@@ -125,25 +131,20 @@ internal class SearchQueries(private val db: SQLiteConnection) {
         ) { PinRow(it.text(), it.text(), it.text(), exact = true) }
     }
 
-    /** Pins with this word inside a name, from three letters up. */
-    private fun pinsContaining(word: String, others: List<String>): List<PinRow> = when {
+    /** Pins with this word inside a name, from three letters up. No [scope] means the word is alone. */
+    private fun pinsContaining(word: String, scope: List<String>?): List<PinRow> = when {
         word.codePointCount(0, word.length) < INDEX_MIN_LETTERS -> emptyList()
 
-        others.isEmpty() ->
+        scope == null ->
             db.query(
                 "SELECT part_id, ref, text FROM search WHERE search MATCH ? AND kind = 'pin' LIMIT $PIN_ROWS",
                 listOf(phraseOf(word)),
             ) { PinRow(it.text(), it.text(), it.text(), exact = false) }
 
-        else -> pinsOfParts(word, others)
+        else -> pinsOfParts(word, scope)
     }
 
-    private fun pinsOfParts(word: String, others: List<String>): List<PinRow> {
-        val scope =
-            db.query(
-                "SELECT p.id FROM part p WHERE ${partWhere(others)} ORDER BY p.id LIMIT ${SCOPE_LIMIT + 1}",
-                partArgs(others),
-            ) { it.text() }
+    private fun pinsOfParts(word: String, scope: List<String>): List<PinRow> {
         if (scope.size > SCOPE_LIMIT) scopeCut = true
         val ids = scope.take(SCOPE_LIMIT)
         return db.query(
@@ -151,6 +152,24 @@ internal class SearchQueries(private val db: SQLiteConnection) {
                 "AND label_lower LIKE ? ESCAPE '\\' LIMIT $PIN_ROWS",
             ids + patternOf(word),
         ) { PinRow(it.text(), it.text(), it.text(), exact = false) }
+    }
+
+    /** For each word, the first parts that every other word names, from one pass over the parts. */
+    private fun scopes(words: List<String>): List<List<String>> {
+        val flags = words.indices.map { "f$it" }
+        val named =
+            db.query(
+                "SELECT id, ${flags.joinToString()} FROM " +
+                    "(SELECT p.id, ${flags.joinToString { "$PART_WORD AS $it" }} FROM part p) " +
+                    // A part can be in a scope only if all words but one name it.
+                    "WHERE ${flags.joinToString(" + ")} >= ${words.size - 1} ORDER BY id",
+                partArgs(words),
+            ) { row -> row.text() to List(words.size) { row.int() == 1 } }
+        return words.indices.map { word ->
+            named.filter { (_, names) -> names.withIndex().all { (other, yes) -> yes || other == word } }
+                .take(SCOPE_LIMIT + 1)
+                .map { it.first }
+        }
     }
 
     private fun otherNames(row: PinRow): List<String> =

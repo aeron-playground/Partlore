@@ -27,6 +27,7 @@ Search splits the text into words, then asks for each group in the way that stay
     also tries the usual prefixes: 34 means GPIO34, GP34, IO34, D34 and A34.
   - Part of a name needs 3 letters. Alone it uses the trigram index; with other words it reads the
     names of at most 100 matching parts, never the whole table.
+  - One pass over the parts finds, for every word at once, the parts the other words name.
 - **Gotchas:** every word is in the gotcha or names its part, and at least one is in the gotcha.
   Danger comes first.
 
