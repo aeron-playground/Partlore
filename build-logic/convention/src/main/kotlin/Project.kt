@@ -6,6 +6,7 @@ import org.gradle.api.provider.Provider
 import org.gradle.kotlin.dsl.getByType
 
 internal const val COMPILE_SDK = 37
+internal const val COMPILE_SDK_MINOR = 1 // API 37.1: Compose 1.13 refuses to build against less.
 internal const val TARGET_SDK = 37
 internal const val MIN_SDK = 26
 
