@@ -21,17 +21,24 @@ internal fun fakeScreens(settings: @Composable (ShellNav) -> Unit = { Text("Sett
             PlButton("Open the dev board", onClick = { nav.openPart("example/devboard-v1") })
         }
     },
-    part = { id, nav ->
+    part = { id, openGotchas, nav ->
         Column {
-            Text("Part $id")
+            Text("Part $id" + if (openGotchas) " at its gotchas" else "")
             PlButton("Go back", onClick = nav.back)
-            PlButton("Open pinout", onClick = { nav.openPinout(id) })
+            PlButton("Open pinout", onClick = { nav.openPinout(id, null) })
         }
     },
-    pinout = { id, nav ->
+    pinout = { id, pin, nav ->
         Column {
-            Text("Pinout $id")
+            Text("Pinout $id" + pin?.let { " on $it" }.orEmpty())
             PlButton("Close pinout", onClick = nav.back)
+        }
+    },
+    search = { nav ->
+        Column {
+            Text("Search page")
+            PlButton("Open a found pin", onClick = { nav.openPinout("example/devboard-v1", "io21") })
+            PlButton("Open a found gotcha", onClick = { nav.openGotchas("example/devboard-v1") })
         }
     },
     settings = settings,
@@ -45,9 +52,12 @@ internal fun sampleScreens() = ShellScreens(
     category = { _, nav ->
         CategoryScreen(ContentResult.Ok(CategoryState(SampleContent.boards)), nav.back, nav.openPart, onAction = {})
     },
-    part = { _, nav ->
-        PartScreen(ContentResult.Ok(SampleContent.devBoard), nav.back, nav.openPart, onOpenPinout = nav.openPinout)
+    part = { _, _, nav ->
+        PartScreen(ContentResult.Ok(SampleContent.devBoard), nav.back, nav.openPart, onOpenPinout = {
+            nav.openPinout(it, null)
+        })
     },
-    pinout = { _, nav -> PinoutScreen(ContentResult.NotFound, onBack = nav.back, onAction = {}) },
+    pinout = { _, _, nav -> PinoutScreen(ContentResult.NotFound, onBack = nav.back, onAction = {}) },
+    search = {},
     settings = {},
 )

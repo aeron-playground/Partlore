@@ -81,10 +81,11 @@ fun PartRoute(
     modifier: Modifier = Modifier,
     appVersion: String? = null,
     onOpenPinout: (String) -> Unit = {},
+    openGotchas: Boolean = false,
     viewModel: PartViewModel = koinViewModel(parameters = { parametersOf(id) }),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    PartScreen(state, onBack, onOpenPart, modifier, appVersion, onOpenPinout)
+    PartScreen(state, onBack, onOpenPart, modifier, appVersion, onOpenPinout, openGotchas)
 }
 
 @Composable
@@ -95,10 +96,11 @@ fun PartScreen(
     modifier: Modifier = Modifier,
     appVersion: String? = null,
     onOpenPinout: (String) -> Unit = {},
+    openGotchas: Boolean = false,
 ) {
     Column(modifier.fillMaxSize().background(PartloreTheme.colors.bg)) {
         if (state is ContentResult.Ok) {
-            PartContent(state.value, onBack, onOpenPart, onOpenPinout)
+            PartContent(state.value, onBack, onOpenPart, onOpenPinout, openGotchas)
         } else {
             PlTopBar(title = "", onBack = onBack)
             when (state) {
@@ -116,11 +118,14 @@ private fun PartContent(
     onBack: () -> Unit,
     onOpenPart: (String) -> Unit,
     onOpenPinout: (String) -> Unit,
+    openGotchas: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val spacing = PartloreTheme.spacing
-    val list = rememberLazyListState()
     val sections = remember(page) { page.sections() }
+    // Opened from a search result, the page starts at its gotchas (item 0 is the top area).
+    val start = if (openGotchas) sections.indexOf(PartSection.Gotchas) + 1 else 0
+    val list = rememberLazyListState(initialFirstVisibleItemIndex = start)
     val scrolled by remember { derivedStateOf { list.firstVisibleItemIndex > 0 } }
     val current by remember(sections) { derivedStateOf { currentSection(list, sections.size) } }
     var sheet by remember { mutableStateOf<PartSheet?>(null) }

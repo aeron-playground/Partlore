@@ -8,6 +8,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
@@ -68,6 +69,31 @@ class PartScreenTest {
                 }
             }
         }
+    }
+
+    private fun showPage(openGotchas: Boolean) = compose.setContent {
+        PartloreTheme {
+            PartScreen(
+                ContentResult.Ok(SampleContent.devBoard),
+                onBack = {},
+                onOpenPart = {},
+                openGotchas = openGotchas,
+            )
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h700dp-xhdpi")
+    fun aPageCanStartAtItsGotchas() {
+        showPage(openGotchas = true)
+        compose.onNodeWithText("Keep IO0 high at reset").assertIsDisplayed()
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h700dp-xhdpi")
+    fun aPageNormallyStartsAtTheTop() {
+        showPage(openGotchas = false)
+        compose.onNodeWithText("Keep IO0 high at reset").assertDoesNotExist()
     }
 
     private fun scrollTo(matcher: SemanticsMatcher) =

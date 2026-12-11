@@ -22,6 +22,7 @@ internal fun Rows.pins(partId: String, file: PinFile) {
             ),
         )
         p.cites.forEachIndexed { seq, c -> insert("pin_cite", listOf(partId, p.id, seq) + cite(c)) }
+        // Search lowers only A to Z: the same result while pin names are ASCII, as all are today.
         p.names.forEach { insert("pin_alias", listOf(partId, p.id, it, it.lowercase())) }
         p.functions.forEachIndexed { seq, f ->
             insert("pin_function", listOf(partId, p.id, seq, f.type, f.signal, f.isDefault))

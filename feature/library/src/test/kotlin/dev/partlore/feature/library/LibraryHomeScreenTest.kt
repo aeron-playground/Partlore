@@ -71,7 +71,7 @@ class LibraryHomeScreenTest {
         show(ContentResult.Ok(SampleContent.library))
         compose.onNodeWithText("Boards").performClick()
         compose.onNodeWithText("Example DevBoard V1").performClick()
-        compose.onNodeWithText("Search parts, pins, I²C addresses…").performClick()
+        compose.onNodeWithText("Search parts, pins, gotchas…").performClick()
         assertEquals(listOf("category:boards", "part:example/devboard-v1"), opened)
         assertEquals(1, searches)
     }

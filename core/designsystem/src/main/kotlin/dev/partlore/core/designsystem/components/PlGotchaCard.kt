@@ -1,5 +1,6 @@
 package dev.partlore.core.designsystem.components
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -37,11 +38,11 @@ fun PlGotchaCard(
     val colors = PartloreTheme.colors
     val spacing = PartloreTheme.spacing
     val background = if (colors.isDark) colors.surfaceRaised else colors.surface
-    val (accent, glyph, word) =
+    val (accent, glyph) =
         when (severity) {
-            Severity.Danger -> Triple(colors.danger, PlGlyph.Alert, R.string.pl_severity_danger)
-            Severity.Caution -> Triple(colors.warning, PlGlyph.Half, R.string.pl_severity_caution)
-            Severity.Info -> Triple(colors.info, PlGlyph.Dot, R.string.pl_severity_info)
+            Severity.Danger -> colors.danger to PlGlyph.Alert
+            Severity.Caution -> colors.warning to PlGlyph.Half
+            Severity.Info -> colors.info to PlGlyph.Dot
         }
     Row(modifier.fillMaxWidth().height(IntrinsicSize.Min).clip(PartloreTheme.shapes.md).background(background)) {
         Box(Modifier.width(PartloreLayout.accentBar).fillMaxHeight().background(accent))
@@ -54,7 +55,7 @@ fun PlGotchaCard(
                 horizontalArrangement = Arrangement.spacedBy(spacing.space4),
             ) {
                 PlGlyphIcon(glyph, accent, cutout = background)
-                Text(stringResource(word), style = PartloreTheme.typography.label, color = accent)
+                Text(stringResource(severity.labelRes()), style = PartloreTheme.typography.label, color = accent)
             }
             Text(title, style = PartloreTheme.typography.title, color = colors.textPrimary)
             Text(body, style = PartloreTheme.typography.bodyM, color = colors.textPrimary)
@@ -84,4 +85,12 @@ fun PlGotchaCard(
             }
         }
     }
+}
+
+/** The word for how bad a gotcha is. */
+@StringRes
+fun Severity.labelRes(): Int = when (this) {
+    Severity.Danger -> R.string.pl_severity_danger
+    Severity.Caution -> R.string.pl_severity_caution
+    Severity.Info -> R.string.pl_severity_info
 }
