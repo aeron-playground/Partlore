@@ -76,6 +76,10 @@ A feature module depends only on `core:*` modules. Only `app` knows about naviga
 | `pr-title` | The PR title follows the commit format |
 | `Analyze (…)` | CodeQL security scan of the Kotlin code and the workflows |
 
+Workflows only start on the events the repository's Actions policy allows (Settings → Actions →
+Policies): `push`, `pull_request`, `pull_request_target`, `schedule`, `release`, `workflow_dispatch`
+and `issues`. A new workflow that needs another event won't start until that event is added there.
+
 ### Git hooks
 
 `core.hooksPath .githooks` turns on two checks:
