@@ -66,6 +66,10 @@ class SpeedTest {
         const val LIMIT_MS = 20.0
 
         // The slow shapes: a word on every part, a short word, a pin name on every board, part + pin, no match.
-        val SEARCHES = listOf("board", "b", "io5", "gpio", "scale io5", "scale gpio", "test zzz", "zzz", "reset low")
+        val SEARCHES =
+            listOf("board", "b", "io5", "gpio", "scale io5", "scale gpio", "test zzz", "zzz", "reset low", SIX_WORDS)
+
+        // The most words a search reads: each one adds checks to every query.
+        private const val SIX_WORDS = "scale board gpio reset low high"
     }
 }
