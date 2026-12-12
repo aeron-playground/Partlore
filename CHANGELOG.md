@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.0.6](https://github.com/aeron-playground/Partlore/compare/app-v0.0.5...app-v0.0.6) (2026-12-12)
+
+
+### Features
+
+* **app:** add search ([#60](https://github.com/aeron-playground/Partlore/issues/60)) ([b071df5](https://github.com/aeron-playground/Partlore/commit/b071df51c45fb35d2f7abd043621a48ebad82566))
+* **content:** import board pinouts from Espressif's esp-dev-kits ([#50](https://github.com/aeron-playground/Partlore/issues/50)) ([323cb15](https://github.com/aeron-playground/Partlore/commit/323cb15861e9658796e224e354ba3a0e7707d731))
+
+
+### Bug Fixes
+
+* **app:** read out nothing found and tidy search ([#69](https://github.com/aeron-playground/Partlore/issues/69)) ([112b0f7](https://github.com/aeron-playground/Partlore/commit/112b0f7fc86f5cf069a4bee6c7089d5fbf786cdd))
+* **app:** show the not-checked warning in the pin details ([#71](https://github.com/aeron-playground/Partlore/issues/71)) ([3ab02ab](https://github.com/aeron-playground/Partlore/commit/3ab02ab4270596d7d7d36b1446129d1b9bfae416))
+
+
+### Performance Improvements
+
+* **content:** read the parts once for a multi-word pin search ([#65](https://github.com/aeron-playground/Partlore/issues/65)) ([c63d2bb](https://github.com/aeron-playground/Partlore/commit/c63d2bbfa994bd210df41daa1e8d8ebc2634bee2))
+
 ## [0.0.5](https://github.com/aeron-playground/Partlore/compare/app-v0.0.4...app-v0.0.5) (2026-10-31)
 
 
