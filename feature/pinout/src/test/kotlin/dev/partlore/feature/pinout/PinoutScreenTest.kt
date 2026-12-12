@@ -94,6 +94,21 @@ class PinoutScreenTest {
         compose.onNodeWithText(UNCHECKED).assertDoesNotExist()
     }
 
+    // The phone sheet covers the screen's warning, and release packs ship pins that need review.
+    @Test
+    fun pinDetailsWarnWhenThePinsAreNotChecked() {
+        compose.setContent {
+            PartloreTheme { PinDetails(state(selected = "io2", level = VerificationLevel.NeedsReview)) }
+        }
+        compose.onNodeWithText(UNCHECKED).assertExists()
+    }
+
+    @Test
+    fun pinDetailsOfCheckedPinsShowNoWarning() {
+        compose.setContent { PartloreTheme { PinDetails(state(selected = "io2", level = VerificationLevel.Checked)) } }
+        compose.onNodeWithText(UNCHECKED).assertDoesNotExist()
+    }
+
     @Test
     fun tappingAPinSelectsIt() {
         show(state())

@@ -37,6 +37,8 @@ internal fun PinDetails(state: PinoutState, modifier: Modifier = Modifier) {
         modifier,
         verticalArrangement = Arrangement.spacedBy(spacing.space12),
     ) {
+        // First, so it is seen and read before any fact: the phone sheet covers the screen's own bar.
+        if (!state.pinsChecked) UncheckedWarning()
         Text(
             pin.label(state.labelMode).text,
             style = PartloreTheme.typography.headline,
