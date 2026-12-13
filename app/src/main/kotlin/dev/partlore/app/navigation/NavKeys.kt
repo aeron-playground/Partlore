@@ -18,3 +18,7 @@ import kotlinx.serialization.Serializable
 @Serializable data class PartKey(val id: String, val gotchas: Boolean = false) : NavKey
 
 @Serializable data class PinoutKey(val partId: String, val pinId: String? = null) : NavKey
+
+@Serializable data class LedResistorKey(val partId: String? = null) : NavKey
+
+@Serializable data object DividerKey : NavKey

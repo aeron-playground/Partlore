@@ -36,6 +36,19 @@ class PartloreShellTest {
     }
 
     @Test
+    fun toolsTabShowsCalculators() {
+        compose.setContent { PartloreTheme { PartloreShell(screens = fakeScreens()) } }
+        compose.onNodeWithText("Tools").performClick()
+        compose.onNodeWithText("Open LED resistor").performClick()
+        compose.onNodeWithText("LED resistor").assertExists()
+        compose.onNodeWithText("Close calculator").performClick()
+        compose.onNodeWithText("Open divider").performClick()
+        compose.onNodeWithText("Divider page").assertExists()
+        compose.onNodeWithText("Close calculator").performClick()
+        compose.onNodeWithText("Tools page").assertExists()
+    }
+
+    @Test
     fun aHiddenTabKeepsItsPageAndItsState() {
         val counterPage: @androidx.compose.runtime.Composable (ShellNav) -> Unit = {
             var taps by rememberSaveable { mutableIntStateOf(0) }

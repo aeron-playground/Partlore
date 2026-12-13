@@ -25,6 +25,12 @@
     <string name="calc_spoken_milliwatts">%1$s milliwatts</string>
     <string name="calc_spoken_watts">%1$s watts</string>
 
+    <!-- Tools tab -->
+    <string name="calc_tools_title">Tools</string>
+    <string name="calc_tools_calculators">Calculators</string>
+    <string name="calc_tools_led_detail">The resistor for an LED, from supply, LED voltage and current.</string>
+    <string name="calc_tools_divider_detail">V out from two resistors, or the pair for a target voltage.</string>
+
     <!-- LED resistor -->
     <string name="calc_led_title">LED resistor</string>
     <string name="calc_supply">Supply voltage</string>

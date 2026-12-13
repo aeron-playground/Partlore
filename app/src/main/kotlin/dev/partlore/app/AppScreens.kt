@@ -1,6 +1,11 @@
 package dev.partlore.app
 
+import dev.partlore.app.shell.LibraryScreens
 import dev.partlore.app.shell.ShellScreens
+import dev.partlore.app.shell.ToolsScreens
+import dev.partlore.feature.calculators.DividerRoute
+import dev.partlore.feature.calculators.LedResistorRoute
+import dev.partlore.feature.calculators.ToolsHomeRoute
 import dev.partlore.feature.library.CategoryRoute
 import dev.partlore.feature.library.LibraryHomeRoute
 import dev.partlore.feature.part.PartRoute
@@ -11,21 +16,30 @@ import dev.partlore.feature.settings.SettingsRoute
 
 /** The real pages, each with its ViewModel from Koin. */
 internal fun appScreens(versionName: String): ShellScreens = ShellScreens(
-    library = { nav -> LibraryHomeRoute(nav.openCategory, nav.openPart, nav.openSearch, appVersion = versionName) },
-    category = { id, nav -> CategoryRoute(id, nav.back, nav.openPart, appVersion = versionName) },
+    library =
+    LibraryScreens(
+        home = { nav -> LibraryHomeRoute(nav::openCategory, nav::openPart, nav::openSearch, appVersion = versionName) },
+        category = { id, nav -> CategoryRoute(id, nav::back, nav::openPart, appVersion = versionName) },
+    ),
     part = { id, openGotchas, nav ->
         PartRoute(
             id,
-            nav.back,
-            nav.openPart,
+            nav::back,
+            nav::openPart,
             appVersion = versionName,
             onOpenPinout = { nav.openPinout(it, null) },
             openGotchas = openGotchas,
         )
     },
-    pinout = { id, pin, nav -> PinoutRoute(id, nav.back, appVersion = versionName, pinId = pin) },
+    pinout = { id, pin, nav -> PinoutRoute(id, nav::back, appVersion = versionName, pinId = pin) },
     search = { nav ->
-        SearchRoute(SearchActions(nav.openPart, nav.openPinout, nav.openGotchas), appVersion = versionName)
+        SearchRoute(SearchActions(nav::openPart, nav::openPinout, nav::openGotchas), appVersion = versionName)
     },
-    settings = { nav -> SettingsRoute(versionName = versionName, onBack = nav.back) },
+    settings = { nav -> SettingsRoute(versionName = versionName, onBack = nav::back) },
+    tools =
+    ToolsScreens(
+        home = { nav -> ToolsHomeRoute(onOpenLedResistor = { nav.openLedResistor(null) }, nav::openDivider) },
+        ledResistor = { partId, nav -> LedResistorRoute(partId, nav::back) },
+        divider = { nav -> DividerRoute(nav::back) },
+    ),
 )

@@ -4,6 +4,7 @@ import dev.partlore.core.content.ContentRepository
 import dev.partlore.core.content.PackContentRepository
 import dev.partlore.core.content.PackInstaller
 import dev.partlore.core.userdata.userDataModule
+import dev.partlore.feature.calculators.calculatorsModule
 import dev.partlore.feature.library.libraryModule
 import dev.partlore.feature.onboarding.onboardingModule
 import dev.partlore.feature.part.partModule
@@ -40,5 +41,6 @@ val appModules =
         partModule,
         pinoutModule,
         searchModule,
+        calculatorsModule,
         appModule,
     )
