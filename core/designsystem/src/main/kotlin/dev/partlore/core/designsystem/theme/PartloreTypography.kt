@@ -45,6 +45,15 @@ data class PartloreTypography(
         TextStyle(fontFamily = Atkinson, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, lineHeight = 20.sp),
     val caption: TextStyle =
         TextStyle(fontFamily = Atkinson, fontWeight = FontWeight.Medium, fontSize = 12.sp, lineHeight = 16.sp),
+    // The big calculator result.
+    val monoL: TextStyle =
+        TextStyle(
+            fontFamily = JetBrainsMono,
+            fontWeight = FontWeight.Medium,
+            fontSize = 32.sp,
+            lineHeight = 38.sp,
+            fontFeatureSettings = MONO_FEATURES,
+        ),
     val monoM: TextStyle =
         TextStyle(
             fontFamily = JetBrainsMono,
@@ -69,5 +78,5 @@ internal val DefaultTypography = PartloreTypography()
 fun PartloreTypography.namedStyles(): List<Pair<String, TextStyle>> = listOf(
     "displayL" to displayL, "displayM" to displayM, "headline" to headline, "title" to title,
     "bodyL" to bodyL, "bodyM" to bodyM, "label" to label, "caption" to caption,
-    "monoM" to monoM, "monoS" to monoS,
+    "monoL" to monoL, "monoM" to monoM, "monoS" to monoS,
 )

@@ -15,10 +15,14 @@ class TypographyTest {
         }
     }
 
+    // The spec's ten styles, plus monoL for the big calculator result.
     @Test
-    fun allTenSpecStylesExist() {
+    fun theSpecStylesAndTheResultStyleExist() {
         val expected =
-            listOf("displayL", "displayM", "headline", "title", "bodyL", "bodyM", "label", "caption", "monoM", "monoS")
+            listOf(
+                "displayL", "displayM", "headline", "title", "bodyL", "bodyM", "label", "caption",
+                "monoL", "monoM", "monoS",
+            )
         assertEquals(expected, DefaultTypography.namedStyles().map { it.first })
     }
 }

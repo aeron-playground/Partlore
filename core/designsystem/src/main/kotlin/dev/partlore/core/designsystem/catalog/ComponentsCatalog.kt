@@ -13,10 +13,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import dev.partlore.core.designsystem.components.PlButton
+import dev.partlore.core.designsystem.components.PlCalculatorField
 import dev.partlore.core.designsystem.components.PlCard
 import dev.partlore.core.designsystem.components.PlChip
 import dev.partlore.core.designsystem.components.PlEmptyState
 import dev.partlore.core.designsystem.components.PlIcons
+import dev.partlore.core.designsystem.components.PlPrefillChip
+import dev.partlore.core.designsystem.components.PlResult
 import dev.partlore.core.designsystem.components.PlSegmented
 import dev.partlore.core.designsystem.components.PlSwitchRow
 import dev.partlore.core.designsystem.components.PlTextButton
@@ -65,6 +68,7 @@ fun ComponentsCatalog(modifier: Modifier = Modifier) {
                     Icon(painterResource(it), contentDescription = null, tint = PartloreTheme.colors.textPrimary)
                 }
             }
+            CalculatorSamples()
             PlEmptyState(
                 message = "Nothing saved yet. Tap ★ on any part.",
                 icon = PlIcons.Bench,
@@ -73,4 +77,13 @@ fun ComponentsCatalog(modifier: Modifier = Modifier) {
             )
         }
     }
+}
+
+@Composable
+private fun CalculatorSamples() {
+    PlCalculatorField(label = "Supply voltage", value = "3.3", onValueChange = {}, unit = "V")
+    PlCalculatorField(label = "LED current", value = "0", onValueChange = {
+    }, unit = "mA", error = "Enter a value above 0.")
+    PlResult(value = "330 Ω", label = "Resistor (E12)")
+    PlPrefillChip("Prefilled from Arduino Uno R3", removeLabel = "Remove prefill", onRemove = {})
 }
