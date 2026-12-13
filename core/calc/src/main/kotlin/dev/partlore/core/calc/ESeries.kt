@@ -16,7 +16,7 @@ class ESeries private constructor(val base: List<Int>) {
 }
 
 // Lets a value that float maths left a hair off the series (220.00000000000003) still match it.
-private const val EPSILON = 1e-9
+internal const val EPSILON = 1e-9
 private const val DECADE = 10.0
 
 /** The smallest series value at or above [ohms]. The series starts at 1 Ω and has no top. */
