@@ -89,6 +89,24 @@ internal fun HowItWorks(text: String) {
     }
 }
 
+/** Shown until every field has a value. */
+@Composable
+internal fun Waiting() {
+    Text(
+        stringResource(R.string.calc_waiting),
+        style = PartloreTheme.typography.bodyM,
+        color = PartloreTheme.colors.textSecondary,
+    )
+}
+
+/** Why a typed value can't be used, or null. Blank is no error yet: the person may still be typing. */
+internal fun inputError(text: String, value: Double?, unreadable: CalcError = CalcError.NotANumber): CalcError? = when {
+    text.isBlank() -> null
+    value == null -> unreadable
+    value <= 0 -> CalcError.NotPositive
+    else -> null
+}
+
 /** Errors the calculators share, plus the ones only one calculator can hit. */
 enum class CalcError {
     NotANumber,

@@ -79,11 +79,7 @@ internal fun LedResistorScreen(
             if (result != null) {
                 LedAnswer(result)
             } else if (view.errors.isEmpty()) {
-                Text(
-                    stringResource(R.string.calc_led_waiting),
-                    style = PartloreTheme.typography.bodyM,
-                    color = PartloreTheme.colors.textSecondary,
-                )
+                Waiting()
             }
             FormulaCard(stringResource(R.string.calc_led_formula))
             HowItWorks(stringResource(R.string.calc_led_explainer))
@@ -106,9 +102,11 @@ private fun LedAnswer(result: LedResult.Ok) {
 internal fun errorText(error: CalcError): String = stringResource(
     when (error) {
         CalcError.NotANumber -> R.string.calc_error_number
+        CalcError.NotAResistance -> R.string.calc_error_resistance
         CalcError.NotPositive -> R.string.calc_error_positive
         CalcError.LedNotBelowSupply -> R.string.calc_error_led_supply
+        CalcError.TargetNotBelowInput -> R.string.calc_error_target_input
+        CalcError.NoPair -> R.string.calc_error_no_pair
         CalcError.OutOfRange -> R.string.calc_error_range
-        else -> R.string.calc_error_number
     },
 )

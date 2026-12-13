@@ -39,6 +39,24 @@ class CalculatorsScreenshotTest {
 
     @Test fun ledInvalidLight() = shot("calc_led_invalid_light", Light) { Led(LedState(supply = "3.3", led = "3.4")) }
 
+    private val find = DividerState(vin = "5", r1 = "10k", r2 = "4k7")
+    private val pick = DividerState(mode = DividerMode.PickResistors, vin = "5", target = "3.3")
+
+    @Test fun dividerFindLight() = shot("calc_divider_find_light", Light) { Divider(find) }
+
+    @Test fun dividerFindDark() = shot("calc_divider_find_dark", Dark) { Divider(find) }
+
+    @Test
+    @Config(qualifiers = PHONE_TALL)
+    fun dividerPickLightFont200() = shot("calc_divider_pick_light_font200", Light, fontScale = 2f) { Divider(pick) }
+
+    @Test
+    @Config(qualifiers = TABLET)
+    fun dividerTablet() = shot("calc_divider_tablet", Light) { Divider(pick) }
+
+    @Composable
+    private fun Divider(state: DividerState) = DividerScreen(state, DividerActions({}, {}, {}, {}, {}), onBack = {})
+
     @Composable
     private fun Led(state: LedState) = LedResistorScreen(state, LedActions({}, {}, {}, {}), onBack = {})
 

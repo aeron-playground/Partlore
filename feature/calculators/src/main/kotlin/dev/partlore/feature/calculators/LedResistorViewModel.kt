@@ -70,20 +70,13 @@ class LedResistorViewModel(partId: String?, repository: ContentRepository) : Vie
     }
 }
 
-/** Errors per field and the result. A blank field is no error yet: the person may still be typing. */
+/** Errors per field and the result. */
 internal fun ledView(state: LedState): LedView {
     val texts = mapOf(LedField.Supply to state.supply, LedField.Led to state.led, LedField.Current to state.current)
     val numbers = texts.mapValues { parseNumber(it.value) }
-    val errors =
-        texts.mapNotNull { (field, text) ->
-            val number = numbers.getValue(field)
-            when {
-                text.isBlank() -> null
-                number == null -> field to CalcError.NotANumber
-                number <= 0 -> field to CalcError.NotPositive
-                else -> null
-            }
-        }.toMap()
+    val errors = texts.mapNotNull { (field, text) ->
+        inputError(text, numbers.getValue(field))?.let { field to it }
+    }.toMap()
     val values = LedField.entries.mapNotNull { numbers.getValue(it) }
     if (errors.isNotEmpty() || values.size < LedField.entries.size) return LedView(errors, null)
     val (supply, led, milliamps) = values
