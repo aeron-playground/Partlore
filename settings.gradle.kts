@@ -26,6 +26,7 @@ rootProject.name = "Partlore"
 include(":app")
 include(":core:designsystem")
 include(":core:model")
+include(":core:calc")
 include(":core:content")
 include(":core:packformat")
 include(":core:testing")
