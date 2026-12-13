@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared by the calculators -->
+    <string name="calc_formula">Formula</string>
+    <string name="calc_how_it_works">How it works</string>
+    <string name="calc_error_number">Enter a number, like 3.3.</string>
+    <string name="calc_error_positive">Enter a value above 0.</string>
+    <string name="calc_error_range">That is out of range. Check the units.</string>
+    <string name="calc_prefilled">Prefilled from %1$s</string>
+    <string name="calc_remove_prefill">Remove prefill</string>
+    <string name="calc_volts">volts</string>
+    <string name="calc_milliamps">milliamps</string>
+    <string name="calc_ohms">ohms</string>
+
+    <!-- What TalkBack says for a value; the screen shows "4.7 kΩ" -->
+    <string name="calc_spoken_ohms">%1$s ohms</string>
+    <string name="calc_spoken_kilohms">%1$s kilohms</string>
+    <string name="calc_spoken_megohms">%1$s megohms</string>
+    <string name="calc_spoken_volts">%1$s volts</string>
+    <string name="calc_spoken_microamps">%1$s microamps</string>
+    <string name="calc_spoken_milliamps">%1$s milliamps</string>
+    <string name="calc_spoken_amps">%1$s amps</string>
+    <string name="calc_spoken_milliwatts">%1$s milliwatts</string>
+    <string name="calc_spoken_watts">%1$s watts</string>
+
+    <!-- LED resistor -->
+    <string name="calc_led_title">LED resistor</string>
+    <string name="calc_supply">Supply voltage</string>
+    <string name="calc_led_voltage">LED forward voltage</string>
+    <string name="calc_led_voltage_hint">VF in the LED\'s datasheet, at your current.</string>
+    <string name="calc_led_current">LED current</string>
+    <string name="calc_led_result">Resistor (E12)</string>
+    <string name="calc_led_exact">Exact: %1$s</string>
+    <string name="calc_led_flows">Current: %1$s</string>
+    <string name="calc_led_power">Power in the resistor: %1$s</string>
+    <string name="calc_led_waiting">Enter all three values to see the resistor.</string>
+    <string name="calc_led_formula">R = (V supply − V LED) ÷ I</string>
+    <string name="calc_led_explainer">An LED needs a resistor in series to limit its current. The resistor drops the voltage the LED does not use. We round up to the next E12 value, so the current stays at or below your target. Driven from a pin, the high level sits a little below the supply, so the real current comes out a bit lower.</string>
+    <string name="calc_error_led_supply">The LED voltage must be lower than the supply.</string>
+</resources>
