@@ -38,7 +38,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.GraphicsMode
 
-// Native graphics measure real text; the default mode counts every letter as one pixel wide.
+// Native graphics measure real text. The default mode counts each letter as one pixel wide.
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class CalculatorComponentsTest {
@@ -79,13 +79,12 @@ class CalculatorComponentsTest {
     }
 
     // One node, so TalkBack never reads the rolling digits one by one.
-    // The merged tree drops cleared children, as TalkBack does.
     @Test
     fun resultIsOneNodeReadPolitely() {
         compose.setContent { PartloreTheme { PlResult(value = "330 Ω", label = "R", spoken = "330 ohms") } }
         compose.onNodeWithContentDescription("R: 330 ohms")
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
-        compose.onNodeWithText("3").assertDoesNotExist()
+        compose.onNodeWithText("3").assertDoesNotExist() // The merged tree drops cleared children, like TalkBack.
     }
 
     @Test
@@ -107,17 +106,17 @@ class CalculatorComponentsTest {
         assertTrue(removed)
     }
 
-    // At 200% text, a label that just fit pushed the ✕ past the chip's edge, where the clip cut it to a sliver.
-    // Many widths, so one hits that case; requiredWidth passes the test screen's own width.
+    // At 200% text a long label pushed the ✕ past the chip's edge, where the clip cut it to a sliver.
     @Test
     fun theRemoveButtonStaysInsideTheChipAtLargeText() {
-        val widths = (200..600 step 10).toList()
+        val widths = (200..600 step 10).toList() // Many widths, so one hits that case.
         compose.setContent {
             val density = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = 2f)) {
                 PartloreTheme {
                     Column(Modifier.verticalScroll(rememberScrollState())) {
                         widths.forEach { width ->
+                            // requiredWidth ignores the test screen's own width.
                             Box(Modifier.requiredWidth(width.dp).testTag("box $width")) {
                                 PlPrefillChip("Prefilled from Arduino Uno R3", "Remove $width", onRemove = {})
                             }

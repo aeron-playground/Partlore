@@ -15,7 +15,7 @@ import dev.partlore.core.model.ContentResult
 import kotlinx.coroutines.launch
 import java.math.BigDecimal
 
-/** What is typed, as typed. [current] is in milliamps; 10 mA is the design's default. */
+/** What is typed, as typed. [current] is in milliamps, 10 by default as in the design. */
 data class LedState(
     val supply: String = "",
     val led: String = "",
@@ -35,7 +35,7 @@ class LedActions(
 data class LedView(val errors: Map<LedField, CalcError>, val result: LedResult.Ok?)
 
 class LedResistorViewModel(partId: String?, repository: ContentRepository) : ViewModel() {
-    // Compose state, not a StateFlow: a text field must see each keystroke at once or it can drop letters.
+    // Compose state, not a StateFlow: a text field that sees a keystroke late can drop letters.
     var state by mutableStateOf(LedState())
         private set
 

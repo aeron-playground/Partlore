@@ -17,7 +17,7 @@ import dev.partlore.core.designsystem.theme.PartloreLayout
 import dev.partlore.core.designsystem.theme.PartloreStroke
 import dev.partlore.core.designsystem.theme.PartloreTheme
 
-/** Says where values came from ("Prefilled from Uno"); the ✕ is a 48 dp button that clears them. */
+/** Says where values came from, like "Prefilled from Uno". Its 48 dp ✕ button clears them. */
 @Composable
 fun PlPrefillChip(label: String, removeLabel: String, onRemove: () -> Unit, modifier: Modifier = Modifier) {
     val colors = PartloreTheme.colors

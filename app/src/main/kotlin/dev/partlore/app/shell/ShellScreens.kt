@@ -42,7 +42,7 @@ class ShellScreens(
     val tools: ToolsScreens,
 )
 
-/** The Library tab's own pages. Parts and pinouts open from every tab, so they sit in [ShellScreens]. */
+/** The Library tab's own pages. Parts and pinouts open from every tab, so they stay top level. */
 class LibraryScreens(
     val home: @Composable (nav: ShellNav) -> Unit,
     val category: @Composable (id: String, nav: ShellNav) -> Unit,

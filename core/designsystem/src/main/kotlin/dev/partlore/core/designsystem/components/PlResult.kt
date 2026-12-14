@@ -21,10 +21,7 @@ import androidx.compose.ui.semantics.liveRegion
 import dev.partlore.core.designsystem.theme.PartloreSprings
 import dev.partlore.core.designsystem.theme.PartloreTheme
 
-/**
- * A calculator's answer in big mono digits. A changed character rolls up into place; with reduced motion it fades.
- * TalkBack reads one node, "label: spoken", and speaks it again politely when it changes.
- */
+/** A calculator's answer in big mono digits. TalkBack reads it as one node: "label: spoken". */
 @Composable
 fun PlResult(value: String, label: String, modifier: Modifier = Modifier, spoken: String = value) {
     val colors = PartloreTheme.colors
@@ -33,7 +30,7 @@ fun PlResult(value: String, label: String, modifier: Modifier = Modifier, spoken
     Column(
         modifier.clearAndSetSemantics {
             contentDescription = "$label: $spoken"
-            liveRegion = LiveRegionMode.Polite
+            liveRegion = LiveRegionMode.Polite // Read again, politely, when it changes.
         },
         verticalArrangement = Arrangement.spacedBy(PartloreTheme.spacing.space4),
     ) {
@@ -44,6 +41,7 @@ fun PlResult(value: String, label: String, modifier: Modifier = Modifier, spoken
                     AnimatedContent(
                         targetState = char,
                         transitionSpec = {
+                            // A changed character rolls up into place. With reduced motion it fades.
                             if (motion.reduced) {
                                 fadeIn(motion.fade()) togetherWith fadeOut(motion.fade())
                             } else {

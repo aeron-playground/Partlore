@@ -13,7 +13,7 @@ import dev.partlore.core.designsystem.theme.PartloreTheme
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
-/** The LED resistor calculator; [partId] fills the supply with that part's logic level. */
+/** The LED resistor calculator. [partId] fills the supply with that part's logic level. */
 @Composable
 fun LedResistorRoute(
     partId: String?,

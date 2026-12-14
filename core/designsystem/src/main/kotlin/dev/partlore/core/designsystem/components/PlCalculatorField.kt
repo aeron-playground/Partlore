@@ -27,7 +27,7 @@ import dev.partlore.core.designsystem.theme.PartloreLayout
 import dev.partlore.core.designsystem.theme.PartloreStroke
 import dev.partlore.core.designsystem.theme.PartloreTheme
 
-/** A number input with its unit after the value. TalkBack reads "label, spokenUnit" on the field itself. */
+/** A number input with its unit after the value. TalkBack reads "label, spokenUnit". */
 @Composable
 fun PlCalculatorField(
     label: String,

@@ -23,7 +23,7 @@ import dev.partlore.core.designsystem.components.PlTopBar
 import dev.partlore.core.designsystem.theme.PartloreLayout
 import dev.partlore.core.designsystem.theme.PartloreTheme
 
-/** A calculator's page: the inputs, then the answer. From the expanded width up they sit side by side. */
+/** A calculator's page: inputs, then the answer. From the expanded width up, side by side. */
 @Composable
 internal fun CalculatorPage(
     title: String,
@@ -53,7 +53,7 @@ internal fun CalculatorPage(
     }
 }
 
-/** One line under the result, like "Current: 9.09 mA"; TalkBack hears the units as words. */
+/** One line under the result, like "Current: 9.09 mA". TalkBack hears the units as words. */
 @Composable
 internal fun ResultDetail(text: String, spoken: String) {
     Text(
@@ -99,7 +99,7 @@ internal fun Waiting() {
     )
 }
 
-/** Why a typed value can't be used, or null. Blank is no error yet: the person may still be typing. */
+/** Why a typed value can't be used, or null. Blank is no error: the person may still be typing. */
 internal fun inputError(text: String, value: Double?, unreadable: CalcError = CalcError.NotANumber): CalcError? = when {
     text.isBlank() -> null
     value == null -> unreadable
