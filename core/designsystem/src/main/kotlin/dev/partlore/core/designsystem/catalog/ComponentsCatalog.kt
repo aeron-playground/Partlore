@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import dev.partlore.core.designsystem.components.PlActionChip
 import dev.partlore.core.designsystem.components.PlButton
 import dev.partlore.core.designsystem.components.PlCalculatorField
 import dev.partlore.core.designsystem.components.PlCard
@@ -48,6 +49,7 @@ fun ComponentsCatalog(modifier: Modifier = Modifier) {
                 PlChip("ESP32", selected = true, onClick = {})
                 PlChip("Arduino", selected = false, onClick = {})
                 PlChip("Pico", selected = true, onClick = {})
+                PlActionChip("LED resistor", onClick = {})
             }
             Row(horizontalArrangement = Arrangement.spacedBy(spacing.space8)) {
                 PlButton("Continue", onClick = {})
