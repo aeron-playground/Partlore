@@ -13,9 +13,9 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import dev.partlore.core.designsystem.components.PlActionChip
 import dev.partlore.core.designsystem.components.PlButton
 import dev.partlore.core.designsystem.components.PlCard
-import dev.partlore.core.designsystem.components.PlChip
 import dev.partlore.core.designsystem.components.PlGotchaCard
 import dev.partlore.core.designsystem.components.PlPinoutPreview
 import dev.partlore.core.designsystem.components.PlSpecRow
@@ -170,5 +170,5 @@ private fun PinoutBlock(page: PartPage, actions: PartActions, modifier: Modifier
 // Calculators that start from this part's values. Only the LED one so far.
 @Composable
 private fun ToolsBlock(actions: PartActions) {
-    PlChip(stringResource(R.string.part_tool_led), selected = false, onClick = { actions.open(PartLink.LedResistor) })
+    PlActionChip(stringResource(R.string.part_tool_led), onClick = { actions.open(PartLink.LedResistor) })
 }

@@ -52,22 +52,15 @@ internal enum class PartSection(@StringRes val chip: Int, @StringRes val title: 
     Sources(R.string.part_section_sources, R.string.part_sources_title),
 }
 
-/** The sections this part has something for. Sources is always there. */
+/** The sections this part has data for. Tools needs a logic level for the LED calculator. */
 internal fun PartPage.sections(): List<PartSection> = PartSection.entries.filter { section ->
     when (section) {
         PartSection.Specs -> specs.isNotEmpty() || absoluteMax.isNotEmpty()
-
         PartSection.Pinout -> pinout != null
-
         PartSection.I2c -> i2c.isNotEmpty()
-
         PartSection.Gotchas -> gotchas.isNotEmpty()
-
         PartSection.Tools -> glance.logicLevelV != null
-
-        // The LED calculator starts from it.
         PartSection.Related -> uses != null || related.isNotEmpty() || usedBy.isNotEmpty()
-
         PartSection.Sources -> true
     }
 }

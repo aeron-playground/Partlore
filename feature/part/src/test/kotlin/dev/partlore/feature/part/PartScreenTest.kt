@@ -7,7 +7,10 @@ import android.content.Intent
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
@@ -197,11 +200,13 @@ class PartScreenTest {
         show()
         scrollTo(hasText("LED resistor"))
         compose.onNodeWithText("Tools for this part").assertExists()
-        compose.onNodeWithText("LED resistor").performClick()
+        compose.onNodeWithText("LED resistor")
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
+            .performClick()
         assertEquals(listOf("led:example/devboard-v1"), opened)
     }
 
-    // Checked on the list itself: the page only builds the rows on screen, so a missing row proves nothing.
+    // Checked on sections(): the page builds only visible rows, so a missing row proves nothing.
     @Test
     fun noLogicLevelNoToolsSection() {
         val board = SampleContent.devBoard
