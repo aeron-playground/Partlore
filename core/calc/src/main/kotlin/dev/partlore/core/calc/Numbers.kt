@@ -11,17 +11,20 @@ private val PLAIN_NUMBER = Regex("""[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?""")
 private val OHMS = Regex("""(\d*\.?\d*)\s*([kKMR]?)(\d*)""")
 private val OHM_WORD = Regex("""\s*(?i:ohms?|Ω)$""")
 
+// "4,700" could be 4.7 or 4700, so a comma before exactly three digits is refused.
+private val THOUSANDS = Regex("""[+-]?[1-9]\d{0,2},\d{3}(\D.*)?""")
+
+/** The text with its decimal comma made a point. Null when the comma may separate thousands. */
+private fun commaAsPoint(text: String): String? = text.trim().takeUnless(THOUSANDS::matches)?.replace(',', '.')
+
 /** A number as people type it: "3.3" or "3,3". Null for anything half-typed or not finite. */
-fun parseNumber(text: String): Double? {
-    val clean = text.trim().replace(',', '.')
-    if (!PLAIN_NUMBER.matches(clean)) return null
-    return clean.toDouble().takeIf { it.isFinite() }
-}
+fun parseNumber(text: String): Double? =
+    commaAsPoint(text)?.takeIf(PLAIN_NUMBER::matches)?.toDouble()?.takeIf { it.isFinite() }
 
 /** A resistance in ohms: "470", "470R", "4.7k", "4k7", "1M", "2.2 kΩ". Lowercase "m" is refused. */
 fun parseOhms(text: String): Double? {
-    val clean = text.trim().replace(',', '.').replace(OHM_WORD, "").trim()
-    val (whole, letter, after) = OHMS.matchEntire(clean)?.destructured ?: return null
+    val clean = commaAsPoint(text)?.replace(OHM_WORD, "")?.trim()
+    val (whole, letter, after) = clean?.let(OHMS::matchEntire)?.destructured ?: return null
     val number =
         when {
             after.isEmpty() -> parseNumber(whole)
@@ -53,7 +56,7 @@ enum class SiPrefix(val symbol: String, val factor: Double) {
 /** A number ready to show next to its prefix: "4.7" and [SiPrefix.Kilo] for 4.7 kΩ. */
 data class Scaled(val number: String, val prefix: SiPrefix)
 
-/** Rounds to [significant] digits, then picks the biggest of [prefixes] that keeps the number at 1 or more. */
+/** Rounds to [significant] digits, then takes the biggest prefix that keeps the number ≥ 1. */
 fun scale(value: Double, prefixes: List<SiPrefix>, significant: Int): Scaled {
     val rounded = BigDecimal.valueOf(value).round(MathContext(significant, RoundingMode.HALF_UP))
     val sorted = prefixes.sortedBy { it.factor }

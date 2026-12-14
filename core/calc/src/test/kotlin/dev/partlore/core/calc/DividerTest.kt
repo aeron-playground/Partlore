@@ -61,4 +61,9 @@ class DividerTest {
     fun hugeResistorsAreOutOfRange() {
         assertEquals(DividerResult.Invalid(DividerProblem.OutOfRange), dividerOut(5.0, 1e308, 1e308))
     }
+
+    @Test
+    fun aCurrentPastTheLargestDoubleIsOutOfRange() {
+        assertEquals(DividerResult.Invalid(DividerProblem.OutOfRange), dividerOut(1e308, 0.1, 0.1))
+    }
 }

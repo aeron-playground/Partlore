@@ -59,4 +59,15 @@ class NumbersTest {
     fun roundingUpMovesToTheNextPrefix() {
         assertEquals(Scaled("1", SiPrefix.Kilo), scale(999.6, listOf(SiPrefix.None, SiPrefix.Kilo), 3))
     }
+
+    // "4,700" could be 4.7 or 4700, and a wrong guess is a wrong resistor.
+    @Test
+    fun refusesThousandsSeparators() {
+        listOf("1,000", "3,300", "-1,000", "100,000").forEach { assertNull(it, parseNumber(it)) }
+        listOf("4,700", "10,000", "4,700k", "4,700 Ω", "1,000,000").forEach { assertNull(it, parseOhms(it)) }
+        assertEquals(0.125, parseNumber("0,125")!!, 0.0)
+        assertEquals(3.3, parseNumber("3,3")!!, 0.0)
+        assertEquals(1.0, parseNumber("1,0000")!!, 0.0)
+        assertEquals(4700.0, parseOhms("4,7k")!!, 1e-9)
+    }
 }

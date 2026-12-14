@@ -44,4 +44,11 @@ class LedResistorTest {
     fun hugeResultIsOutOfRange() {
         assertEquals(LedResult.Invalid(LedProblem.OutOfRange), ledResistor(5.0, 2.0, 1e-320))
     }
+
+    // Finite inputs can still round or multiply past the largest double.
+    @Test
+    fun aResultPastTheLargestDoubleIsOutOfRange() {
+        assertEquals(LedResult.Invalid(LedProblem.OutOfRange), ledResistor(1.7e308, 1.0, 1.0))
+        assertEquals(LedResult.Invalid(LedProblem.OutOfRange), ledResistor(1e300, 1.0, 1e9))
+    }
 }

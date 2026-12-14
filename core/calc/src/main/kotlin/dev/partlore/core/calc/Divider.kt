@@ -31,10 +31,13 @@ fun dividerOut(vIn: Double, r1: Double, r2: Double): DividerResult {
             !total.isFinite() -> DividerProblem.OutOfRange
             else -> null
         }
-    return problem?.let(DividerResult::Invalid) ?: pair(vIn, r1, r2)
+    // A tiny total can push the current past the largest double. V out never passes V in.
+    return problem?.let(DividerResult::Invalid)
+        ?: pair(vIn, r1, r2).takeIf { it.currentA.isFinite() }
+        ?: DividerResult.Invalid(DividerProblem.OutOfRange)
 }
 
-/** The E24 pair with the highest V out at or below [targetV]. Ties go to the smallest total, the stiffer divider. */
+/** The E24 pair with the highest V out at or below [targetV]. Ties go to the smaller total. */
 fun dividerPick(vIn: Double, targetV: Double): DividerResult {
     val problem =
         when {
@@ -59,5 +62,6 @@ private fun pair(vIn: Double, r1: Double, r2: Double): DividerResult.Ok {
     return DividerResult.Ok(r1 = r1, r2 = r2, vOut = vIn * (r2 / total), currentA = vIn / total)
 }
 
+// A smaller total is a stiffer divider: a load pulls its V out down less.
 private fun DividerResult.Ok.beats(other: DividerResult.Ok): Boolean =
     vOut > other.vOut * (1 + EPSILON) || (vOut >= other.vOut * (1 - EPSILON) && r1 + r2 < other.r1 + other.r2)
