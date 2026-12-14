@@ -59,7 +59,7 @@
     <string name="calc_divider_r2">R2</string>
     <string name="calc_divider_current">Current through the divider: %1$s</string>
     <string name="calc_divider_formula">V out = V in × R2 ÷ (R1 + R2)</string>
-    <string name="calc_divider_explainer">Two resistors in series split the input voltage. The pair always draws a current, even with nothing connected. A load on V out pulls it lower, so keep the load much larger than R2. Pick resistors tries standard E24 pairs from 10 kΩ to 1 MΩ in total and picks the one closest to your target without going over.</string>
+    <string name="calc_divider_explainer">Two resistors in series split the input voltage. The pair always draws a current, even with nothing connected. A load on V out pulls it lower, so keep the load much larger than R2. Pick resistors tries standard E24 pairs from 10 kΩ to 1 MΩ in total and picks the one closest to your target without going over. That is for exact values. Real resistors are off by their tolerance, so leave some margin.</string>
     <string name="calc_error_target_input">The target must be lower than the input voltage.</string>
     <string name="calc_error_no_pair">No standard pair gets that low. Try a larger target.</string>
 </resources>

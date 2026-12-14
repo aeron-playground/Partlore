@@ -42,4 +42,11 @@ class DividerScreenTest {
         show(DividerState(vin = "5", r1 = "4m7", r2 = "10k"))
         compose.onNodeWithText("Enter a resistance, like 4.7k or 4k7.").assertExists()
     }
+
+    // "Without going over" holds for exact values only: 5% parts can land above the target.
+    @Test
+    fun explainerWarnsAboutTolerance() {
+        show(DividerState())
+        compose.onNodeWithText("Real resistors are off by their tolerance", substring = true).assertExists()
+    }
 }
