@@ -24,6 +24,9 @@
     <string name="part_section_specs">Specs</string>
     <string name="part_section_i2c">I²C</string>
     <string name="part_section_gotchas">Gotchas</string>
+    <string name="part_section_tools">Tools</string>
+    <string name="part_tools_title">Tools for this part</string>
+    <string name="part_tool_led">LED resistor</string>
     <string name="part_section_related">Related</string>
     <string name="part_section_sources">Sources</string>
     <string name="part_key_specs">Key specs</string>

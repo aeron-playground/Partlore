@@ -29,6 +29,7 @@ internal fun appScreens(versionName: String): ShellScreens = ShellScreens(
             appVersion = versionName,
             onOpenPinout = { nav.openPinout(it, null) },
             openGotchas = openGotchas,
+            onOpenLedResistor = nav::openLedResistor,
         )
     },
     pinout = { id, pin, nav -> PinoutRoute(id, nav::back, appVersion = versionName, pinId = pin) },
