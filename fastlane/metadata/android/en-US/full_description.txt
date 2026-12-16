@@ -1,0 +1,13 @@
+Partlore is a pocket reference for the boards and chips on your bench. It works offline, has no ads and collects nothing.
+
+Tap any pin on a board to see what it does and what to watch out for. Search a part name or a pin label like "D13" or "GPIO0", and jump straight to the answer.
+
+Every spec and pin links to the datasheet or page it came from, and each part shows how well it has been checked. Gotchas collect the things datasheets bury, like which pins choose the boot mode, or which ones are not 5 V tolerant.
+
+Tools: an LED resistor calculator that rounds up to the next standard value, and a voltage divider that works out V out or picks a resistor pair for a target voltage.
+
+This is an early version. It has pinouts and gotchas for the Arduino UNO R3, the ESP32-DevKitC V4 with the ESP32-WROOM-32E module, and that module on its own. The ESP32-S3-DevKitC-1 and ESP32-C3-DevKitM-1 have overview pages only, because their pins are not checked yet. More boards and sensors are on the way.
+
+Partlore is open source (Apache 2.0) and its content is CC BY-SA 4.0. Found a wrong value? Report it from the part page or on GitHub.
+
+Arduino, Espressif and ESP32 are trademarks of their owners. Partlore is not affiliated with them.
