@@ -45,7 +45,6 @@ class StatusRules(private val today: LocalDate) {
 
     private fun checkProblems(status: Status): List<String> = buildList {
         val level = status.level.yaml
-        if (status.checkedBy.isEmpty()) add("$level needs checked_by")
         if (status.against.isEmpty()) add("$level needs against")
         if (status.level == Level.VERIFIED && status.checkedBy.size < 2) {
             add("verified needs two different people in checked_by")

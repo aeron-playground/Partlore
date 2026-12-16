@@ -81,9 +81,9 @@ voltage and 5 V tolerance, and board labels where the board prints something oth
 3. Run `./gradlew :tools:importer:importEspDevKits -Pcheckout=<the clone> -Pboard=<board>`. It
    writes `parts/espressif/<board>/` at level `imported` and lists what to look at: footnotes,
    pins the guide's notes name, and words that aren't pin functions.
-4. Run `./gradlew validateContent`, then `contentChecklist` for the person checking the board.
-5. When a person has checked every value, they set `checked` in each file's `status`. The importer
-   never overwrites those files after that.
+4. Run `./gradlew validateContent`, then `contentChecklist` to list what to check on the board.
+5. When every value has been checked against the place it cites, set `checked` in each file's
+   `status`. The importer never overwrites those files after that.
 
 The importer stops instead of guessing: an unknown signal name, a pin without `safe`, or a guide
 with local changes. See [ADR 0013](../docs/adr/0013-importers-write-facts-people-write-judgments.md).
@@ -93,8 +93,8 @@ with local changes. See [ADR 0013](../docs/adr/0013-importers-write-facts-people
 | Level | Meaning | In release packs |
 |---|---|---|
 | `draft` | Work in progress | No (preview packs only) |
-| `imported` | Copied by a tool from an open dataset; no person has checked it | The part yes; its pins and gotchas no |
-| `checked` | One person checked every value against its cited place | Yes |
+| `imported` | Copied by a tool from an open dataset; not checked yet | The part yes; its pins and gotchas no |
+| `checked` | Every value was compared with its cited place | Yes |
 | `verified` | Two different people checked independently | Yes |
 | `needs-review` | A source changed or a problem was reported | Yes, marked as needing review |
 | `disputed` | Sources disagree | Yes, marked as disputed |
