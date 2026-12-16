@@ -14,24 +14,26 @@ import dev.partlore.feature.pinout.PinoutScreen
 
 /** Stand-in pages that say which page is open and offer a button to move on. */
 internal fun fakeScreens(settings: @Composable (ShellNav) -> Unit = { Text("Settings page") }) = ShellScreens(
-    library = { nav -> PlButton("Open boards", onClick = { nav.openCategory("boards") }) },
-    category = { id, nav ->
-        Column {
-            Text("Category $id")
-            PlButton("Open the dev board", onClick = { nav.openPart("example/devboard-v1") })
-        }
-    },
+    library = LibraryScreens(
+        home = { nav -> PlButton("Open boards", onClick = { nav.openCategory("boards") }) },
+        category = { id, nav ->
+            Column {
+                Text("Category $id")
+                PlButton("Open the dev board", onClick = { nav.openPart("example/devboard-v1") })
+            }
+        },
+    ),
     part = { id, openGotchas, nav ->
         Column {
             Text("Part $id" + if (openGotchas) " at its gotchas" else "")
-            PlButton("Go back", onClick = nav.back)
+            PlButton("Go back", onClick = nav::back)
             PlButton("Open pinout", onClick = { nav.openPinout(id, null) })
         }
     },
     pinout = { id, pin, nav ->
         Column {
             Text("Pinout $id" + pin?.let { " on $it" }.orEmpty())
-            PlButton("Close pinout", onClick = nav.back)
+            PlButton("Close pinout", onClick = nav::back)
         }
     },
     search = { nav ->
@@ -42,22 +44,52 @@ internal fun fakeScreens(settings: @Composable (ShellNav) -> Unit = { Text("Sett
         }
     },
     settings = settings,
+    tools = ToolsScreens(
+        home = { nav ->
+            Column {
+                Text("Tools page")
+                PlButton("Open LED resistor", onClick = { nav.openLedResistor(null) })
+                PlButton("Open divider", onClick = nav::openDivider)
+            }
+        },
+        ledResistor = { partId, nav ->
+            Column {
+                Text("LED resistor" + partId?.let { " for $it" }.orEmpty())
+                PlButton("Close calculator", onClick = nav::back)
+            }
+        },
+        divider = { nav ->
+            Column {
+                Text("Divider page")
+                PlButton("Close calculator", onClick = nav::back)
+            }
+        },
+    ),
 )
 
 /** The real screens with sample content, for screenshots. */
 internal fun sampleScreens() = ShellScreens(
-    library = { nav ->
-        LibraryHomeScreen(ContentResult.Ok(SampleContent.library), nav.openCategory, nav.openPart, nav.openSearch)
-    },
-    category = { _, nav ->
-        CategoryScreen(ContentResult.Ok(CategoryState(SampleContent.boards)), nav.back, nav.openPart, onAction = {})
-    },
+    library = LibraryScreens(
+        home = { nav ->
+            LibraryHomeScreen(
+                ContentResult.Ok(SampleContent.library),
+                nav::openCategory,
+                nav::openPart,
+                nav::openSearch,
+            )
+        },
+        category = { _, nav ->
+            CategoryScreen(ContentResult.Ok(CategoryState(SampleContent.boards)), nav::back, nav::openPart, onAction = {
+            })
+        },
+    ),
     part = { _, _, nav ->
-        PartScreen(ContentResult.Ok(SampleContent.devBoard), nav.back, nav.openPart, onOpenPinout = {
+        PartScreen(ContentResult.Ok(SampleContent.devBoard), nav::back, nav::openPart, onOpenPinout = {
             nav.openPinout(it, null)
         })
     },
-    pinout = { _, _, nav -> PinoutScreen(ContentResult.NotFound, onBack = nav.back, onAction = {}) },
+    pinout = { _, _, nav -> PinoutScreen(ContentResult.NotFound, onBack = nav::back, onAction = {}) },
     search = {},
     settings = {},
+    tools = ToolsScreens(home = {}, ledResistor = { _, _ -> }, divider = {}),
 )

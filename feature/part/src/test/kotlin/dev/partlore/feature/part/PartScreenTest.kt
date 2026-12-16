@@ -7,7 +7,10 @@ import android.content.Intent
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
@@ -33,6 +36,8 @@ import dev.partlore.core.model.VerificationLevel
 import dev.partlore.core.testing.SampleContent
 import dev.partlore.core.testing.registerComponentActivity
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
@@ -62,10 +67,13 @@ class PartScreenTest {
         compose.setContent {
             CompositionLocalProvider(LocalUriHandler provides uri) {
                 PartloreTheme {
-                    PartScreen(state, onBack = {}, onOpenPart = { opened += it }, onOpenPinout = {
-                        opened +=
-                            "pinout:$it"
-                    })
+                    PartScreen(
+                        state,
+                        onBack = {},
+                        onOpenPart = { opened += it },
+                        onOpenPinout = { opened += "pinout:$it" },
+                        onOpenLedResistor = { opened += "led:$it" },
+                    )
                 }
             }
         }
@@ -185,6 +193,26 @@ class PartScreenTest {
         scrollTo(hasText("Example Classic Board"))
         compose.onNodeWithText("Example Classic Board").performClick()
         assertEquals(listOf("example/classic-board"), opened)
+    }
+
+    @Test
+    fun toolsSectionOpensLedCalculator() {
+        show()
+        scrollTo(hasText("LED resistor"))
+        compose.onNodeWithText("Tools for this part").assertExists()
+        compose.onNodeWithText("LED resistor")
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
+            .performClick()
+        assertEquals(listOf("led:example/devboard-v1"), opened)
+    }
+
+    // Checked on sections(): the page builds only visible rows, so a missing row proves nothing.
+    @Test
+    fun noLogicLevelNoToolsSection() {
+        val board = SampleContent.devBoard
+        assertTrue(PartSection.Tools in board.sections())
+        val noLevel = board.copy(glance = board.glance.copy(logicLevelV = null))
+        assertFalse(PartSection.Tools in noLevel.sections())
     }
 
     @Test

@@ -5,6 +5,8 @@ import dev.partlore.core.content.ContentRepository
 import dev.partlore.core.content.PackContentRepository
 import dev.partlore.core.testing.FakeContentRepository
 import dev.partlore.core.userdata.UserSettingsRepository
+import dev.partlore.feature.calculators.DividerViewModel
+import dev.partlore.feature.calculators.LedResistorViewModel
 import dev.partlore.feature.library.CategoryViewModel
 import dev.partlore.feature.library.LibraryHomeViewModel
 import dev.partlore.feature.onboarding.OnboardingViewModel
@@ -56,6 +58,9 @@ class KoinGraphTest {
         assertNotNull(koin.get<PinoutViewModel> { parametersOf("example/devboard-v1", null) })
         assertNotNull(koin.get<PinoutViewModel> { parametersOf("example/devboard-v1", "io21") })
         assertNotNull(koin.get<SearchViewModel>())
+        assertNotNull(koin.get<LedResistorViewModel> { parametersOf(null) })
+        assertNotNull(koin.get<LedResistorViewModel> { parametersOf("example/devboard-v1") })
+        assertNotNull(koin.get<DividerViewModel>())
     }
 
     @Test

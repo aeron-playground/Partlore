@@ -20,8 +20,10 @@ The code is split into these modules:
 | `core:model` | Plain Kotlin types shared by everything (settings, and later parts and pins) |
 | `core:userdata` | What the user chooses, saved on the device with DataStore |
 | `core:testing` | Test helpers and fakes, used only by tests |
+| `core:calc` | Calculator maths in plain Kotlin: E-series, number parsing, LED resistor, voltage divider |
 | `feature:settings` | The Settings screen and its ViewModel |
 | `feature:onboarding` | The first-launch pages and their ViewModel |
+| `feature:calculators` | The Tools tab start page and the calculator screens |
 
 Two rules keep the graph simple:
 

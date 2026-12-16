@@ -15,11 +15,7 @@ import dev.partlore.core.designsystem.components.PlIcons
 import dev.partlore.core.designsystem.components.PlTopBar
 import dev.partlore.core.designsystem.theme.PartloreTheme
 
-// Start pages for the tabs that don't have content yet. Tools fills up in a later build step.
-
-@Composable
-fun ToolsHomeScreen(modifier: Modifier = Modifier) =
-    TabHome(stringResource(R.string.tab_tools), stringResource(R.string.tools_empty), PlIcons.Tools, modifier)
+// Start page for the Bench tab, which has no content yet.
 
 @Composable
 fun BenchHomeScreen(onOpenSettings: () -> Unit, modifier: Modifier = Modifier) {
@@ -34,13 +30,5 @@ fun BenchHomeScreen(onOpenSettings: () -> Unit, modifier: Modifier = Modifier) {
             }
         }
         PlEmptyState(message = stringResource(R.string.bench_empty), icon = PlIcons.Bench)
-    }
-}
-
-@Composable
-private fun TabHome(title: String, message: String, icon: Int, modifier: Modifier = Modifier) {
-    Column(modifier.fillMaxSize().background(PartloreTheme.colors.bg)) {
-        PlTopBar(title = title, large = true)
-        PlEmptyState(message = message, icon = icon)
     }
 }

@@ -23,6 +23,8 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import dev.partlore.app.navigation.BenchHomeKey
 import dev.partlore.app.navigation.CategoryKey
+import dev.partlore.app.navigation.DividerKey
+import dev.partlore.app.navigation.LedResistorKey
 import dev.partlore.app.navigation.LibraryHomeKey
 import dev.partlore.app.navigation.PartKey
 import dev.partlore.app.navigation.PinoutKey
@@ -48,12 +50,14 @@ fun PartloreShell(screens: ShellScreens, modifier: Modifier = Modifier, tabs: Ta
     val nav = rememberShellNav(tabs)
     val provider =
         entryProvider<NavKey> {
-            entry<LibraryHomeKey> { screens.library(nav) }
-            entry<CategoryKey> { key -> screens.category(key.id, nav) }
+            entry<LibraryHomeKey> { screens.library.home(nav) }
+            entry<CategoryKey> { key -> screens.library.category(key.id, nav) }
             entry<PartKey> { key -> screens.part(key.id, key.gotchas, nav) }
             entry<PinoutKey> { key -> screens.pinout(key.partId, key.pinId, nav) }
             entry<SearchHomeKey> { screens.search(nav) }
-            entry<ToolsHomeKey> { ToolsHomeScreen() }
+            entry<ToolsHomeKey> { screens.tools.home(nav) }
+            entry<LedResistorKey> { key -> screens.tools.ledResistor(key.partId, nav) }
+            entry<DividerKey> { screens.tools.divider(nav) }
             entry<BenchHomeKey> { BenchHomeScreen(onOpenSettings = { tabs.navigate(SettingsKey) }) }
             entry<SettingsKey> { screens.settings(nav) }
         }
@@ -93,16 +97,7 @@ fun PartloreShell(screens: ShellScreens, modifier: Modifier = Modifier, tabs: Ta
 }
 
 @Composable
-private fun rememberShellNav(tabs: TabsState): ShellNav = remember(tabs) {
-    ShellNav(
-        back = { tabs.back() },
-        openCategory = { tabs.navigate(CategoryKey(it)) },
-        openPart = { tabs.navigate(PartKey(it)) },
-        openSearch = { tabs.select(Tab.Search) },
-        openPinout = { part, pin -> tabs.navigate(PinoutKey(part, pin)) },
-        openGotchas = { tabs.navigate(PartKey(it, gotchas = true)) },
-    )
-}
+private fun rememberShellNav(tabs: TabsState): ShellNav = remember(tabs) { ShellNav(tabs) }
 
 internal fun pageTransition(motion: PartloreMotion, forward: Boolean): ContentTransform {
     if (motion.reduced) return fadeIn(motion.fade()) togetherWith fadeOut(motion.fade())

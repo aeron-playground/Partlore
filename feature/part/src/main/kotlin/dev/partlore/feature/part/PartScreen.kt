@@ -47,21 +47,26 @@ internal enum class PartSection(@StringRes val chip: Int, @StringRes val title: 
     Pinout(R.string.part_section_pinout, R.string.part_section_pinout),
     I2c(R.string.part_section_i2c, R.string.part_i2c_title),
     Gotchas(R.string.part_section_gotchas, R.string.part_section_gotchas),
+    Tools(R.string.part_section_tools, R.string.part_tools_title),
     Related(R.string.part_section_related, R.string.part_section_related),
     Sources(R.string.part_section_sources, R.string.part_sources_title),
 }
 
-/** The sections this part has something for. Sources is always there. */
+/** The sections this part has data for. Tools needs a logic level for the LED calculator. */
 internal fun PartPage.sections(): List<PartSection> = PartSection.entries.filter { section ->
     when (section) {
         PartSection.Specs -> specs.isNotEmpty() || absoluteMax.isNotEmpty()
         PartSection.Pinout -> pinout != null
         PartSection.I2c -> i2c.isNotEmpty()
         PartSection.Gotchas -> gotchas.isNotEmpty()
+        PartSection.Tools -> glance.logicLevelV != null
         PartSection.Related -> uses != null || related.isNotEmpty() || usedBy.isNotEmpty()
         PartSection.Sources -> true
     }
 }
+
+/** Pages this part links out to. */
+internal enum class PartLink { Pinout, LedResistor }
 
 /** What the blocks of the page may ask for. */
 internal class PartActions(
@@ -70,7 +75,7 @@ internal class PartActions(
     val showStatus: () -> Unit,
     val copy: (String) -> Unit,
     val goTo: (PartSection) -> Unit,
-    val openPinout: () -> Unit,
+    val open: (PartLink) -> Unit,
 )
 
 @Composable
@@ -82,10 +87,11 @@ fun PartRoute(
     appVersion: String? = null,
     onOpenPinout: (String) -> Unit = {},
     openGotchas: Boolean = false,
+    onOpenLedResistor: (String) -> Unit = {},
     viewModel: PartViewModel = koinViewModel(parameters = { parametersOf(id) }),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    PartScreen(state, onBack, onOpenPart, modifier, appVersion, onOpenPinout, openGotchas)
+    PartScreen(state, onBack, onOpenPart, modifier, appVersion, onOpenPinout, openGotchas, onOpenLedResistor)
 }
 
 @Composable
@@ -97,10 +103,21 @@ fun PartScreen(
     appVersion: String? = null,
     onOpenPinout: (String) -> Unit = {},
     openGotchas: Boolean = false,
+    onOpenLedResistor: (String) -> Unit = {},
 ) {
     Column(modifier.fillMaxSize().background(PartloreTheme.colors.bg)) {
         if (state is ContentResult.Ok) {
-            PartContent(state.value, onBack, onOpenPart, onOpenPinout, openGotchas)
+            val id = state.value.id
+            val open =
+                remember(id, onOpenPinout, onOpenLedResistor) {
+                    { link: PartLink ->
+                        when (link) {
+                            PartLink.Pinout -> onOpenPinout(id)
+                            PartLink.LedResistor -> onOpenLedResistor(id)
+                        }
+                    }
+                }
+            PartContent(state.value, onBack, onOpenPart, open, openGotchas)
         } else {
             PlTopBar(title = "", onBack = onBack)
             when (state) {
@@ -117,7 +134,7 @@ private fun PartContent(
     page: PartPage,
     onBack: () -> Unit,
     onOpenPart: (String) -> Unit,
-    onOpenPinout: (String) -> Unit,
+    onOpen: (PartLink) -> Unit,
     openGotchas: Boolean,
     modifier: Modifier = Modifier,
 ) {
@@ -129,8 +146,7 @@ private fun PartContent(
     val scrolled by remember { derivedStateOf { list.firstVisibleItemIndex > 0 } }
     val current by remember(sections) { derivedStateOf { currentSection(list, sections.size) } }
     var sheet by remember { mutableStateOf<PartSheet?>(null) }
-    val openPinout = remember(page.id, onOpenPinout) { { onOpenPinout(page.id) } }
-    val actions = rememberPartActions(list, sections, onOpenPart, openPinout, onSheet = { sheet = it })
+    val actions = rememberPartActions(list, sections, onOpenPart, onOpen, onSheet = { sheet = it })
     Column(modifier) {
         PlTopBar(title = if (scrolled) page.name else "", onBack = onBack)
         SectionChipsBar(scrolled, sections, current, onSelect = actions.goTo)
@@ -159,13 +175,13 @@ private fun rememberPartActions(
     list: LazyListState,
     sections: List<PartSection>,
     onOpenPart: (String) -> Unit,
-    openPinout: () -> Unit,
+    open: (PartLink) -> Unit,
     onSheet: (PartSheet) -> Unit,
 ): PartActions {
     val scope = rememberCoroutineScope()
     val clipboard = LocalClipboard.current
     val reduced = PartloreTheme.motion.reduced
-    return remember(list, sections, onOpenPart, openPinout, reduced) {
+    return remember(list, sections, onOpenPart, open, reduced) {
         PartActions(
             openPart = onOpenPart,
             showSource = { onSheet(PartSheet.Source(it)) },
@@ -176,7 +192,7 @@ private fun rememberPartActions(
                 val index = sections.indexOf(section) + 1
                 scope.launch { if (reduced) list.scrollToItem(index) else list.animateScrollToItem(index) }
             },
-            openPinout = openPinout,
+            open = open,
         )
     }
 }

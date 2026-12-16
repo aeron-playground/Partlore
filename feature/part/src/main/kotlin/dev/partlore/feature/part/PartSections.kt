@@ -13,6 +13,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import dev.partlore.core.designsystem.components.PlActionChip
 import dev.partlore.core.designsystem.components.PlButton
 import dev.partlore.core.designsystem.components.PlCard
 import dev.partlore.core.designsystem.components.PlGotchaCard
@@ -48,6 +49,7 @@ internal fun PartSectionBlock(
             PartSection.Pinout -> PinoutBlock(page, actions)
             PartSection.I2c -> I2cBlock(page, actions)
             PartSection.Gotchas -> GotchasBlock(page, actions)
+            PartSection.Tools -> ToolsBlock(actions)
             PartSection.Related -> RelatedBlock(page, actions)
             PartSection.Sources -> SourcesBlock(page, actions)
         }
@@ -161,6 +163,12 @@ private fun PinoutBlock(page: PartPage, actions: PartActions, modifier: Modifier
             style = PartloreTheme.typography.caption,
             color = PartloreTheme.colors.textSecondary,
         )
-        PlButton(stringResource(R.string.part_open_pinout), onClick = actions.openPinout)
+        PlButton(stringResource(R.string.part_open_pinout), onClick = { actions.open(PartLink.Pinout) })
     }
+}
+
+// Calculators that start from this part's values. Only the LED one so far.
+@Composable
+private fun ToolsBlock(actions: PartActions) {
+    PlActionChip(stringResource(R.string.part_tool_led), onClick = { actions.open(PartLink.LedResistor) })
 }

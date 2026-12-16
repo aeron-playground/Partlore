@@ -91,4 +91,16 @@ class PlControlsSemanticsTest {
         compose.onNodeWithText("ESP32").assertIsSelected().assert(hasRole(Role.Checkbox)).performClick()
         assertEquals(1, clicks)
     }
+
+    // An action that opens a page: TalkBack must not call it a checkbox.
+    @Test
+    fun actionChipsAreButtons() {
+        var clicks = 0
+        compose.setContent { PartloreTheme { PlActionChip("LED resistor", onClick = { clicks++ }) } }
+        compose.onNodeWithText("LED resistor")
+            .assert(hasRole(Role.Button))
+            .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Selected))
+            .performClick()
+        assertEquals(1, clicks)
+    }
 }
