@@ -1,0 +1,1 @@
+Offline pinouts, specs and gotchas for dev boards. Every value has a source.

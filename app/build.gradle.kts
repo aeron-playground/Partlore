@@ -115,3 +115,8 @@ androidComponents {
         variant.sources.assets?.addGeneratedSourceDirectory(copy, CopyPackTask::outputDir)
     }
 }
+
+// StoreListingTest reads the store listing, so a listing change must re-run the tests.
+tasks.withType<Test>().configureEach {
+    inputs.dir(rootProject.layout.projectDirectory.dir("fastlane")).withPathSensitivity(PathSensitivity.RELATIVE)
+}
