@@ -70,10 +70,10 @@ private const val BANNER_WIDTH_PX = 1024
 private const val BANNER_HEIGHT_PX = 500
 private val IMAGES = File("../fastlane/metadata/android/en-US/images")
 
-/** Draws the store images: `STORE_IMAGES=1 ./gradlew :app:testFossDebugUnitTest --tests '*StoreImagesGenerator*'`. */
+/** Draws the store images. Runs only with STORE_IMAGES=1, inside :app:testFossDebugUnitTest. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(application = PartloreApplication::class, qualifiers = "w411dp-h731dp-xxhdpi") // 1233×2193, 9:16.
+@Config(application = PartloreApplication::class, qualifiers = "w411dp-h731dp-xxhdpi") // 1233×2193 px, close to 9:16.
 class StoreImagesGenerator {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
@@ -201,8 +201,8 @@ class StoreImagesGenerator {
     }
 
     companion object {
-        // A generator, not a check: StoreListingTest checks the files. Skipping here starts no activity.
-        @BeforeClass
+        // A generator, not a check: StoreListingTest checks the files.
+        @BeforeClass // Skipping before the compose rule means no activity starts.
         @JvmStatic
         fun onlyWhenAsked() = assumeTrue(System.getenv("STORE_IMAGES") == "1")
     }

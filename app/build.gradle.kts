@@ -116,7 +116,7 @@ androidComponents {
     }
 }
 
-// Robolectric runs on the desktop, so app tests get the desktop build of the bundled SQLite library.
+// Robolectric runs on the desktop, so app tests load the desktop build of bundled SQLite.
 val hostSqlite: Configuration by configurations.creating
 dependencies { hostSqlite("androidx.sqlite:sqlite-bundled-jvm:${libs.versions.androidx.sqlite.get()}") }
 val hostSqliteLib =
