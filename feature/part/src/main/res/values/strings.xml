@@ -55,12 +55,12 @@
     <string name="part_open_source">Open the source</string>
     <string name="part_status_title">What this status means</string>
     <string name="part_help_draft">Written from the sources, but nobody has checked it against them yet. Check the datasheet before you wire anything.</string>
-    <string name="part_help_imported">Copied by a tool from an open dataset and not checked by a person. Pins and gotchas wait until someone checks them.</string>
-    <string name="part_help_checked">One person checked every value against the place it cites.</string>
+    <string name="part_help_imported">Copied by a tool from an open dataset and not checked yet. Pins and gotchas wait until they are checked.</string>
+    <string name="part_help_checked">Every value was compared with the place it cites.</string>
     <string name="part_help_verified">Two different people checked every value against the place it cites.</string>
     <string name="part_help_needs_review">A source changed or a problem was reported. It is being checked again.</string>
     <string name="part_help_disputed">The sources disagree. Check the datasheet before you rely on this.</string>
-    <string name="part_checked_line">Checked by %1$s on %2$s, against %3$s.</string>
+    <string name="part_checked_line">Checked on %1$s, against %2$s.</string>
     <string name="part_section_pinout">Pinout</string>
     <string name="part_open_pinout">Open pinout</string>
     <string name="part_pinout_size">%1$s · %2$s</string>

@@ -37,3 +37,9 @@ The status badge shows only the level, for example "Checked" or "Verified", with
 people. Who checked each file, when, and against which sources is still shown on the part's page,
 in the Sources section and the status sheet. The badge still shows the least checked of the part's
 files.
+
+## Update 2026-12-16
+
+The app no longer shows who checked a file. The part's page and the status sheet show when it was
+checked and against which sources. A `checked` file no longer needs `checked_by`; `verified` still
+needs two different names in it.

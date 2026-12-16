@@ -155,9 +155,9 @@ Wrong pin data can damage someone's hardware. These rules are strict on purpose.
   datasheet PDF. Their licences don't allow it.
 - **No manufacturer images or logos.** Board art is drawn by contributors.
 - **Never** use leaked schematics, boardviews or confidential documents.
-- New parts start as `draft`. Before a file can become `checked`, a person compares every value
-  with the place it cites and records that in the file's `status`. `verified` needs a second,
-  different person.
+- New parts start as `draft`. Before a file can become `checked`, every value is compared with the
+  place it cites, and the check is recorded in the file's `status`. `verified` needs two different
+  people.
 
 How to add, cite and check a part: [content/README.md](content/README.md).
 

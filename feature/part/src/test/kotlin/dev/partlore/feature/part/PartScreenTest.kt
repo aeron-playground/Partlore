@@ -11,6 +11,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
@@ -216,10 +217,18 @@ class PartScreenTest {
     }
 
     @Test
-    fun aCheckedFileSaysWhoCheckedItWhenAndAgainstWhat() {
+    fun aCheckedFileSaysWhenAndAgainstWhatButNotWho() {
         val checked = FileStatus(VerificationLevel.Checked, listOf("alice"), "2026-10-04", listOf("s1"), null)
         show(ContentResult.Ok(SampleContent.devBoard.copy(partStatus = checked)))
-        scrollTo(hasText("Checked by alice on 2026-10-04, against Example DevBoard Datasheet."))
+        scrollTo(hasText("Checked on 2026-10-04, against Example DevBoard Datasheet."))
+        compose.onAllNodesWithText("alice", substring = true).assertCountEquals(0)
+    }
+
+    @Test
+    fun aCheckWithoutANameStillSaysWhenAndAgainstWhat() {
+        val checked = FileStatus(VerificationLevel.Checked, emptyList(), "2026-10-04", listOf("s1"), null)
+        show(ContentResult.Ok(SampleContent.devBoard.copy(partStatus = checked)))
+        scrollTo(hasText("Checked on 2026-10-04, against Example DevBoard Datasheet."))
     }
 
     @Test
