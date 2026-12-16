@@ -115,3 +115,32 @@ androidComponents {
         variant.sources.assets?.addGeneratedSourceDirectory(copy, CopyPackTask::outputDir)
     }
 }
+
+// Robolectric runs on the desktop, so app tests load the desktop build of bundled SQLite.
+val hostSqlite = configurations.register("hostSqlite")
+dependencies { add(hostSqlite.name, libs.androidx.sqlite.bundled.jvm) }
+val hostSqliteLib =
+    tasks.register<Sync>("hostSqliteLib") {
+        from({ hostSqlite.get().map { zipTree(it) } }) {
+            include("natives/linux_x64/libsqliteJni.so")
+            eachFile { path = name }
+        }
+        includeEmptyDirs = false
+        into(layout.buildDirectory.dir("hostSqlite"))
+    }
+
+tasks.withType<Test>().configureEach {
+    // StoreListingTest reads the store listing, so a listing change must re-run the tests.
+    inputs.dir(rootProject.layout.projectDirectory.dir("fastlane")).withPathSensitivity(PathSensitivity.RELATIVE)
+    // The store images are drawn from the release pack, the one people get.
+    dependsOn(hostSqliteLib, ":tools:packer:packReleaseAsset")
+    systemProperty(
+        "java.library.path",
+        layout.buildDirectory
+            .dir("hostSqlite")
+            .get()
+            .asFile.path,
+    )
+    systemProperty("partlore.releasePack", rootProject.file("tools/packer/build/packs/release").path)
+    inputs.property("storeImages", providers.environmentVariable("STORE_IMAGES").orElse("")) // Opt-in generator.
+}
