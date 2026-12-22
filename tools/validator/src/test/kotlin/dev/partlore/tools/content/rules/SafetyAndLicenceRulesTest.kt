@@ -44,6 +44,15 @@ class SafetyAndLicenceRulesTest {
     }
 
     @Test
+    fun anAvoidPinMayLeaveOutTheVoltage() {
+        // ESP32-S3 GPIO47 runs at 1.8 V or 3.3 V depending on the module, so no single value is true.
+        fixture.edit(pins) {
+            it.replaceFirst("    voltage: 3.3\n", "").replaceFirst("    safe: ok\n", "    safe: avoid\n")
+        }
+        assertNoProblems(fixture.problems())
+    }
+
+    @Test
     fun aPowerPinMayLeaveOutTheVoltage() {
         // A supply input like VIN accepts a range (6 to 20 V), not one voltage.
         fixture.edit(pins) { it.replace("direction: ground", "direction: power") }

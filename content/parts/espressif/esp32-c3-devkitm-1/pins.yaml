@@ -2,8 +2,9 @@
 # Written by tools:importer from Espressif's esp-dev-kits. To change it, edit the board's hints
 # file and import again.
 status:
-  level: imported
-  imported_from: { importer: esp-dev-kits, source: s1, ref: docs/en/esp32-c3-devkitm-1/user_guide.rst, on: 2026-10-31 }
+  level: checked
+  checked_on: 2026-12-22
+  against: [s1, s2, s3, s4, s5, s6]
 headers:
   - id: j1
     label: J1
@@ -133,6 +134,7 @@ pins:
       - { source: s2, section: "Description of Components" }
       - { source: s6, page: 2 }
       - { source: s4, page: 21 }
+      - { source: s4, page: 22 }
   - id: gnd-j1-8
     header: j1
     row: 1
@@ -270,11 +272,12 @@ pins:
       - { type: gpio }
       - { type: uart, signal: U0TXD }
     safe: caution
-    note: "UART0 TX, wired to the board's CP2102N USB-to-UART chip, which uploads firmware and shows the serial console."
+    note: "UART0 TX, wired to the board's CP2102N USB-to-UART chip, which uploads firmware and shows the chip's boot messages."
     cites:
       - { source: s1, ref: "docs/en/esp32-c3-devkitm-1/user_guide.rst, J3 No. 2" }
       - { source: s2, section: J3 }
       - { source: s3, page: 23 }
+      - { source: s3, page: 31 }
       - { source: s6, page: 2 }
       - { source: s4, page: 21 }
   - id: gpio20
@@ -290,11 +293,12 @@ pins:
       - { type: gpio }
       - { type: uart, signal: U0RXD }
     safe: caution
-    note: "UART0 RX, wired to the board's CP2102N USB-to-UART chip, which uploads firmware and shows the serial console."
+    note: "UART0 RX, wired to the board's CP2102N USB-to-UART chip, which uploads firmware and shows the chip's boot messages."
     cites:
       - { source: s1, ref: "docs/en/esp32-c3-devkitm-1/user_guide.rst, J3 No. 3" }
       - { source: s2, section: J3 }
       - { source: s3, page: 23 }
+      - { source: s3, page: 31 }
       - { source: s6, page: 2 }
       - { source: s4, page: 21 }
   - id: gnd-j3-4

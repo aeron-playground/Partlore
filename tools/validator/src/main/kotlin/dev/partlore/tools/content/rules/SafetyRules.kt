@@ -28,7 +28,8 @@ object SafetyRules {
         if (pin.direction in NO_FUNCTIONS && pin.functions.isNotEmpty()) {
             add("pin ${pin.id} is ${pin.direction}: it can't have functions")
         }
-        if (pin.direction in SIGNALS && pin.voltage == null) add("pin ${pin.id} needs a voltage")
+        // An avoid pin may leave it out when its voltage depends on the module variant.
+        if (pin.direction in SIGNALS && pin.voltage == null && pin.safe != "avoid") add("pin ${pin.id} needs a voltage")
         if (pin.direction in INPUTS && pin.fiveVTolerant == null) add("pin ${pin.id} needs five_v_tolerant")
     }
 

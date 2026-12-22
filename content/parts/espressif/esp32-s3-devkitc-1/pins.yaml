@@ -2,8 +2,9 @@
 # Written by tools:importer from Espressif's esp-dev-kits. To change it, edit the board's hints
 # file and import again.
 status:
-  level: imported
-  imported_from: { importer: esp-dev-kits, source: s1, ref: docs/en/esp32-s3-devkitc-1/user_guide_v1.1.rst, on: 2026-10-31 }
+  level: checked
+  checked_on: 2026-12-22
+  against: [s1, s2, s3, s4, s5, s6]
 headers:
   - id: j1
     label: J1
@@ -470,10 +471,11 @@ pins:
       - { type: uart, signal: U0TXD }
       - { type: clock, signal: CLK_OUT1 }
     safe: caution
-    note: "UART0 TX, wired to the board's CP2102N USB-to-UART chip, which uploads firmware and shows the serial console."
+    note: "UART0 TX, wired to the board's CP2102N USB-to-UART chip, which flashes firmware and lets your computer talk to the chip."
     cites:
       - { source: s1, ref: "docs/en/esp32-s3-devkitc-1/user_guide_v1.1.rst, J3 No. 2" }
       - { source: s2, section: J3 }
+      - { source: s2, section: "Description of Components" }
       - { source: s3, page: 26 }
       - { source: s6, page: 2 }
       - { source: s4, page: 27 }
@@ -491,10 +493,11 @@ pins:
       - { type: uart, signal: U0RXD }
       - { type: clock, signal: CLK_OUT2 }
     safe: caution
-    note: "UART0 RX, wired to the board's CP2102N USB-to-UART chip, which uploads firmware and shows the serial console."
+    note: "UART0 RX, wired to the board's CP2102N USB-to-UART chip, which flashes firmware and lets your computer talk to the chip."
     cites:
       - { source: s1, ref: "docs/en/esp32-s3-devkitc-1/user_guide_v1.1.rst, J3 No. 3" }
       - { source: s2, section: J3 }
+      - { source: s2, section: "Description of Components" }
       - { source: s3, page: 26 }
       - { source: s6, page: 2 }
       - { source: s4, page: 27 }
@@ -651,7 +654,7 @@ pins:
       - { type: spi, signal: SPIDQS }
       - { type: spi, signal: FSPIQ }
       - { type: spi, signal: SUBSPIQ }
-    safe: caution
+    safe: avoid
     note: "Taken by the module's octal PSRAM or flash on boards with an octal-PSRAM WROOM-1/1U (R8 and R16V models) or a WROOM-2 module; free on the others."
     cites:
       - { source: s1, ref: "docs/en/esp32-s3-devkitc-1/user_guide_v1.1.rst, J3 No. 11" }
@@ -673,7 +676,7 @@ pins:
       - { type: spi, signal: SPIIO7 }
       - { type: spi, signal: FSPICLK }
       - { type: spi, signal: SUBSPICLK }
-    safe: caution
+    safe: avoid
     note: "Taken by the module's octal PSRAM or flash on boards with an octal-PSRAM WROOM-1/1U (R8 and R16V models) or a WROOM-2 module; free on the others."
     cites:
       - { source: s1, ref: "docs/en/esp32-s3-devkitc-1/user_guide_v1.1.rst, J3 No. 12" }
@@ -695,7 +698,7 @@ pins:
       - { type: spi, signal: SPIIO6 }
       - { type: spi, signal: FSPID }
       - { type: spi, signal: SUBSPID }
-    safe: caution
+    safe: avoid
     note: "Taken by the module's octal PSRAM or flash on boards with an octal-PSRAM WROOM-1/1U (R8 and R16V models) or a WROOM-2 module; free on the others."
     cites:
       - { source: s1, ref: "docs/en/esp32-s3-devkitc-1/user_guide_v1.1.rst, J3 No. 13" }
@@ -753,7 +756,6 @@ pins:
     chip_name: GPIO48
     board_label: "48"
     direction: io
-    voltage: 3.3
     five_v_tolerant: false
     functions:
       - { type: gpio }
@@ -775,7 +777,6 @@ pins:
     chip_name: GPIO47
     board_label: "47"
     direction: io
-    voltage: 3.3
     five_v_tolerant: false
     functions:
       - { type: gpio }

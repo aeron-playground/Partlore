@@ -30,10 +30,9 @@ class RealPinoutTest {
         it.pinId == pin.id
     }.let { it.x to it.y }
 
-    // Imported boards: the hints' edges put J1 down the left and J3 down the right, both from the
-    // antenna end, as each board's dimensions drawing shows. Rows of the two headers line up.
+    // S3 and C3: J1 down the left, J3 down the right, from the antenna end, as each drawing shows.
     @Test
-    fun importedBoardsHaveTheirHeadersWhereTheDrawingShowsThem() {
+    fun espBoardsHaveTheirHeadersWhereTheDrawingShowsThem() {
         for ((id, count, firstLeft) in listOf(
             Triple("espressif/esp32-s3-devkitc-1", 22, "3V3"),
             Triple("espressif/esp32-c3-devkitm-1", 15, "GND"),
