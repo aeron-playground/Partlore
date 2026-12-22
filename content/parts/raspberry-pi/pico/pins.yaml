@@ -1,0 +1,836 @@
+# yaml-language-server: $schema=../../../schema/pins.schema.json
+status:
+  level: draft
+headers:
+  - id: j0
+    label: J0
+    type: pads
+    rows: 1
+    pins_per_row: 40
+    pitch_mm: 2.54
+    source: s1
+    page: 7
+    edges:
+      - { edge: left, pins: 20, first: top, source: s1, page: 8 }
+      - { edge: right, pins: 20, first: bottom, source: s1, page: 8 }
+  - id: j2
+    label: J2
+    type: pads
+    rows: 1
+    pins_per_row: 3
+    pitch_mm: 2.54
+    source: s4
+    ref: "Pico-R3-Fritzing.fzpz, PCB view, connector40pin to connector42pin"
+    edges:
+      - { edge: bottom, pins: 3, first: left, source: s1, page: 8 }
+pins:
+  - id: gp0
+    header: j0
+    row: 1
+    index: 1
+    chip_name: GPIO0
+    module_pad: GP0
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: SPI0_RX }
+      - { type: uart, signal: UART0_TX }
+      - { type: i2c, signal: I2C0_SDA }
+      - { type: pwm, signal: PWM0_A }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 1" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 1" }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 14 }
+      - { source: s2, page: 592 }
+  - id: gp1
+    header: j0
+    row: 1
+    index: 2
+    chip_name: GPIO1
+    module_pad: GP1
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: SPI0_CSn }
+      - { type: uart, signal: UART0_RX }
+      - { type: i2c, signal: I2C0_SCL }
+      - { type: pwm, signal: PWM0_B }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 2" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 2" }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 14 }
+      - { source: s2, page: 592 }
+  - id: gnd-3
+    header: j0
+    row: 1
+    index: 3
+    module_pad: GND
+    direction: ground
+    safe: ok
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 3" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 3" }
+  - id: gp2
+    header: j0
+    row: 1
+    index: 4
+    chip_name: GPIO2
+    module_pad: GP2
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: SPI0_SCK }
+      - { type: uart, signal: UART0_CTS }
+      - { type: i2c, signal: I2C1_SDA }
+      - { type: pwm, signal: PWM1_A }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 4" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 4" }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 14 }
+      - { source: s2, page: 592 }
+  - id: gp3
+    header: j0
+    row: 1
+    index: 5
+    chip_name: GPIO3
+    module_pad: GP3
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: SPI0_TX }
+      - { type: uart, signal: UART0_RTS }
+      - { type: i2c, signal: I2C1_SCL }
+      - { type: pwm, signal: PWM1_B }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 5" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 5" }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 14 }
+      - { source: s2, page: 592 }
+  - id: gp4
+    header: j0
+    row: 1
+    index: 6
+    chip_name: GPIO4
+    module_pad: GP4
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: SPI0_RX }
+      - { type: uart, signal: UART1_TX }
+      - { type: i2c, signal: I2C0_SDA }
+      - { type: pwm, signal: PWM2_A }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 6" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 6" }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 14 }
+      - { source: s2, page: 592 }
+  - id: gp5
+    header: j0
+    row: 1
+    index: 7
+    chip_name: GPIO5
+    module_pad: GP5
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: SPI0_CSn }
+      - { type: uart, signal: UART1_RX }
+      - { type: i2c, signal: I2C0_SCL }
+      - { type: pwm, signal: PWM2_B }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 7" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 7" }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 14 }
+      - { source: s2, page: 592 }
+  - id: gnd-8
+    header: j0
+    row: 1
+    index: 8
+    module_pad: GND
+    direction: ground
+    safe: ok
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 8" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 8" }
+  - id: gp6
+    header: j0
+    row: 1
+    index: 9
+    chip_name: GPIO6
+    module_pad: GP6
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: SPI0_SCK }
+      - { type: uart, signal: UART1_CTS }
+      - { type: i2c, signal: I2C1_SDA }
+      - { type: pwm, signal: PWM3_A }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 9" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 9" }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 14 }
+      - { source: s2, page: 592 }
+  - id: gp7
+    header: j0
+    row: 1
+    index: 10
+    chip_name: GPIO7
+    module_pad: GP7
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: SPI0_TX }
+      - { type: uart, signal: UART1_RTS }
+      - { type: i2c, signal: I2C1_SCL }
+      - { type: pwm, signal: PWM3_B }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 10" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 10" }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 14 }
+      - { source: s2, page: 592 }
+  - id: gp8
+    header: j0
+    row: 1
+    index: 11
+    chip_name: GPIO8
+    module_pad: GP8
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: SPI1_RX }
+      - { type: uart, signal: UART1_TX }
+      - { type: i2c, signal: I2C0_SDA }
+      - { type: pwm, signal: PWM4_A }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 11" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 11" }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 14 }
+      - { source: s2, page: 592 }
+  - id: gp9
+    header: j0
+    row: 1
+    index: 12
+    chip_name: GPIO9
+    module_pad: GP9
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: SPI1_CSn }
+      - { type: uart, signal: UART1_RX }
+      - { type: i2c, signal: I2C0_SCL }
+      - { type: pwm, signal: PWM4_B }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 12" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 12" }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 14 }
+      - { source: s2, page: 592 }
+  - id: gnd-13
+    header: j0
+    row: 1
+    index: 13
+    module_pad: GND
+    direction: ground
+    safe: ok
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 13" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 13" }
+  - id: gp10
+    header: j0
+    row: 1
+    index: 14
+    chip_name: GPIO10
+    module_pad: GP10
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: SPI1_SCK }
+      - { type: uart, signal: UART1_CTS }
+      - { type: i2c, signal: I2C1_SDA }
+      - { type: pwm, signal: PWM5_A }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 14" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 14" }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 14 }
+      - { source: s2, page: 592 }
+  - id: gp11
+    header: j0
+    row: 1
+    index: 15
+    chip_name: GPIO11
+    module_pad: GP11
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: SPI1_TX }
+      - { type: uart, signal: UART1_RTS }
+      - { type: i2c, signal: I2C1_SCL }
+      - { type: pwm, signal: PWM5_B }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 15" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 15" }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 14 }
+      - { source: s2, page: 592 }
+  - id: gp12
+    header: j0
+    row: 1
+    index: 16
+    chip_name: GPIO12
+    module_pad: GP12
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: SPI1_RX }
+      - { type: uart, signal: UART0_TX }
+      - { type: i2c, signal: I2C0_SDA }
+      - { type: pwm, signal: PWM6_A }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 16" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 16" }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 14 }
+      - { source: s2, page: 592 }
+  - id: gp13
+    header: j0
+    row: 1
+    index: 17
+    chip_name: GPIO13
+    module_pad: GP13
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: SPI1_CSn }
+      - { type: uart, signal: UART0_RX }
+      - { type: i2c, signal: I2C0_SCL }
+      - { type: pwm, signal: PWM6_B }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 17" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 17" }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 14 }
+      - { source: s2, page: 592 }
+  - id: gnd-18
+    header: j0
+    row: 1
+    index: 18
+    module_pad: GND
+    direction: ground
+    safe: ok
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 18" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 18" }
+  - id: gp14
+    header: j0
+    row: 1
+    index: 19
+    chip_name: GPIO14
+    module_pad: GP14
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: SPI1_SCK }
+      - { type: uart, signal: UART0_CTS }
+      - { type: i2c, signal: I2C1_SDA }
+      - { type: pwm, signal: PWM7_A }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 19" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 19" }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 14 }
+      - { source: s2, page: 592 }
+  - id: gp15
+    header: j0
+    row: 1
+    index: 20
+    chip_name: GPIO15
+    module_pad: GP15
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: SPI1_TX }
+      - { type: uart, signal: UART0_RTS }
+      - { type: i2c, signal: I2C1_SCL }
+      - { type: pwm, signal: PWM7_B }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 20" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 20" }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 14 }
+      - { source: s2, page: 592 }
+  - id: gp16
+    header: j0
+    row: 1
+    index: 21
+    chip_name: GPIO16
+    module_pad: GP16
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: SPI0_RX }
+      - { type: uart, signal: UART0_TX }
+      - { type: i2c, signal: I2C0_SDA }
+      - { type: pwm, signal: PWM0_A }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 21" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 21" }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 14 }
+      - { source: s2, page: 592 }
+  - id: gp17
+    header: j0
+    row: 1
+    index: 22
+    chip_name: GPIO17
+    module_pad: GP17
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: SPI0_CSn }
+      - { type: uart, signal: UART0_RX }
+      - { type: i2c, signal: I2C0_SCL }
+      - { type: pwm, signal: PWM0_B }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 22" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 22" }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 14 }
+      - { source: s2, page: 592 }
+  - id: gnd-23
+    header: j0
+    row: 1
+    index: 23
+    module_pad: GND
+    direction: ground
+    safe: ok
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 23" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 23" }
+  - id: gp18
+    header: j0
+    row: 1
+    index: 24
+    chip_name: GPIO18
+    module_pad: GP18
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: SPI0_SCK }
+      - { type: uart, signal: UART0_CTS }
+      - { type: i2c, signal: I2C1_SDA }
+      - { type: pwm, signal: PWM1_A }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 24" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 24" }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 14 }
+      - { source: s2, page: 592 }
+  - id: gp19
+    header: j0
+    row: 1
+    index: 25
+    chip_name: GPIO19
+    module_pad: GP19
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: SPI0_TX }
+      - { type: uart, signal: UART0_RTS }
+      - { type: i2c, signal: I2C1_SCL }
+      - { type: pwm, signal: PWM1_B }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 25" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 25" }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 14 }
+      - { source: s2, page: 592 }
+  - id: gp20
+    header: j0
+    row: 1
+    index: 26
+    chip_name: GPIO20
+    module_pad: GP20
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: SPI0_RX }
+      - { type: uart, signal: UART1_TX }
+      - { type: i2c, signal: I2C0_SDA }
+      - { type: pwm, signal: PWM2_A }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 26" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 26" }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 15 }
+      - { source: s2, page: 592 }
+  - id: gp21
+    header: j0
+    row: 1
+    index: 27
+    chip_name: GPIO21
+    module_pad: GP21
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: SPI0_CSn }
+      - { type: uart, signal: UART1_RX }
+      - { type: i2c, signal: I2C0_SCL }
+      - { type: pwm, signal: PWM2_B }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 27" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 27" }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 15 }
+      - { source: s2, page: 592 }
+  - id: gnd-28
+    header: j0
+    row: 1
+    index: 28
+    module_pad: GND
+    direction: ground
+    safe: ok
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 28" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 28" }
+  - id: gp22
+    header: j0
+    row: 1
+    index: 29
+    chip_name: GPIO22
+    module_pad: GP22
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: SPI0_SCK }
+      - { type: uart, signal: UART1_CTS }
+      - { type: i2c, signal: I2C1_SDA }
+      - { type: pwm, signal: PWM3_A }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 29" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 29" }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 15 }
+      - { source: s2, page: 592 }
+  - id: run
+    header: j0
+    row: 1
+    index: 30
+    chip_name: RUN
+    module_pad: RUN
+    direction: in
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: caution
+    note: "Pull it low to reset the RP2040. It has an on-chip pull-up of about 50 kΩ to 3.3 V."
+    functions:
+      - { type: reset }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 30" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 30" }
+      - { source: s1, page: 8 }
+      - { source: s1, page: 9 }
+      - { source: s2, page: 591 }
+      - { source: s2, page: 592 }
+  - id: gp26
+    header: j0
+    row: 1
+    index: 31
+    chip_name: GPIO26
+    module_pad: GP26
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    note: "Also an ADC input. See the gotcha about its diode to 3.3 V."
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: SPI1_SCK }
+      - { type: uart, signal: UART1_CTS }
+      - { type: i2c, signal: I2C1_SDA }
+      - { type: pwm, signal: PWM5_A }
+      - { type: adc, signal: ADC0 }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 31" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 31" }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 15 }
+      - { source: s2, page: 592 }
+      - { source: s2, page: 590 }
+  - id: gp27
+    header: j0
+    row: 1
+    index: 32
+    chip_name: GPIO27
+    module_pad: GP27
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    note: "Also an ADC input. See the gotcha about its diode to 3.3 V."
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: SPI1_TX }
+      - { type: uart, signal: UART1_RTS }
+      - { type: i2c, signal: I2C1_SCL }
+      - { type: pwm, signal: PWM5_B }
+      - { type: adc, signal: ADC1 }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 32" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 32" }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 15 }
+      - { source: s2, page: 592 }
+      - { source: s2, page: 590 }
+  - id: agnd
+    header: j0
+    row: 1
+    index: 33
+    module_pad: AGND
+    direction: ground
+    safe: ok
+    note: "Ground for the ADC pins. Tie it to GND if ADC accuracy does not matter."
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 33" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 33" }
+      - { source: s1, page: 8 }
+      - { source: s1, page: 9 }
+  - id: gp28
+    header: j0
+    row: 1
+    index: 34
+    chip_name: GPIO28
+    module_pad: GP28
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    note: "Also an ADC input. See the gotcha about its diode to 3.3 V."
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: SPI1_RX }
+      - { type: uart, signal: UART0_TX }
+      - { type: i2c, signal: I2C0_SDA }
+      - { type: pwm, signal: PWM6_A }
+      - { type: adc, signal: ADC2 }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 34" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 34" }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 15 }
+      - { source: s2, page: 592 }
+      - { source: s2, page: 590 }
+  - id: adc-vref
+    header: j0
+    row: 1
+    index: 35
+    module_pad: ADC_VREF
+    direction: in
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: caution
+    note: "The ADC supply and reference, filtered from 3.3 V. An external reference can go here."
+    functions:
+      - { type: analog-ref }
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 35" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 35" }
+      - { source: s1, page: 8 }
+      - { source: s1, page: 9 }
+      - { source: s1, page: 20 }
+      - { source: s2, page: 599 }
+  - id: 3v3-out
+    header: j0
+    row: 1
+    index: 36
+    module_pad: 3V3
+    direction: power
+    voltage: 3.3
+    safe: ok
+    note: "3.3 V output of the on-board regulator. Keep the load under 300 mA."
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 36" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 36" }
+      - { source: s1, page: 8 }
+      - { source: s1, page: 9 }
+  - id: 3v3-en
+    header: j0
+    row: 1
+    index: 37
+    module_pad: 3V3_EN
+    direction: in
+    voltage: 5.5
+    five_v_tolerant: true
+    safe: caution
+    note: "Pulled up to VSYS through 100 kΩ. Short it to ground to switch off the 3.3 V supply."
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 37" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 37" }
+      - { source: s1, page: 8 }
+      - { source: s1, page: 9 }
+      - { source: s1, page: 12 }
+      - { source: s1, page: 21 }
+      - { source: s5, page: 4 }
+  - id: gnd-38
+    header: j0
+    row: 1
+    index: 38
+    module_pad: GND
+    direction: ground
+    safe: ok
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 38" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 38" }
+  - id: vsys
+    header: j0
+    row: 1
+    index: 39
+    module_pad: VSYS
+    direction: power
+    safe: caution
+    note: "Main power input, 1.8 to 5.5 V. USB feeds it through a diode."
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 39" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 39" }
+      - { source: s1, page: 8 }
+      - { source: s1, page: 9 }
+      - { source: s1, page: 12 }
+      - { source: s1, page: 21 }
+  - id: vbus
+    header: j0
+    row: 1
+    index: 40
+    module_pad: VBUS
+    direction: power
+    voltage: 5
+    safe: caution
+    note: "The micro-USB 5 V, or 0 V without USB. Power the board here when it is a USB host."
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 40" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 40" }
+      - { source: s1, page: 8 }
+      - { source: s1, page: 9 }
+      - { source: s1, page: 11 }
+      - { source: s1, page: 22 }
+  - id: swclk
+    header: j2
+    row: 1
+    index: 1
+    chip_name: SWCLK
+    module_pad: SWCLK
+    direction: in
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    note: "Serial Wire Debug clock, with an on-chip pull-up of about 60 kΩ."
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J2 pin 1" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 41" }
+      - { source: s1, page: 24 }
+      - { source: s2, page: 590 }
+      - { source: s2, page: 592 }
+  - id: gnd-swd
+    header: j2
+    row: 1
+    index: 2
+    module_pad: GND
+    direction: ground
+    safe: ok
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J2 pin 2" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 42" }
+  - id: swdio
+    header: j2
+    row: 1
+    index: 3
+    chip_name: SWD
+    module_pad: SWDIO
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    note: "Serial Wire Debug data, with an on-chip pull-up of about 60 kΩ."
+    cites:
+      - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J2 pin 3" }
+      - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 43" }
+      - { source: s1, page: 24 }
+      - { source: s2, page: 590 }
+      - { source: s2, page: 592 }
