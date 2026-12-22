@@ -6,6 +6,7 @@ aliases: [Pico, SC0915, SC0916]
 manufacturer: Raspberry Pi
 category: raspberry-pi-boards
 tags: [3v3-logic, micro-usb]
+related: [raspberry-pi/pico-w, raspberry-pi/pico-2]
 summary: Raspberry Pi's RP2040 board with 26 GPIO pins, three of them ADC inputs, micro-USB, and edge pads that solder down like a module.
 specs:
   - { key: io.logic_level, unit: V, value: 3.3, source: s1, page: 20 }
