@@ -3,7 +3,7 @@
 # file and import again.
 status:
   level: imported
-  imported_from: { importer: esp-dev-kits, source: s1, ref: docs/en/esp32-s3-devkitc-1/user_guide_v1.1.rst, on: 2026-10-31 }
+  imported_from: { importer: esp-dev-kits, source: s1, ref: docs/en/esp32-s3-devkitc-1/user_guide_v1.1.rst, on: 2026-12-22 }
 headers:
   - id: j1
     label: J1

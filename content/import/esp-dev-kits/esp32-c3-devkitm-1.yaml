@@ -17,18 +17,18 @@ sources:
     title: ESP32-C3 Series Datasheet
     publisher: Espressif Systems
     url: "https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf"
-    version: "2.4"
-    retrieved: 2026-10-31
-    sha256: "833fc000b4b3c3d39c496fcbd597fed5806956503ce7390b19cc8ae82f19f968"
+    version: "2.5"
+    retrieved: 2026-12-22
+    sha256: "fede706c39ce663c861136724ffe32dff3f1407fa7f2dac18bbd0d21f0634205"
     license: link-only
   - id: s4
     type: datasheet
     title: ESP32-C3-MINI-1 & MINI-1U Datasheet
     publisher: Espressif Systems
     url: "https://www.espressif.com/sites/default/files/documentation/esp32-c3-mini-1_datasheet_en.pdf"
-    version: "2.2"
-    retrieved: 2026-10-31
-    sha256: "de7361381348d82a1abd337f10170be7a420675987568f71fe3c5b100deed270"
+    version: "2.3"
+    retrieved: 2026-12-22
+    sha256: "bf5e94014aaf13d09be3e03dac458c1406a8d79810730bf90c70755960f958c6"
     license: link-only
   - id: s5
     type: schematic
