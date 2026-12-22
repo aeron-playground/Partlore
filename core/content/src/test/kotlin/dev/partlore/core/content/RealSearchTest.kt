@@ -3,7 +3,6 @@ package dev.partlore.core.content
 import dev.partlore.core.model.SearchQuery
 import dev.partlore.tools.content.ship.Mode
 import dev.partlore.tools.packer.Packer
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.ClassRule
 import org.junit.Test
@@ -45,13 +44,9 @@ class RealSearchTest {
     }
 
     @Test
-    fun boardsNobodyHasCheckedShowUpWithoutTheirPins() {
-        val hits = search("esp32-s3-devkitc gpio4")
-        assertEquals(emptyList<String>(), hits.pins.map { it.partId })
-        assertEquals(
-            listOf("espressif/esp32-s3-devkitc-1"),
-            search("esp32-s3-devkitc").parts.map { it.id },
-        )
+    fun theCheckedS3AndC3BoardsShowTheirPins() {
+        assertPin("esp32-s3-devkitc gpio4", "espressif/esp32-s3-devkitc-1", "gpio4")
+        assertPin("esp32-c3-devkitm gpio9", "espressif/esp32-c3-devkitm-1", "gpio9")
     }
 
     companion object {
