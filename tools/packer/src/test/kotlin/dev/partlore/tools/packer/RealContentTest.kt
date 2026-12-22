@@ -53,6 +53,9 @@ class RealContentTest {
             "espressif/esp32-devkitc-v4-wroom-32e",
             "espressif/esp32-s3-devkitc-1",
             "espressif/esp32-wroom-32e",
+            "raspberry-pi/pico",
+            "raspberry-pi/pico-2",
+            "raspberry-pi/pico-w",
         )
     }
 }

@@ -62,6 +62,34 @@ class RealPinoutTest {
         )
     }
 
+    // Pico family: J0 runs down the left from the USB end, then back up the right, as Figure 4 shows.
+    @Test
+    fun picoBoardsHavePin1TopLeftAndPin40TopRight() {
+        for (id in PICOS) {
+            val p = pinout(id)
+            val board = PinoutLayout.place(p, Rotation.R0)
+            fun pad(index: Int) = p.pins.single { it.headerId == "j0" && it.index == index }
+            assertEquals(id, 0 to 1, board.cellOf(pad(1)))
+            assertEquals(id, board.columns - 1 to 1, board.cellOf(pad(40)))
+            assertEquals(id, "VBUS", pad(40).modulePad)
+            for (n in 1..20) {
+                assertEquals("$id pads $n and ${41 - n}", board.cellOf(pad(n)).second, board.cellOf(pad(41 - n)).second)
+            }
+            assertEquals(id, emptyList<String>(), board.unplacedHeaders)
+            assertEquals(id, 43, board.pins.size)
+        }
+    }
+
+    // GPIO23, 24, 25 and 29 serve the board itself (on the Pico W, its wireless chip), so no pad has them.
+    @Test
+    fun picoPadsCarryGpio0To22And26To28() {
+        val expected = ((0..22) + (26..28)).map { "GPIO$it" }
+        for (id in PICOS) {
+            val gpios = pinout(id).pins.mapNotNull { it.chipName }.filter { it.startsWith("GPIO") }
+            assertEquals(id, expected, gpios.sortedBy { it.removePrefix("GPIO").toInt() })
+        }
+    }
+
     @Test
     fun devKitCHas3v3TopLeftAndGndTopRight() {
         val p = pinout("espressif/esp32-devkitc-v4-wroom-32e")
@@ -123,5 +151,9 @@ class RealPinoutTest {
         val cipo = pin1("icsp")
         assertEquals(icsp.minOf { it.first } to icsp.minOf { it.second }, cipo)
         assertEquals(cipo.first + 1 to cipo.second, pin1("icsp", row = 2))
+    }
+
+    private companion object {
+        val PICOS = listOf("raspberry-pi/pico", "raspberry-pi/pico-w", "raspberry-pi/pico-2")
     }
 }
