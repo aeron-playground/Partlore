@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../schema/sources.schema.json
+sources:
+  - id: s1
+    type: datasheet
+    title: "Raspberry Pi Pico W Datasheet"
+    publisher: "Raspberry Pi Ltd"
+    url: "https://pip-assets.raspberrypi.com/categories/686-raspberry-pi-pico-w/documents/RP-008312-DS-3-pico-w-datasheet.pdf"
+    version: "build d9d02bdfeecd, 2026-11-19"
+    retrieved: "2026-12-22"
+    sha256: "ea1b76c6413f1afda7ea6fe5b3d3ba14fceafe92aa935590c5181220253bcd29"
+    license: link-only
+  - id: s2
+    type: datasheet
+    title: "RP2040 Datasheet"
+    publisher: "Raspberry Pi Ltd"
+    url: "https://pip-assets.raspberrypi.com/categories/814-rp2040/documents/RP-008371-DS-3-rp2040-datasheet.pdf"
+    version: "build 23a2d62c06e7, 2026-12-17"
+    retrieved: "2026-12-22"
+    sha256: "32288d6569556cc8347a978b71af030f9e6d317f87f89f29b0c841cf016462c0"
+    license: link-only
+  - id: s3
+    type: dataset
+    title: "Raspberry Pi Pico W Fritzing part"
+    publisher: "Raspberry Pi Ltd"
+    url: "https://pip-assets.raspberrypi.com/categories/686-raspberry-pi-pico-w/documents/RP-008316-DS-1-PicoW-Fritzing.zip"
+    version: "RP-008316-DS-1-PicoW-Fritzing"
+    retrieved: "2026-12-22"
+    license: link-only

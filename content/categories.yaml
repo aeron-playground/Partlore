@@ -11,6 +11,10 @@ categories:
     name: Arduino boards
     parent: boards
     sort: 2
+  - id: raspberry-pi-boards
+    name: Raspberry Pi boards
+    parent: boards
+    sort: 3
   - id: modules
     name: Modules
     sort: 2
