@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=../../../schema/gotchas.schema.json
+status:
+  level: draft
+gotchas:
+  - id: 5v-only-when-powered
+    severity: danger
+    title: GPIO pins take 5 V only while the board is powered
+    body: >-
+      GP0 to GP22, RUN and the debug pins survive up to 5.5 V, but only while the RP2350's 3.3 V I/O supply
+      is on. With the board unpowered they take at most 3.63 V. GP26 to GP28 are never 5 V tolerant.
+    pins: [gp0, gp1, gp2, gp3, gp4, gp5, gp6, gp7, gp8, gp9, gp10, gp11, gp12, gp13, gp14, gp15, gp16, gp17, gp18, gp19, gp20, gp21, gp22, run, swclk, swdio]
+    cites:
+      - { source: s2, page: 1332 }
+      - { source: s2, page: 1336 }
+  - id: adc-pin-diode
+    severity: caution
+    title: GP26 to GP28 have a diode to 3.3 V
+    body: >-
+      Keep these ADC pins no more than about 0.3 V above 3.3 V. While the board is unpowered, a voltage
+      on them leaks through the diode into the 3.3 V rail. The digital-only GPIO pins don't have this diode.
+    pins: [gp26, gp27, gp28]
+    cites:
+      - { source: s1, page: 15 }
+  - id: adc-reference
+    severity: info
+    title: The ADC measures against the filtered 3.3 V supply
+    body: >-
+      ADC_VREF is the 3.3 V supply through a small R-C filter, so readings carry its noise and an offset
+      of about 30 mV. For better readings, fit an external 3.0 V reference from ADC_VREF to ground (the
+      range becomes 0 to 3.0 V), or drive GPIO23 high during measurements to make the regulator quieter.
+    pins: [adc-vref, gp26, gp27, gp28]
+    cites:
+      - { source: s1, page: 15 }
+  - id: erratum-e9
+    severity: caution
+    title: On RP2350 A2 chips, a floating input can stick near 2.2 V
+    body: >-
+      Erratum RP2350-E9: on the A2 revision of the chip, a GPIO input between the logic levels leaks enough
+      current to hold itself at about 2.2 V, and the internal pull-down is too weak to pull it low. Use an
+      external pull-down of 8.2 kΩ or less, or turn the pin's input off when not reading it. The A3 revision
+      fixes it.
+    cites:
+      - { source: s2, page: 1359 }
+      - { source: s2, page: 1350 }
+  - id: power-path
+    severity: info
+    title: USB powers VSYS through a diode, so add other supplies the same way
+    body: >-
+      VBUS reaches VSYS through a Schottky diode. To add a second supply, feed VSYS through its own
+      Schottky diode or a P-channel MOSFET, so neither supply can push current into the other. With USB as
+      the only supply, VSYS and VBUS may be joined to skip the diode drop.
+    pins: [vsys, vbus]
+    cites:
+      - { source: s1, page: 16 }
+      - { source: s1, page: 17 }
+  - id: usb-host-power
+    severity: caution
+    title: As a USB host, the board needs 5 V on VBUS
+    body: >-
+      When the Pico 2 acts as a USB host, power it with 5 V on the VBUS pin, so the device plugged into it
+      gets power.
+    pins: [vbus]
+    cites:
+      - { source: s1, page: 17 }
+  - id: 3v3-enable
+    severity: info
+    title: Grounding 3V3_EN switches off the 3.3 V supply and the RP2350
+    body: >-
+      3V3_EN is the regulator's enable input, pulled up to VSYS. Shorting it to ground turns off the 3.3 V
+      output and with it the RP2350.
+    pins: [3v3-en, 3v3-out]
+    cites:
+      - { source: s1, page: 10 }
+      - { source: s1, page: 16 }
+  - id: board-gpios
+    severity: info
+    title: GPIO23, 24, 25 and 29 stay on the board
+    body: >-
+      GPIO25 drives the on-board LED, GPIO24 reads whether VBUS is present, GPIO23 sets the regulator's
+      power-save mode, and GPIO29 measures VSYS divided by 3 on ADC3. None of them reach the edge pads.
+    cites:
+      - { source: s1, page: 9 }
+      - { source: s1, page: 16 }

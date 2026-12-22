@@ -26,3 +26,12 @@ sources:
     version: "RP-008300-DS-1-Pico-2-Fritzing-20240708"
     retrieved: "2026-12-22"
     license: link-only
+  - id: s4
+    type: datasheet
+    title: "RT6150A/B Current Mode Buck-Boost Converter"
+    publisher: "Richtek Technology"
+    url: "https://www.richtek.com/content/dam/richtek/data/en/resources/product-specifications/rt61/rt6150a-rt6150b/product-data-sheets/pdf/DS6150AB-06.pdf"
+    version: "DS6150A/B-06, July 2018"
+    retrieved: "2026-12-23"
+    sha256: "6a211238810773979ca1ccc577f9184f07c48ceb77bdf3707c4d469253f4045e"
+    license: link-only
