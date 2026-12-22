@@ -75,7 +75,7 @@
           "oneOf": [{ "type": "integer", "minimum": 0 }, { "type": "string", "pattern": "^A[0-9]+$" }]
         },
         "direction": { "description": "io, in, out, power, ground or nc (not connected).", "enum": ["io", "in", "out", "power", "ground", "nc"] },
-        "voltage": { "description": "The pin's logic or supply voltage in volts.", "type": "number", "exclusiveMinimum": 0 },
+        "voltage": { "description": "The pin's logic or supply voltage in volts. Signal pins need it, unless safe is avoid.", "type": "number", "exclusiveMinimum": 0 },
         "five_v_tolerant": { "description": "True when the pin survives 5 V input.", "type": "boolean" },
         "functions": { "description": "What the pin can do.", "type": "array", "items": { "$ref": "#/$defs/function" } },
         "strapping": {
