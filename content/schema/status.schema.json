@@ -1,17 +1,17 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Status",
-  "description": "How far a file has been checked, and by whom.",
+  "description": "How far a file has been checked.",
   "type": "object",
   "additionalProperties": false,
   "required": ["level"],
   "properties": {
     "level": {
-      "description": "draft: work in progress. imported: copied by a tool from an open dataset, not checked by a person. checked: one person checked every value against its cited place. verified: two different people did. needs-review: a source changed or a problem was reported. disputed: sources disagree.",
+      "description": "draft: work in progress. imported: copied by a tool from an open dataset, not checked yet. checked: every value was compared with its cited place. verified: two different people checked it. needs-review: a source changed or a problem was reported. disputed: sources disagree.",
       "enum": ["draft", "imported", "checked", "verified", "needs-review", "disputed"]
     },
     "checked_by": {
-      "description": "GitHub handles of the people who checked (checked: 1 or more, verified: 2 or more).",
+      "description": "GitHub handles of the people who checked (checked: optional, verified: 2 or more).",
       "type": "array",
       "uniqueItems": true,
       "items": { "type": "string", "pattern": "^[A-Za-z0-9-]+$" }

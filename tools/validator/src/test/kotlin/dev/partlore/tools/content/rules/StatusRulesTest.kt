@@ -27,9 +27,9 @@ class StatusRulesTest {
     private fun statusLine(file: String) = fixture.lineOf(file, "level:")
 
     @Test
-    fun checkedNeedsWhoWhenAndAgainst() {
+    fun checkedNeedsNoName() {
         fixture.edit(part) { it.replace("  checked_by: [tester]\n", "") }
-        assertProblem(fixture.problems(), part, statusLine(part), "checked needs checked_by")
+        assertNoProblems(fixture.problems())
     }
 
     @Test

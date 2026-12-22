@@ -65,18 +65,14 @@ private fun StatusExplained(
     }
 }
 
-/** "Checked by alice on 2026-10-04, against Example Datasheet." Nothing while nobody has checked the file. */
+/** "Checked on 2026-10-04, against Example Datasheet." Nothing while the file has no check date. */
 @Composable
 internal fun CheckedLine(status: FileStatus, sources: List<SourceItem>, modifier: Modifier = Modifier) {
-    if (status.checkedBy.isNotEmpty()) {
+    val checkedOn = status.checkedOn
+    if (checkedOn != null) {
         val against = status.against.joinToString(", ") { id -> sources.firstOrNull { it.id == id }?.title ?: id }
         Text(
-            stringResource(
-                R.string.part_checked_line,
-                status.checkedBy.joinToString(", "),
-                status.checkedOn.orEmpty(),
-                against,
-            ),
+            stringResource(R.string.part_checked_line, checkedOn, against),
             modifier = modifier,
             style = PartloreTheme.typography.caption,
             color = PartloreTheme.colors.textSecondary,
