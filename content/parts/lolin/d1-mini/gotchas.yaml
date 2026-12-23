@@ -1,12 +1,15 @@
 # yaml-language-server: $schema=../../../schema/gotchas.schema.json
 status:
-  level: draft
+  level: checked
+  checked_on: 2026-12-23
+  against: [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11]
 gotchas:
   - id: not-5v-tolerant
     severity: danger
     title: The pins are 3.3 V only
     body: >-
-      All the pins run at 3.3 V, and a high input may be at most 3.6 V. Use a level shifter for 5 V signals.
+      The signal pins work at 3.3 V, and a high input may be at most 3.6 V. Use a level shifter for 5 V
+      signals.
     pins: [d0, d5, d6, d7, d8, tx, rx, d1, d2, d3, d4]
     cites:
       - { source: s1, section: "Pin" }
@@ -19,13 +22,14 @@ gotchas:
       At reset the chip reads D3 (GPIO0), D4 (GPIO2) and D8 (GPIO15). To run your program, D3 and D4 must be
       high and D8 low, and the board's resistors set this. A part that pulls one of them the other way, like a
       pull-down on D4 or a pull-up on D8, stops the board from starting. D3 low starts the serial download
-      instead.
+      instead. Never tie D4 straight to 3.3 V: in download mode the chip drives it.
     pins: [d3, d4, d8]
     cites:
       - { source: s3, page: 1 }
       - { source: s4, page: 1 }
       - { source: s7, page: 21 }
       - { source: s10, section: "Required Pins" }
+      - { source: s10, section: "Select Bootloader Mode" }
   - id: a0-range
     severity: info
     title: A0 reads 0 to 3.2 V
@@ -40,10 +44,10 @@ gotchas:
       - { source: s6, page: 22 }
   - id: gpio16
     severity: info
-    title: D0 is a plain input and output only
+    title: D0 is a limited pin
     body: >-
-      D0 is GPIO16, which sits in the chip's real-time clock part. LOLIN lists no interrupt, PWM, I2C or
-      one-wire on it.
+      D0 is GPIO16, which sits in the chip's real-time clock part. It cannot raise an interrupt, and LOLIN
+      lists no PWM, I2C or one-wire on it.
     pins: [d0]
     cites:
       - { source: s1, section: "Features" }
@@ -51,10 +55,11 @@ gotchas:
       - { source: s7, page: 15 }
   - id: deep-sleep-wake
     severity: info
-    title: Deep sleep needs the SLEEP jumper
+    title: A timed wake from deep sleep needs D0 joined to RST
     body: >-
-      To wake itself from deep sleep, the chip needs GPIO16 wired to RST. The SLEEP jumper on the back does
-      this when you close it, through 470 Ω on V4.0.0. D0 is then taken for this.
+      For a timed wake, the chip pulls GPIO16 low at the end of the sleep, so GPIO16 has to reach RST. The
+      sleep jumper (SJ1 on V3, JP1 on V4.0.0) does this when you close it, through 470 Ω on V4.0.0. D0 is then
+      taken for this. A low pulse on RST from outside also wakes the chip.
     pins: [d0, rst]
     cites:
       - { source: s3, page: 1 }
@@ -76,12 +81,14 @@ gotchas:
     severity: caution
     title: TX and RX are wired to the USB chip
     body: >-
-      TX and RX connect to the CH340C USB serial chip, which uploads programs and talks to the computer.
-      Another device on these pins competes with it.
+      TX and RX connect to the CH340C USB serial chip, which uploads programs and talks to the computer. The
+      USB chip's output is wired straight to RX, so another device driving RX fights it. At power-on the chip
+      also prints boot text on TX.
     pins: [tx, rx]
     cites:
       - { source: s3, page: 1 }
       - { source: s4, page: 1 }
+      - { source: s6, page: 21 }
   - id: 5v-pin
     severity: caution
     title: On V4.0.0 the 5 V pin is wired straight to USB
@@ -98,11 +105,12 @@ gotchas:
     severity: info
     title: V4.0.0 changed the plug and the print
     body: >-
-      V4.0.0 has USB-C instead of micro-USB and adds a 4-pin LOLIN I2C port on GPIO4 and GPIO5. Its pins are
-      printed with GPIO numbers instead of D names, and 5V is printed VBUS.
+      V4.0.0 has USB-C instead of micro-USB and adds a 4-pin LOLIN I2C port on GPIO4 and GPIO5. It drops the D
+      names from the top, so the pins are named only by the GPIO numbers on the back, and 5V is printed VBUS.
     cites:
       - { source: s1, section: "Features" }
       - { source: s1, section: "Pin" }
+      - { source: s1, section: "LOLIN D1 mini" }
       - { source: s2, section: "Features" }
       - { source: s2, section: "Pin" }
       - { source: s3, page: 1 }
@@ -114,3 +122,15 @@ gotchas:
     pins: [d0, d5, d6, d7, d8, tx, rx, d1, d2, d3, d4]
     cites:
       - { source: s6, page: 24 }
+  - id: auto-program
+    severity: info
+    title: The USB chip can reset the board and pull D3 low
+    body: >-
+      The CH340C's DTR and RTS lines drive RST and D3 (GPIO0) through a UMH3N transistor pair. That is how an
+      upload starts without a button. A serial program that changes DTR or RTS can reset the board or start
+      the serial download.
+    pins: [rst, d3]
+    cites:
+      - { source: s3, page: 1 }
+      - { source: s4, page: 1 }
+      - { source: s10, section: "Automatic Bootloader" }

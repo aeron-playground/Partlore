@@ -1,6 +1,8 @@
 # yaml-language-server: $schema=../../../schema/pins.schema.json
 status:
-  level: draft
+  level: checked
+  checked_on: 2026-12-23
+  against: [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11]
 headers:
   - id: j2
     label: J2
@@ -82,7 +84,7 @@ pins:
     voltage: 3.3
     five_v_tolerant: false
     safe: caution
-    note: "Only plain input and output: no interrupt, PWM, I2C or one-wire. The SLEEP jumper joins it to RST."
+    note: "No interrupt, and LOLIN lists no PWM, I2C or one-wire on it. The sleep jumper joins it to RST."
     functions:
       - { type: gpio }
       - { type: rtc }
@@ -249,7 +251,7 @@ pins:
     voltage: 3.3
     five_v_tolerant: false
     safe: caution
-    note: "Also wired to the USB chip's RX."
+    note: "Also wired to the USB chip's RX. At power-on the chip prints boot text here."
     functions:
       - { type: gpio }
       - { type: spi, signal: "SPICS1" }
@@ -264,6 +266,7 @@ pins:
       - { source: s6, page: 19 }
       - { source: s6, page: 20 }
       - { source: s11, ref: "variants/d1_mini/pins_arduino.h" }
+      - { source: s6, page: 21 }
       - { source: s6, page: 24 }
       - { source: s8, page: 16 }
   - id: rx
@@ -371,6 +374,7 @@ pins:
       - { source: s11, ref: "variants/d1_mini/pins_arduino.h" }
       - { source: s7, page: 21 }
       - { source: s10, section: "Required Pins" }
+      - { source: s10, section: "Select Bootloader Mode" }
       - { source: s6, page: 24 }
       - { source: s8, page: 16 }
   - id: d4
@@ -385,7 +389,7 @@ pins:
     five_v_tolerant: false
     strapping: { role: boot-mode, must_be: high, at: reset }
     safe: caution
-    note: "Read at reset: it must be high to start. The board's LED is on this pin and lights when it is low."
+    note: "Read at reset: it must be high to start. Never tie it straight to 3.3 V. The board's LED lights when it is low."
     functions:
       - { type: gpio }
       - { type: i2c, signal: "I2C_SDA" }
