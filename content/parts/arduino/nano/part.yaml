@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../../schema/part.schema.json
+id: arduino/nano
+kind: board
+name: Arduino Nano
+aliases: [A000005]
+manufacturer: Arduino
+category: arduino-boards
+tags: [5v-logic]
+related: [arduino/uno-r3]
+summary: Arduino's small ATmega328P board for breadboards, with two rows of 15 pins, an FT232RL USB serial chip and a mini-USB plug.
+specs:
+  - { key: io.logic_level, unit: V, value: 5, source: s1, page: 7 }
+  - { key: io.current_per_pin, unit: mA, value: 20, source: s2, page: 1 }
+  - { key: cpu.clock_max, unit: MHz, value: 16, source: s1, page: 2 }
+  - { key: flash.size, value: "32 kB", source: s1, page: 2 }
+  - { key: sram.size, unit: KB, value: 2, source: s1, page: 2 }
+  - { key: eeprom.size, unit: KB, value: 1, source: s1, page: 2 }
+  - { key: usb.connector, value: "Mini-USB B", source: s5, ref: "NanoV3.3.brd, element J3 (package USB-MINI-B_2)" }
+  - { key: usb.bridge, value: "FT232RL", source: s5, ref: "NanoV3.3.sch, part IC1 (FT232RL)" }
+  - { key: input.voltage, unit: V, min: 7, max: 12, condition: "VIN pin, Arduino's pinout", source: s2, page: 1 }
+  - key: temperature.operating
+    unit: °C
+    min: -40
+    max: 85
+    condition: "Conservative limits for the whole board"
+    source: s1
+    page: 5
+absolute_max:
+  - { key: io.current_per_pin, unit: mA, value: 40, condition: "ATmega328P", source: s4, page: 308 }
+  - { key: io.current_total, unit: mA, value: 200, condition: "Through the ATmega328P's VCC and GND pins", source: s4, page: 308 }
+status:
+  level: draft
