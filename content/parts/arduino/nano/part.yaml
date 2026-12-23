@@ -6,7 +6,7 @@ aliases: [A000005]
 manufacturer: Arduino
 category: arduino-boards
 tags: [5v-logic]
-related: [arduino/uno-r3]
+related: [arduino/uno-r3, arduino/nano-esp32]
 summary: Arduino's small ATmega328P board for breadboards, with two rows of 15 pins, an FT232RL USB serial chip and a mini-USB port.
 specs:
   - { key: io.logic_level, unit: V, value: 5, source: s1, page: 7 }
