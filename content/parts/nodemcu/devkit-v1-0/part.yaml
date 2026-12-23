@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../schema/part.schema.json
+id: nodemcu/devkit-v1-0
+kind: board
+name: NodeMCU DevKit v1.0
+aliases: [NodeMCU, NodeMCU 1.0, Amica]
+manufacturer: NodeMCU
+category: esp8266-boards
+tags: [3v3-logic, micro-usb, wifi]
+related: [lolin/d1-mini]
+summary: The NodeMCU team's open ESP8266 board, with an ESP-12E module, a CP2102 USB serial chip, micro-USB and two rows of 15 pins.
+specs:
+  - { key: io.logic_level, unit: V, value: 3.3, source: s5, page: 16 }
+  - { key: io.current_per_pin, unit: mA, value: 12, source: s3, page: 24 }
+  - { key: cpu.clock_max, unit: MHz, value: 160, source: s3, page: 12 }
+  - { key: flash.size, value: "4 MB", source: s8, page: 9 }
+  - { key: radio.wifi, value: "802.11 b/g/n", source: s3, page: 7 }
+  - { key: usb.connector, value: "Micro-USB B", source: s1, page: 9 }
+  - { key: usb.bridge, value: "CP2102", source: s1, page: 3 }
+  - { key: input.voltage, unit: V, max: 5, condition: "Vin pin or USB, the makers' limit", source: s2, page: 2 }
+status:
+  level: checked
+  checked_on: 2026-12-23
+  against: [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11]

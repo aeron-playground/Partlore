@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=../../../schema/sources.schema.json
+sources:
+  - id: s1
+    type: schematic
+    title: "NodeMCU DevKit V1.0 schematic"
+    publisher: "NodeMCU team"
+    url: "https://raw.githubusercontent.com/nodemcu/nodemcu-devkit-v1.0/7cb0a330a25fad85e701c768ef46064c17d54446/NODEMCU_DEVKIT_V1.0.PDF"
+    version: "V1.0, 2015-01-25"
+    retrieved: "2026-12-23"
+    sha256: "235393563e2bcd8b75e30b36ed710f66882f240df6aac357afbf2de6e79b3d26"
+    license: MIT
+  - id: s2
+    type: user-guide
+    title: "NodeMCU DevKit V1.0 instruction"
+    publisher: "NodeMCU team"
+    url: "https://raw.githubusercontent.com/nodemcu/nodemcu-devkit-v1.0/7cb0a330a25fad85e701c768ef46064c17d54446/Documents/NODEMCU-DEVKIT-V1.0-INSTRUCTION-EN.pdf"
+    version: "V1.0, 2015-01-28"
+    retrieved: "2026-12-23"
+    sha256: "3a3eef92e329f8c6680356b63839b95cc766abe78d330e4e1808aa57c2bd9364"
+    license: MIT
+  - id: s3
+    type: datasheet
+    title: "ESP8266EX Datasheet"
+    publisher: "Espressif Systems"
+    url: "https://documentation.espressif.com/0a-esp8266ex_datasheet_en.pdf"
+    version: "v7.1, 2025.11"
+    retrieved: "2026-12-23"
+    sha256: "3a038e2fd3040ad06d95d41b16afc8292090339e9f8e728ce46a83db439cecf1"
+    license: link-only
+  - id: s4
+    type: reference-manual
+    title: "ESP8266 Technical Reference"
+    publisher: "Espressif Systems"
+    url: "https://documentation.espressif.com/esp8266-technical_reference_en.pdf"
+    version: "V1.7, 2020.10"
+    retrieved: "2026-12-23"
+    sha256: "25f08aa786724a9c82ad503fda6b4339b154d59efedc5c9dfff9544aca756211"
+    license: link-only
+  - id: s5
+    type: app-note
+    title: "ESP8266 Hardware Design Guidelines"
+    publisher: "Espressif Systems"
+    url: "https://documentation.espressif.com/esp8266_hardware_design_guidelines_en.pdf"
+    version: "V2.8, 2024.10"
+    retrieved: "2026-12-23"
+    sha256: "ff98aeeed7fd07e2fac43cdeca9b0170e03de395b0c79d28a35a40408a16638c"
+    license: link-only
+  - id: s6
+    type: app-note
+    title: "ESP8266 Low-Power Solutions"
+    publisher: "Espressif Systems"
+    url: "https://documentation.espressif.com/9b-esp8266-low_power_solutions__en.pdf"
+    version: "V1.5, 2019.08"
+    retrieved: "2026-12-23"
+    sha256: "3d9eba1ac0ef88b31325dcf996c70cf1651f24a2ab24928a13023b3c1984fe95"
+    license: link-only
+  - id: s7
+    type: web-doc
+    title: "esptool documentation: Boot Mode Selection (ESP8266)"
+    publisher: "Espressif Systems"
+    url: "https://docs.espressif.com/projects/esptool/en/latest/esp8266/advanced-topics/boot-mode-selection.html"
+    version: "latest, source commit d7161c4"
+    retrieved: "2026-12-23"
+    license: link-only
+  - id: s8
+    type: datasheet
+    title: "ESP-12E WiFi Module"
+    publisher: "Ai-Thinker"
+    url: "https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/Public%20Document%20Center/WiFi/esp8266/Specification/ESP-12E%20Specification-20220807.pdf"
+    version: "Version 1.0"
+    retrieved: "2026-12-23"
+    sha256: "bea07f3ed2e68c0ddeef0f6ecdd345830f945cfafeeb3b961966e74c44e96bfc"
+    license: link-only
+  - id: s9
+    type: web-doc
+    title: "NodeMCU documentation: GPIO module"
+    publisher: "NodeMCU team"
+    url: "https://nodemcu.readthedocs.io/en/release/modules/gpio/"
+    version: "release branch, commit c8faff2"
+    retrieved: "2026-12-23"
+    license: MIT
+  - id: s10
+    type: dataset
+    title: "ESP8266 core for Arduino"
+    publisher: "esp8266/Arduino contributors"
+    url: "https://github.com/esp8266/Arduino/tree/7d5a4cec8f4639177995bd15f583a922ecd2f793"
+    version: "commit 7d5a4ce"
+    retrieved: "2026-12-23"
+    license: link-only
+  - id: s11
+    type: web-doc
+    title: "Comparison of ESP8266 NodeMCU development boards"
+    publisher: "Marcel Stör"
+    url: "https://frightanic.com/iot/comparison-of-esp8266-nodemcu-development-boards/"
+    version: "updated 2020-01-29"
+    retrieved: "2026-12-23"
+    license: link-only

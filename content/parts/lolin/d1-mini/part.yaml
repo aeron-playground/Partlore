@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../schema/part.schema.json
+id: lolin/d1-mini
+kind: board
+name: LOLIN D1 mini
+aliases: [WEMOS D1 mini, D1 mini]
+manufacturer: LOLIN
+category: esp8266-boards
+tags: [3v3-logic, wifi]
+related: [nodemcu/devkit-v1-0]
+summary: LOLIN's small ESP8266 board with 11 GPIO pins, one analog input, a CH340C USB serial chip and two rows of 8 pins.
+specs:
+  - { key: io.logic_level, unit: V, value: 3.3, source: s1, section: "Pin" }
+  - { key: io.current_per_pin, unit: mA, value: 12, source: s6, page: 24 }
+  - { key: cpu.clock_max, unit: MHz, value: 160, source: s1, section: "Technical specs" }
+  - { key: flash.size, value: "4 MB", source: s1, section: "Technical specs" }
+  - { key: radio.wifi, value: "802.11 b/g/n", source: s6, page: 7 }
+  - { key: usb.connector, value: "USB-C", condition: "V4.0.0", source: s1, section: "Features" }
+  - { key: usb.connector, value: "Micro-USB", condition: "V3.1.0", source: s2, section: "Features" }
+  - { key: usb.bridge, value: "CH340C", source: s3, page: 1 }
+status:
+  level: checked
+  checked_on: 2026-12-23
+  against: [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11]

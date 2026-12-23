@@ -3,6 +3,7 @@ package dev.partlore.core.content
 import dev.partlore.core.model.SearchQuery
 import dev.partlore.tools.content.ship.Mode
 import dev.partlore.tools.packer.Packer
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.ClassRule
 import org.junit.Test
@@ -23,6 +24,16 @@ class RealSearchTest {
         assertPin("pico gp15", "raspberry-pi/pico", "gp15")
         assertPin("pico w gp15", "raspberry-pi/pico-w", "gp15")
         assertPin("pico 2 gp15", "raspberry-pi/pico-2", "gp15")
+    }
+
+    // "D4" is GPIO2 on both ESP8266 boards and a plain pin on the Uno: the board name picks one.
+    @Test
+    fun d4FindsGpio2OnTheNamedBoard() {
+        for ((text, part) in listOf("d4 nodemcu" to "nodemcu/devkit-v1-0", "d1 mini d4" to "lolin/d1-mini")) {
+            val pins = search(text).pins
+            assertEquals(text, part to "d4", pins.firstOrNull()?.let { it.partId to it.pinId })
+            assertEquals(text, setOf(part), pins.map { it.partId }.toSet())
+        }
     }
 
     @Test
