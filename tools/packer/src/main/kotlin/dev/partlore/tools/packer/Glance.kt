@@ -32,7 +32,8 @@ internal object Glance {
     private fun spec(part: Part, key: String): Scalar? = part.specs.firstOrNull { it.key == key }?.value
 
     private fun tolerance(pins: List<Pin>): String? {
-        val inputs = pins.filter { it.direction in INPUTS }
+        // Only GPIO pins count: a tolerant enable or reset pin says nothing about wiring signals.
+        val inputs = pins.filter { pin -> pin.direction in INPUTS && pin.functions.any { it.type == "gpio" } }
         val tolerant = inputs.count { it.fiveVTolerant == true }
         return when {
             inputs.isEmpty() -> null

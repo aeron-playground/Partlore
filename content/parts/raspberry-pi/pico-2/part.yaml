@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../../schema/part.schema.json
+id: raspberry-pi/pico-2
+kind: board
+name: Raspberry Pi Pico 2
+aliases: [Pico 2, SC1631]
+manufacturer: Raspberry Pi
+category: raspberry-pi-boards
+tags: [3v3-logic, micro-usb]
+related: [raspberry-pi/pico, raspberry-pi/pico-w]
+summary: Raspberry Pi's RP2350 board with 26 GPIO pins, three of them ADC inputs, 4 MB of flash and micro-USB.
+specs:
+  - { key: io.logic_level, unit: V, value: 3.3, source: s1, page: 15 }
+  - { key: io.current_total, unit: mA, value: 100, condition: "Sum over all GPIO pins, sourced or sunk", source: s2, page: 1338 }
+  - { key: cpu.cores, value: 2, condition: "Arm Cortex-M33", source: s1, page: 7 }
+  - { key: cpu.clock_max, unit: MHz, value: 150, source: s1, page: 7 }
+  - { key: flash.size, value: "4 MB", source: s1, page: 4 }
+  - { key: sram.size, unit: KB, value: 520, source: s1, page: 7 }
+  - { key: usb.connector, value: "Micro-USB B", source: s1, page: 4 }
+  - { key: input.voltage, unit: V, min: 1.8, max: 5.5, condition: "VSYS pin", source: s1, page: 13 }
+  - { key: input.voltage, unit: V, min: 4.5, typ: 5, max: 5.5, condition: "VBUS, 5 V ± 10 %", source: s1, page: 13 }
+  - key: temperature.operating
+    unit: °C
+    min: -20
+    max: 85
+    condition: "Board temperature, including its own heating"
+    source: s1
+    page: 13
+  - { key: temperature.operating, unit: °C, max: 70, condition: "Recommended ambient maximum", source: s1, page: 13 }
+status:
+  level: checked
+  checked_on: 2026-12-23
+  against: [s1, s2, s3, s4]

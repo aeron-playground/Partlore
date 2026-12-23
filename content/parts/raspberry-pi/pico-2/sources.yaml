@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../../schema/sources.schema.json
+sources:
+  - id: s1
+    type: datasheet
+    title: "Raspberry Pi Pico 2 Datasheet"
+    publisher: "Raspberry Pi Ltd"
+    url: "https://pip-assets.raspberrypi.com/categories/1005-raspberry-pi-pico-2/documents/RP-008299-DS-3-pico-2-datasheet.pdf"
+    version: "build d4e0f1799616, 2026-07-03"
+    retrieved: "2026-12-22"
+    sha256: "cbcfaf881018c686495a2e53c7bd281e7e0a8217d79447d73eda7c8f74b7f675"
+    license: link-only
+  - id: s2
+    type: datasheet
+    title: "RP2350 Datasheet"
+    publisher: "Raspberry Pi Ltd"
+    url: "https://pip-assets.raspberrypi.com/categories/1214-rp2350/documents/RP-008373-DS-4-rp2350-datasheet.pdf"
+    version: "build f6dffdf503a8, 2026-11-19"
+    retrieved: "2026-12-22"
+    sha256: "b048edd5bed92643912697e04c70f3e482c9b7db88375863d21faf1cae09c537"
+    license: link-only
+  - id: s3
+    type: dataset
+    title: "Raspberry Pi Pico 2 Fritzing part"
+    publisher: "Raspberry Pi Ltd"
+    url: "https://pip-assets.raspberrypi.com/categories/1005-raspberry-pi-pico-2/documents/RP-008300-DS-1-Pico-2-Fritzing-20240708.zip"
+    version: "RP-008300-DS-1-Pico-2-Fritzing-20240708"
+    retrieved: "2026-12-22"
+    license: link-only
+  - id: s4
+    type: datasheet
+    title: "RT6150A/B Current Mode Buck-Boost Converter"
+    publisher: "Richtek Technology"
+    url: "https://www.richtek.com/content/dam/richtek/data/en/resources/product-specifications/rt61/rt6150a-rt6150b/product-data-sheets/pdf/DS6150AB-06.pdf"
+    version: "DS6150A/B-06, July 2018"
+    retrieved: "2026-12-23"
+    sha256: "6a211238810773979ca1ccc577f9184f07c48ceb77bdf3707c4d469253f4045e"
+    license: link-only

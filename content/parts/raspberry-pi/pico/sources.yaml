@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../../../schema/sources.schema.json
+sources:
+  - id: s1
+    type: datasheet
+    title: "Raspberry Pi Pico Datasheet"
+    publisher: "Raspberry Pi Ltd"
+    url: "https://pip-assets.raspberrypi.com/categories/610-raspberry-pi-pico/documents/RP-008307-DS-3-pico-datasheet.pdf"
+    version: "build d9d02bdfeecd, 2026-11-19"
+    retrieved: "2026-12-22"
+    sha256: "bc6c12c43cba947c61e76331fc6c0a9f979545ff50699b8934adcbc39d4410eb"
+    license: link-only
+  - id: s2
+    type: datasheet
+    title: "RP2040 Datasheet"
+    publisher: "Raspberry Pi Ltd"
+    url: "https://pip-assets.raspberrypi.com/categories/814-rp2040/documents/RP-008371-DS-3-rp2040-datasheet.pdf"
+    version: "build 23a2d62c06e7, 2026-12-17"
+    retrieved: "2026-12-22"
+    sha256: "32288d6569556cc8347a978b71af030f9e6d317f87f89f29b0c841cf016462c0"
+    license: link-only
+  - id: s3
+    type: dataset
+    title: "Raspberry Pi Pico design files"
+    publisher: "Raspberry Pi Ltd"
+    url: "https://pip-assets.raspberrypi.com/categories/610-raspberry-pi-pico/documents/RP-008379-DS-1-RPi-Pico-R3-PUBLIC-20200119.zip"
+    version: "RP-008379-DS-1-RPi-Pico-R3-PUBLIC-20200119"
+    retrieved: "2026-12-22"
+    license: link-only
+  - id: s4
+    type: dataset
+    title: "Raspberry Pi Pico Fritzing part"
+    publisher: "Raspberry Pi Ltd"
+    url: "https://pip-assets.raspberrypi.com/categories/610-raspberry-pi-pico/documents/RP-008310-DS-1-Pico-R3-Fritzing.zip"
+    version: "RP-008310-DS-1-Pico-R3-Fritzing"
+    retrieved: "2026-12-22"
+    license: link-only
+  - id: s5
+    type: datasheet
+    title: "RT6150A/B Current Mode Buck-Boost Converter"
+    publisher: "Richtek Technology"
+    url: "https://www.richtek.com/content/dam/richtek/data/en/resources/product-specifications/rt61/rt6150a-rt6150b/product-data-sheets/pdf/DS6150AB-06.pdf"
+    version: "DS6150A/B-06, July 2018"
+    retrieved: "2026-12-23"
+    sha256: "6a211238810773979ca1ccc577f9184f07c48ceb77bdf3707c4d469253f4045e"
+    license: link-only

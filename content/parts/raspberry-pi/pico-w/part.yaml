@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../../../schema/part.schema.json
+id: raspberry-pi/pico-w
+kind: board
+name: Raspberry Pi Pico W
+aliases: [Pico W]
+manufacturer: Raspberry Pi
+category: raspberry-pi-boards
+tags: [3v3-logic, micro-usb, wifi, bluetooth]
+related: [raspberry-pi/pico, raspberry-pi/pico-2]
+summary: Raspberry Pi's RP2040 board with 2.4 GHz Wi-Fi and Bluetooth, 26 GPIO pins, three of them ADC inputs, and micro-USB.
+specs:
+  - { key: io.logic_level, unit: V, value: 3.3, source: s1, page: 14 }
+  - { key: io.current_total, unit: mA, value: 50, condition: "Sum over all GPIO and QSPI pins, sourced or sunk", source: s2, page: 593 }
+  - { key: cpu.cores, value: 2, source: s1, page: 4 }
+  - { key: cpu.clock_max, unit: MHz, value: 133, source: s1, page: 4 }
+  - { key: cpu.clock_max, unit: MHz, value: 200, condition: "With the RP2040 core at 1.15 V", source: s2, page: 11 }
+  - { key: flash.size, value: "2 MB", source: s1, page: 4 }
+  - { key: sram.size, unit: KB, value: 264, source: s1, page: 4 }
+  - { key: usb.connector, value: "Micro-USB B", source: s1, page: 4 }
+  - { key: radio.wifi, value: "802.11n (Wi-Fi 4), 2.4 GHz only", source: s1, page: 18 }
+  - { key: radio.bluetooth, value: "Bluetooth 5.2, LE and Classic", source: s1, page: 18 }
+  - { key: input.voltage, unit: V, min: 1.8, max: 5.5, condition: "VSYS pin", source: s1, page: 13 }
+  - { key: input.voltage, unit: V, min: 4.5, typ: 5, max: 5.5, condition: "VBUS, 5 V ± 10 %", source: s1, page: 13 }
+  - key: temperature.operating
+    unit: °C
+    min: -20
+    max: 70
+    condition: "Board temperature, including its own heating"
+    source: s1
+    page: 12
+  - { key: temperature.operating, unit: °C, max: 70, condition: "Recommended ambient maximum", source: s1, page: 13 }
+status:
+  level: checked
+  checked_on: 2026-12-23
+  against: [s1, s2, s3, s4]

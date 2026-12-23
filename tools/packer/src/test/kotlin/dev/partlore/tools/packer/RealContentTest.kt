@@ -46,6 +46,20 @@ class RealContentTest {
         }
     }
 
+    // A tolerant control pin such as the Pico's 3V3_EN must not turn an RP2040 board into "some".
+    @Test
+    fun fiveVoltGlanceCountsOnlyGpioPins() {
+        val release = (Packer(content, tmp.root).pack(Mode.RELEASE) as Packer.Result.Packed).file
+        val glance = query(release, "SELECT part_id, five_v_tolerant FROM glance").associate { it[0] to it[1] }
+        val expected = mapOf(
+            "arduino/uno-r3" to "all",
+            "raspberry-pi/pico" to "none",
+            "raspberry-pi/pico-2" to "some",
+            "raspberry-pi/pico-w" to "none",
+        )
+        assertEquals(expected, glance.filterKeys { it in expected })
+    }
+
     private companion object {
         val CHECKED = listOf(
             "arduino/uno-r3",
@@ -53,6 +67,9 @@ class RealContentTest {
             "espressif/esp32-devkitc-v4-wroom-32e",
             "espressif/esp32-s3-devkitc-1",
             "espressif/esp32-wroom-32e",
+            "raspberry-pi/pico",
+            "raspberry-pi/pico-2",
+            "raspberry-pi/pico-w",
         )
     }
 }

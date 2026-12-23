@@ -19,6 +19,13 @@ class RealSearchTest {
     }
 
     @Test
+    fun eachPicoFindsItsOwnPin() {
+        assertPin("pico gp15", "raspberry-pi/pico", "gp15")
+        assertPin("pico w gp15", "raspberry-pi/pico-w", "gp15")
+        assertPin("pico 2 gp15", "raspberry-pi/pico-2", "gp15")
+    }
+
+    @Test
     fun aPartAndAPinTogetherFindThatPin() {
         assertPin("esp32 gpio 34", "espressif/esp32-devkitc-v4-wroom-32e", "gpio34")
         assertPin("devkitc gpio34", "espressif/esp32-devkitc-v4-wroom-32e", "gpio34")
