@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.0.7](https://github.com/aeron-playground/Partlore/compare/app-v0.0.6...app-v0.0.7) (2026-12-23)
+
+
+### Features
+
+* **app:** stop showing who checked a part ([#81](https://github.com/aeron-playground/Partlore/issues/81)) ([9bb9595](https://github.com/aeron-playground/Partlore/commit/9bb9595a0991c8d42ec9d6689ccf429dc2a72461))
+* **content:** add the arduino nano, mega 2560 and nano esp32 ([#91](https://github.com/aeron-playground/Partlore/issues/91)) ([50a3c8a](https://github.com/aeron-playground/Partlore/commit/50a3c8a33b822207e816cbd9999afcfc70afc247))
+* **content:** add the nodemcu and d1 mini boards ([#89](https://github.com/aeron-playground/Partlore/issues/89)) ([3597580](https://github.com/aeron-playground/Partlore/commit/359758011f8d9c88da83a9dba897ca7900c4da61))
+* **content:** add the raspberry pi pico boards ([#87](https://github.com/aeron-playground/Partlore/issues/87)) ([e37b41f](https://github.com/aeron-playground/Partlore/commit/e37b41fe1c1b01920fcee7a2b52edd04a6f47f8c))
+* **content:** check the esp32-s3 and c3 board pins ([#85](https://github.com/aeron-playground/Partlore/issues/85)) ([23aeede](https://github.com/aeron-playground/Partlore/commit/23aeedebd22c0b1a2718f302c439f05a2a3c8827))
+
 ## [0.0.6](https://github.com/aeron-playground/Partlore/compare/app-v0.0.5...app-v0.0.6) (2026-12-16)
 
 
