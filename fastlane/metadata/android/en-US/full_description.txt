@@ -6,8 +6,8 @@ Every spec and pin links to the datasheet or page it came from, and each part sh
 
 Tools: an LED resistor calculator that rounds up to the next standard value, and a voltage divider that works out V out or picks a resistor pair for a target voltage.
 
-This is an early version. It has pinouts and gotchas for the Arduino UNO R3, the Raspberry Pi Pico, Pico W and Pico 2, the ESP32-DevKitC V4 with the ESP32-WROOM-32E module, and that module on its own, plus pinouts for the ESP32-S3-DevKitC-1 and ESP32-C3-DevKitM-1. More boards and sensors are on the way.
+This is an early version. It has pinouts and gotchas for the Arduino UNO R3, the Raspberry Pi Pico, Pico W and Pico 2, the NodeMCU DevKit v1.0, the LOLIN D1 mini, the ESP32-DevKitC V4 with the ESP32-WROOM-32E module, and that module on its own, plus pinouts for the ESP32-S3-DevKitC-1 and ESP32-C3-DevKitM-1. More boards and sensors are on the way.
 
 Partlore is open source (Apache 2.0) and its content is CC BY-SA 4.0. Found a wrong value? Report it from the part page or on GitHub.
 
-Arduino, Espressif, ESP32 and Raspberry Pi are trademarks of their owners. Partlore is not affiliated with them.
+Arduino, Espressif, ESP32, ESP8266, LOLIN and Raspberry Pi are trademarks of their owners. Partlore is not affiliated with them.
