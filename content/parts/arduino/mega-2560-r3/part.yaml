@@ -30,4 +30,6 @@ absolute_max:
   - { key: io.current_per_pin, unit: mA, value: 40, condition: "ATmega2560", source: s4, page: 355 }
   - { key: io.current_total, unit: mA, value: 200, condition: "Through the ATmega2560's VCC and GND pins", source: s4, page: 355 }
 status:
-  level: draft
+  level: checked
+  checked_on: 2026-12-23
+  against: [s1, s2, s3, s4, s5, s6]
