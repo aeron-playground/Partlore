@@ -736,6 +736,7 @@ pins:
       - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 36" }
       - { source: s1, page: 8 }
       - { source: s1, page: 9 }
+      - { source: s1, page: 21 }
   - id: 3v3-en
     header: j0
     row: 1
@@ -787,13 +788,14 @@ pins:
     direction: power
     voltage: 5
     safe: caution
-    note: "The micro-USB 5 V, or 0 V without USB. Power the board here when it is a USB host."
+    note: "The micro-USB 5 V, or 0 V without USB. Feed 5 V in here only when the board is a USB host. Other supplies go to VSYS."
     cites:
       - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 40" }
       - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 40" }
       - { source: s1, page: 8 }
       - { source: s1, page: 9 }
       - { source: s1, page: 11 }
+      - { source: s1, page: 21 }
       - { source: s1, page: 22 }
   - id: swclk
     header: j2

@@ -732,6 +732,7 @@ pins:
       - { source: s1, page: 21 }
       - { source: s3, ref: "PicoW-Fritzing.fzpz, connector pin 36" }
       - { source: s1, page: 9 }
+      - { source: s1, page: 15 }
   - id: 3v3-en
     header: j0
     row: 1
@@ -781,12 +782,13 @@ pins:
     direction: power
     voltage: 5
     safe: caution
-    note: "The micro-USB 5 V, or 0 V without USB. Power the board here when it is a USB host."
+    note: "The micro-USB 5 V, or 0 V without USB. Feed 5 V in here only when the board is a USB host. Other supplies go to VSYS."
     cites:
       - { source: s1, page: 21 }
       - { source: s3, ref: "PicoW-Fritzing.fzpz, connector pin 40" }
       - { source: s1, page: 9 }
       - { source: s1, page: 13 }
+      - { source: s1, page: 15 }
       - { source: s1, page: 16 }
   - id: swclk
     header: j2
