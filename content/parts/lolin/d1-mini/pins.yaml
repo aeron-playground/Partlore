@@ -1,0 +1,435 @@
+# yaml-language-server: $schema=../../../schema/pins.schema.json
+status:
+  level: draft
+headers:
+  - id: j2
+    label: J2
+    type: pads
+    rows: 1
+    pins_per_row: 8
+    pitch_mm: 2.54
+    source: s5
+    page: 1
+    edges:
+      - { edge: left, pins: 8, first: top, source: s1, section: "Pin" }
+  - id: j3
+    label: J3
+    type: pads
+    rows: 1
+    pins_per_row: 8
+    pitch_mm: 2.54
+    source: s5
+    page: 1
+    edges:
+      - { edge: right, pins: 8, first: top, source: s1, section: "Pin" }
+pins:
+  - id: rst
+    header: j2
+    row: 1
+    index: 1
+    board_label: "RST"
+    chip_name: EXT_RSTB
+    direction: in
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    note: "Pulled up on the board. Low resets the chip, as the reset button does."
+    functions:
+      - { type: reset }
+    cites:
+      - { source: s1, section: "Pin" }
+      - { source: s2, section: "LOLIN D1 mini v3.1.0" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 1 }
+      - { source: s2, section: "Pin" }
+      - { source: s6, page: 10 }
+      - { source: s6, page: 24 }
+      - { source: s8, page: 16 }
+  - id: a0
+    header: j2
+    row: 1
+    index: 2
+    board_label: "A0"
+    chip_name: TOUT
+    arduino: A0
+    direction: in
+    voltage: 3.2
+    five_v_tolerant: false
+    safe: caution
+    note: "Goes through a 220k/100k divider to the chip's 0 to 1.0 V ADC. LOLIN rates it 3.2 V max."
+    functions:
+      - { type: adc, signal: TOUT }
+    cites:
+      - { source: s1, section: "Pin" }
+      - { source: s2, section: "LOLIN D1 mini v3.1.0" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 1 }
+      - { source: s1, section: "Technical specs" }
+      - { source: s2, section: "Pin" }
+      - { source: s6, page: 10 }
+      - { source: s6, page: 22 }
+      - { source: s11, ref: "variants/generic/common.h" }
+      - { source: s6, page: 24 }
+      - { source: s8, page: 16 }
+  - id: d0
+    header: j2
+    row: 1
+    index: 3
+    board_label: "D0"
+    chip_name: GPIO16
+    arduino: 16
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: caution
+    note: "Only plain input and output: no interrupt, PWM, I2C or one-wire. The SLEEP jumper joins it to RST."
+    functions:
+      - { type: gpio }
+      - { type: rtc }
+    cites:
+      - { source: s1, section: "Pin" }
+      - { source: s2, section: "LOLIN D1 mini v3.1.0" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 1 }
+      - { source: s2, section: "Pin" }
+      - { source: s6, page: 10 }
+      - { source: s11, ref: "variants/d1_mini/pins_arduino.h" }
+      - { source: s1, section: "Features" }
+      - { source: s7, page: 15 }
+      - { source: s6, page: 24 }
+      - { source: s8, page: 16 }
+  - id: d5
+    header: j2
+    row: 1
+    index: 4
+    board_label: "D5"
+    chip_name: GPIO14
+    arduino: 14
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: "HSPICLK", default: true }
+      - { type: i2c, signal: "I2C_SCL" }
+      - { type: i2s, signal: "I2SI_WS" }
+      - { type: pwm, signal: "PWM2" }
+    cites:
+      - { source: s1, section: "Pin" }
+      - { source: s2, section: "LOLIN D1 mini v3.1.0" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 1 }
+      - { source: s2, section: "Pin" }
+      - { source: s6, page: 10 }
+      - { source: s6, page: 19 }
+      - { source: s6, page: 20 }
+      - { source: s6, page: 21 }
+      - { source: s11, ref: "variants/d1_mini/pins_arduino.h" }
+      - { source: s11, ref: "variants/generic/common.h" }
+      - { source: s6, page: 24 }
+      - { source: s8, page: 16 }
+  - id: d6
+    header: j2
+    row: 1
+    index: 5
+    board_label: "D6"
+    chip_name: GPIO12
+    arduino: 12
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: "HSPIQ/MISO", default: true }
+      - { type: i2s, signal: "I2SI_DATA" }
+      - { type: pwm, signal: "PWM0" }
+    cites:
+      - { source: s1, section: "Pin" }
+      - { source: s2, section: "LOLIN D1 mini v3.1.0" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 1 }
+      - { source: s2, section: "Pin" }
+      - { source: s6, page: 10 }
+      - { source: s6, page: 19 }
+      - { source: s6, page: 20 }
+      - { source: s6, page: 21 }
+      - { source: s11, ref: "variants/d1_mini/pins_arduino.h" }
+      - { source: s11, ref: "variants/generic/common.h" }
+      - { source: s6, page: 24 }
+      - { source: s8, page: 16 }
+  - id: d7
+    header: j2
+    row: 1
+    index: 6
+    board_label: "D7"
+    chip_name: GPIO13
+    arduino: 13
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: "HSPID/MOSI", default: true }
+      - { type: i2s, signal: "I2SI_BCK" }
+      - { type: uart, signal: "U0CTS" }
+    cites:
+      - { source: s1, section: "Pin" }
+      - { source: s2, section: "LOLIN D1 mini v3.1.0" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 1 }
+      - { source: s2, section: "Pin" }
+      - { source: s6, page: 10 }
+      - { source: s6, page: 19 }
+      - { source: s6, page: 20 }
+      - { source: s11, ref: "variants/d1_mini/pins_arduino.h" }
+      - { source: s11, ref: "variants/generic/common.h" }
+      - { source: s6, page: 24 }
+      - { source: s8, page: 16 }
+  - id: d8
+    header: j2
+    row: 1
+    index: 7
+    board_label: "D8"
+    chip_name: GPIO15
+    arduino: 15
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    strapping: { role: boot-mode, must_be: low, at: reset }
+    safe: caution
+    note: "Read at reset: it must be low to start. The board pulls it down."
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: "HSPICS", default: true }
+      - { type: i2s, signal: "I2SO_BCK" }
+      - { type: uart, signal: "U0RTS" }
+      - { type: pwm, signal: "PWM1" }
+      - { type: boot }
+    cites:
+      - { source: s1, section: "Pin" }
+      - { source: s2, section: "LOLIN D1 mini v3.1.0" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 1 }
+      - { source: s2, section: "Pin" }
+      - { source: s6, page: 10 }
+      - { source: s6, page: 19 }
+      - { source: s6, page: 20 }
+      - { source: s6, page: 21 }
+      - { source: s11, ref: "variants/d1_mini/pins_arduino.h" }
+      - { source: s11, ref: "variants/generic/common.h" }
+      - { source: s7, page: 21 }
+      - { source: s10, section: "Required Pins" }
+      - { source: s6, page: 24 }
+      - { source: s8, page: 16 }
+  - id: 3v3
+    header: j2
+    row: 1
+    index: 8
+    board_label: "3V3"
+    direction: power
+    voltage: 3.3
+    safe: ok
+    note: "Output of the board's 3.3 V regulator."
+    cites:
+      - { source: s1, section: "Pin" }
+      - { source: s2, section: "LOLIN D1 mini v3.1.0" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 1 }
+  - id: tx
+    header: j3
+    row: 1
+    index: 1
+    board_label: "TX"
+    chip_name: GPIO1
+    arduino: 1
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: caution
+    note: "Also wired to the USB chip's RX."
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: "SPICS1" }
+      - { type: uart, signal: "U0TXD", default: true }
+    cites:
+      - { source: s1, section: "Pin" }
+      - { source: s2, section: "LOLIN D1 mini v3.1.0" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 1 }
+      - { source: s2, section: "Pin" }
+      - { source: s6, page: 10 }
+      - { source: s6, page: 19 }
+      - { source: s6, page: 20 }
+      - { source: s11, ref: "variants/d1_mini/pins_arduino.h" }
+      - { source: s6, page: 24 }
+      - { source: s8, page: 16 }
+  - id: rx
+    header: j3
+    row: 1
+    index: 2
+    board_label: "RX"
+    chip_name: GPIO3
+    arduino: 3
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: caution
+    note: "Also wired to the USB chip's TX."
+    functions:
+      - { type: gpio }
+      - { type: i2s, signal: "I2SO_DATA" }
+      - { type: uart, signal: "U0RXD", default: true }
+    cites:
+      - { source: s1, section: "Pin" }
+      - { source: s2, section: "LOLIN D1 mini v3.1.0" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 1 }
+      - { source: s2, section: "Pin" }
+      - { source: s6, page: 10 }
+      - { source: s6, page: 20 }
+      - { source: s11, ref: "variants/d1_mini/pins_arduino.h" }
+      - { source: s6, page: 24 }
+      - { source: s8, page: 16 }
+  - id: d1
+    header: j3
+    row: 1
+    index: 3
+    board_label: "D1"
+    chip_name: GPIO5
+    arduino: 5
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: i2c, signal: SCL, default: true }
+    cites:
+      - { source: s1, section: "Pin" }
+      - { source: s2, section: "LOLIN D1 mini v3.1.0" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 1 }
+      - { source: s2, section: "Pin" }
+      - { source: s6, page: 10 }
+      - { source: s11, ref: "variants/d1_mini/pins_arduino.h" }
+      - { source: s6, page: 24 }
+      - { source: s8, page: 16 }
+  - id: d2
+    header: j3
+    row: 1
+    index: 4
+    board_label: "D2"
+    chip_name: GPIO4
+    arduino: 4
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: pwm, signal: "PWM3" }
+      - { type: i2c, signal: SDA, default: true }
+    cites:
+      - { source: s1, section: "Pin" }
+      - { source: s2, section: "LOLIN D1 mini v3.1.0" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 1 }
+      - { source: s2, section: "Pin" }
+      - { source: s6, page: 10 }
+      - { source: s6, page: 21 }
+      - { source: s11, ref: "variants/d1_mini/pins_arduino.h" }
+      - { source: s6, page: 24 }
+      - { source: s8, page: 16 }
+  - id: d3
+    header: j3
+    row: 1
+    index: 5
+    board_label: "D3"
+    chip_name: GPIO0
+    arduino: 0
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    strapping: { role: boot-mode, must_be: high, at: reset }
+    safe: caution
+    note: "Read at reset: high runs the program, low starts the serial download. The board pulls it up."
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: "SPICS2" }
+      - { type: boot }
+    cites:
+      - { source: s1, section: "Pin" }
+      - { source: s2, section: "LOLIN D1 mini v3.1.0" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 1 }
+      - { source: s2, section: "Pin" }
+      - { source: s6, page: 10 }
+      - { source: s6, page: 19 }
+      - { source: s11, ref: "variants/d1_mini/pins_arduino.h" }
+      - { source: s7, page: 21 }
+      - { source: s10, section: "Required Pins" }
+      - { source: s6, page: 24 }
+      - { source: s8, page: 16 }
+  - id: d4
+    header: j3
+    row: 1
+    index: 6
+    board_label: "D4"
+    chip_name: GPIO2
+    arduino: 2
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    strapping: { role: boot-mode, must_be: high, at: reset }
+    safe: caution
+    note: "Read at reset: it must be high to start. The board's LED is on this pin and lights when it is low."
+    functions:
+      - { type: gpio }
+      - { type: i2c, signal: "I2C_SDA" }
+      - { type: i2s, signal: "I2SO_WS" }
+      - { type: uart, signal: "U1TXD" }
+      - { type: boot }
+    cites:
+      - { source: s1, section: "Pin" }
+      - { source: s2, section: "LOLIN D1 mini v3.1.0" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 1 }
+      - { source: s2, section: "Pin" }
+      - { source: s6, page: 10 }
+      - { source: s6, page: 20 }
+      - { source: s11, ref: "variants/d1_mini/pins_arduino.h" }
+      - { source: s7, page: 21 }
+      - { source: s10, section: "Required Pins" }
+      - { source: s6, page: 24 }
+      - { source: s8, page: 16 }
+  - id: gnd
+    header: j3
+    row: 1
+    index: 7
+    board_label: "GND"
+    direction: ground
+    safe: ok
+    cites:
+      - { source: s1, section: "Pin" }
+      - { source: s2, section: "LOLIN D1 mini v3.1.0" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 1 }
+  - id: 5v
+    header: j3
+    row: 1
+    index: 8
+    board_label: "5V"
+    label_aliases: ["VBUS"]
+    direction: power
+    voltage: 5
+    safe: caution
+    note: "USB 5 V. V3 boards feed it through a diode and a 0.5 A fuse. V4.0.0 wires it straight to the USB-C port."
+    cites:
+      - { source: s1, section: "Pin" }
+      - { source: s2, section: "LOLIN D1 mini v3.1.0" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 1 }
+      - { source: s2, section: "Pin" }
