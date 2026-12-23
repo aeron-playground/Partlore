@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=../../../schema/gotchas.schema.json
+status:
+  level: draft
+gotchas:
+  - id: not-5v-tolerant
+    severity: danger
+    title: The pins are not 5 V tolerant
+    body: >-
+      All digital and analog pins work at 3.3 V. The module's limit on any digital pin is 3.6 V, so 5 V can
+      damage the board. Use a level shifter for 5 V signals.
+    cites:
+      - { source: s1, page: 13 }
+      - { source: s5, page: 20 }
+  - id: pin-numbering
+    severity: caution
+    title: Pin numbers mean different pins in the two numbering modes
+    body: >-
+      The Arduino core numbers this board's pins in two ways. In the default "By Arduino pin" mode, 2 means
+      D2, which is GPIO5. In the "By GPIO number (legacy)" mode, 2 means GPIO2, which is A1. Code written for
+      the other mode drives the wrong pin. The names D2, A1 and so on point to the right pin in both modes.
+    cites:
+      - { source: s6, ref: "boards.txt, nano_nora.menu.PinNumbers" }
+      - { source: s6, ref: "variants/arduino_nano_nora/pins_arduino.h" }
+      - { source: s2, page: 1 }
+  - id: boot-pins
+    severity: caution
+    title: B0 and B1 are boot pins
+    body: >-
+      B0 (GPIO46) and B1 (GPIO0) are strapping pins that the chip reads at reset. Your sketch runs only if B1
+      is high at reset. With B1 and B0 both low, the chip starts in download mode instead. The board pulls
+      both pins up to 3.3 V, so keep any circuit on them from pulling them low at reset.
+    pins: [b0, b1]
+    cites:
+      - { source: s1, page: 16 }
+      - { source: s4, page: 32 }
+      - { source: s4, page: 33 }
+      - { source: s7, ref: "PCB.PcbDoc, R2 and R22 to +3V3" }
+  - id: vbus-only-on-usb
+    severity: caution
+    title: No 5V pin, and VBUS works only on USB power
+    body: >-
+      The board has no 5V pin. VBUS carries 5 V straight from the USB-C port, and only while USB powers the
+      board. When the board runs from VIN, VBUS is off.
+    pins: [vbus]
+    cites:
+      - { source: s1, page: 12 }
+      - { source: s1, page: 14 }
+  - id: vin-range
+    severity: caution
+    title: VIN takes 6 to 21 V
+    body: >-
+      VIN feeds the MP2322GQH step-down converter that makes the board's 3.3 V rail. The manual's range is 6
+      to 21 V. Do not go above 21 V.
+    pins: [vin]
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 13 }
+      - { source: s1, page: 14 }
+  - id: pin-current
+    severity: caution
+    title: Each pin sources up to 40 mA and sinks up to 28 mA
+    body: >-
+      The manual allows each GPIO to source up to 40 mA and sink up to 28 mA. D1 (TX) has a 499 Ω resistor in
+      series, so it can supply much less.
+    cites:
+      - { source: s1, page: 14 }
+      - { source: s2, page: 3 }
+      - { source: s7, ref: "PCB.PcbDoc, R4 between GPIO43 and JP2 pad 1" }
+  - id: rgb-led
+    severity: info
+    title: B0 and B1 also drive the RGB LED
+    body: >-
+      B0 (GPIO46) drives the RGB LED's red, B1 (GPIO0) its green, and GPIO45 its blue. The LED's common side
+      is on 3.3 V, so a colour lights when its pin is low. Some boards from the first production batch have an
+      LED with green and blue swapped.
+    pins: [b0, b1]
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s6, ref: "variants/arduino_nano_nora/pins_arduino.h" }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc, DL1 pad 1 on +3V3, R10, R11 and R12 to GPIO46, GPIO45 and GPIO0" }
+  - id: d13-led
+    severity: info
+    title: D13 also switches the SCK LED
+    body: >-
+      D13 also switches the LED marked SCK, through a transistor. The LED's current comes from the 3.3 V rail,
+      not from the pin.
+    pins: [d13]
+    cites:
+      - { source: s1, page: 7 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc, Q1 gate on GPIO48, DL2 and R9 to +3V3" }
+  - id: nano-shields
+    severity: caution
+    title: Nano-sized, but not a drop-in for 5 V Nano circuits
+    body: >-
+      The board has the Nano form factor, but its pins work at 3.3 V and it has no 5V pin. VBUS gives 5 V only
+      on USB power, and the header pins B0 and B1 are boot pins. Check a shield or circuit made for a 5 V
+      board before connecting it.
+    pins: [b0, b1, vbus]
+    cites:
+      - { source: s1, page: 1 }
+      - { source: s1, page: 12 }
+      - { source: s1, page: 13 }
+      - { source: s2, page: 1 }
+  - id: temperature-range
+    severity: caution
+    title: The module limits the temperature range
+    body: >-
+      Arduino's manual gives an ambient range of -40 to 105 °C. The NORA-W106-10B module on the board is rated
+      -40 to 65 °C, or up to 85 °C with the PSRAM's error correction (ECC) turned on, which uses 1/16 of the
+      PSRAM.
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s5, page: 7 }
+      - { source: s5, page: 20 }

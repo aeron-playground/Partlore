@@ -53,3 +53,12 @@ sources:
     version: "commit 03097f4"
     retrieved: "2026-12-23"
     license: link-only
+  - id: s7
+    type: dataset
+    title: "Arduino Nano ESP32 CAD files (Altium)"
+    publisher: "Arduino"
+    url: "https://docs.arduino.cc/static/7ad906834db029723652f0e885968d73/ABX00083-cad-files.zip"
+    version: "NanoESP32.PrjPcb"
+    retrieved: "2026-12-23"
+    sha256: "99d89d826d59487b2ba9de6c886f3a4419bc79da25faa5cb3d40bd61979b5c5d"
+    license: CC-BY-SA-4.0
