@@ -1,6 +1,8 @@
 # yaml-language-server: $schema=../../../schema/pins.schema.json
 status:
-  level: draft
+  level: checked
+  checked_on: 2026-12-23
+  against: [s1, s2, s3, s4]
 headers:
   - id: j0
     label: J0
@@ -20,9 +22,9 @@ headers:
     pins_per_row: 3
     pitch_mm: 2.54
     source: s3
-    ref: "PicoW-Fritzing.fzpz, PCB view, connector40pin to connector42pin"
+    ref: "PicoW-Fritzing.fzpz, PCB view, connector pins 41 to 43"
     edges:
-      - { edge: inside, run: horizontal, pins: 3, first: left, source: s1, page: 12 }
+      - { edge: inside, run: horizontal, pins: 3, first: left, source: s1, page: 8 }
 pins:
   - id: gp0
     header: j0
@@ -530,6 +532,7 @@ pins:
       - { type: uart, signal: UART1_TX }
       - { type: i2c, signal: I2C0_SDA }
       - { type: pwm, signal: PWM2_A }
+      - { type: clock, signal: CLOCK_GPIN0 }
     cites:
       - { source: s1, page: 21 }
       - { source: s3, ref: "PicoW-Fritzing.fzpz, connector pin 26" }
@@ -552,6 +555,7 @@ pins:
       - { type: uart, signal: UART1_RX }
       - { type: i2c, signal: I2C0_SCL }
       - { type: pwm, signal: PWM2_B }
+      - { type: clock, signal: CLOCK_GPOUT0 }
     cites:
       - { source: s1, page: 21 }
       - { source: s3, ref: "PicoW-Fritzing.fzpz, connector pin 27" }
@@ -584,6 +588,7 @@ pins:
       - { type: uart, signal: UART1_CTS }
       - { type: i2c, signal: I2C1_SDA }
       - { type: pwm, signal: PWM3_A }
+      - { type: clock, signal: CLOCK_GPIN1 }
     cites:
       - { source: s1, page: 21 }
       - { source: s3, ref: "PicoW-Fritzing.fzpz, connector pin 29" }
@@ -618,7 +623,7 @@ pins:
     direction: io
     voltage: 3.3
     five_v_tolerant: false
-    safe: ok
+    safe: caution
     note: "Also an ADC input. See the gotcha about its diode to 3.3 V."
     functions:
       - { type: gpio }
@@ -643,7 +648,7 @@ pins:
     direction: io
     voltage: 3.3
     five_v_tolerant: false
-    safe: ok
+    safe: caution
     note: "Also an ADC input. See the gotcha about its diode to 3.3 V."
     functions:
       - { type: gpio }
@@ -680,7 +685,7 @@ pins:
     direction: io
     voltage: 3.3
     five_v_tolerant: false
-    safe: ok
+    safe: caution
     note: "Also an ADC input. See the gotcha about its diode to 3.3 V."
     functions:
       - { type: gpio }
@@ -736,7 +741,7 @@ pins:
     voltage: 5.5
     five_v_tolerant: false
     safe: caution
-    note: "Pulled up to VSYS through 100 kΩ. Never drive it above VSYS. Short it to ground to switch off 3.3 V."
+    note: "Pulled up to VSYS (1.8 to 5.5 V) through 100 kΩ. Never drive it above VSYS. Ground it to switch off 3.3 V."
     cites:
       - { source: s1, page: 21 }
       - { source: s3, ref: "PicoW-Fritzing.fzpz, connector pin 37" }
@@ -797,6 +802,8 @@ pins:
     cites:
       - { source: s1, page: 21 }
       - { source: s3, ref: "PicoW-Fritzing.fzpz, connector pin 41" }
+      - { source: s1, page: 9 }
+      - { source: s1, page: 14 }
       - { source: s1, page: 19 }
       - { source: s2, page: 590 }
       - { source: s2, page: 592 }
@@ -824,6 +831,8 @@ pins:
     cites:
       - { source: s1, page: 21 }
       - { source: s3, ref: "PicoW-Fritzing.fzpz, connector pin 43" }
+      - { source: s1, page: 9 }
+      - { source: s1, page: 14 }
       - { source: s1, page: 19 }
       - { source: s2, page: 590 }
       - { source: s2, page: 592 }
