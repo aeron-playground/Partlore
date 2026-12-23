@@ -209,7 +209,8 @@ class RealPinoutTest {
                 assertEquals("$id ${it.id}", PinSafety.Avoid, it.safe)
             }
         }
-        assertEquals(flash, pinout(NODEMCU).pins.mapNotNull { it.chipName }.filter { it in flash }.sorted())
+        val nodemcuFlash = pinout(NODEMCU).pins.mapNotNull { it.chipName }.filter { it in flash }
+        assertEquals(flash, nodemcuFlash.sortedBy { it.removePrefix("GPIO").toInt() })
     }
 
     // The RSV under A0 is the chip's own ADC input, after the divider: it takes only 1.0 V.
