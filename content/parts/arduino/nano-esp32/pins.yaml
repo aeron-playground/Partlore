@@ -67,13 +67,15 @@ pins:
     direction: power
     voltage: 3.3
     safe: ok
-    note: "The board's 3.3 V rail, from the MP2322GQH step-down converter. Cutting solder jumper SJ1 lets a battery feed the board through this pin."
+    note: "The board's 3.3 V rail, from the MP2322GQH step-down converter. Cutting solder jumper SJ1 lets a battery feed the board through this pin, but the module on this rail takes at most 3.6 V."
     cites:
       - { source: s2, page: 1 }
       - { source: s3, page: 1 }
       - { source: s7, ref: "PCB.PcbDoc JP1 pad 2, net +3V3" }
       - { source: s1, page: 14 }
       - { source: s2, page: 4 }
+      - { source: s5, page: 20 }
+      - { source: s7, ref: "PCB.PcbDoc, SJ1 between NetC25_2 and +3V3, M1 pad A8 (VCC) on +3V3" }
   - id: b0
     header: jp1
     row: 1

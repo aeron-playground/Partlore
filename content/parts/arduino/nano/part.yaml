@@ -18,6 +18,7 @@ specs:
   - { key: usb.connector, value: "Mini-USB B", source: s5, ref: "NanoV3.3.brd, element J3 (package USB-MINI-B_2)" }
   - { key: usb.bridge, value: "FT232RL", source: s5, ref: "NanoV3.3.sch, part IC1 (FT232RL)" }
   - { key: input.voltage, unit: V, min: 7, max: 12, condition: "VIN pin, Arduino's pinout", source: s2, page: 1 }
+  - { key: input.voltage, unit: V, min: 7, max: 15, condition: "VIN pin, Arduino's user manual", source: s1, page: 2 }
   - key: temperature.operating
     unit: °C
     min: -40
