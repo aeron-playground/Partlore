@@ -1,6 +1,8 @@
 # yaml-language-server: $schema=../../../schema/pins.schema.json
 status:
-  level: draft
+  level: checked
+  checked_on: 2026-12-23
+  against: [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11]
 headers:
   - id: j1
     label: J1
@@ -91,7 +93,6 @@ pins:
     module_pad: IO10
     board_label: "SD3"
     label_aliases: ["D12"]
-    arduino: 10
     direction: io
     voltage: 3.3
     five_v_tolerant: false
@@ -111,7 +112,6 @@ pins:
       - { source: s3, page: 19 }
       - { source: s1, page: 2 }
       - { source: s10, ref: "variants/generic/common.h" }
-      - { source: s10, ref: "variants/nodemcu/pins_arduino.h" }
       - { source: s9, section: "GPIO Module" }
       - { source: s3, page: 24 }
       - { source: s2, page: 2 }
@@ -124,7 +124,6 @@ pins:
     module_pad: IO9
     board_label: "SD2"
     label_aliases: ["D11"]
-    arduino: 9
     direction: io
     voltage: 3.3
     five_v_tolerant: false
@@ -144,7 +143,6 @@ pins:
       - { source: s3, page: 19 }
       - { source: s1, page: 2 }
       - { source: s10, ref: "variants/generic/common.h" }
-      - { source: s10, ref: "variants/nodemcu/pins_arduino.h" }
       - { source: s9, section: "GPIO Module" }
       - { source: s3, page: 24 }
       - { source: s2, page: 2 }
@@ -286,12 +284,13 @@ pins:
     direction: power
     voltage: 3.3
     safe: ok
-    note: "Output of the board's 3.3 V regulator."
+    note: "Output of the board's 3.3 V regulator, rated 800 mA and shared with the module."
     cites:
       - { source: s1, page: 5 }
       - { source: s1, page: 8 }
       - { source: s2, page: 1 }
       - { source: s1, page: 4 }
+      - { source: s1, page: 2 }
   - id: en
     header: j1
     row: 1
@@ -377,7 +376,7 @@ pins:
     voltage: 3.3
     five_v_tolerant: false
     safe: caution
-    note: "Only plain input and output: no interrupt, PWM or I2C. The board's blue LED is on this pin and lights when it is low."
+    note: "No interrupt, and NodeMCU gives it no PWM, I2C or One-Wire. The blue LED on this pin lights when it is low."
     functions:
       - { type: gpio }
       - { type: rtc }
@@ -495,7 +494,7 @@ pins:
     five_v_tolerant: false
     strapping: { role: boot-mode, must_be: high, at: reset }
     safe: caution
-    note: "Read at reset: it must be high to start. The board pulls it up."
+    note: "Read at reset: it must be high to start, and the board pulls it up. Never tie it straight to 3.3 V."
     functions:
       - { type: gpio }
       - { type: i2c, signal: "I2C_SDA" }
@@ -525,12 +524,13 @@ pins:
     direction: power
     voltage: 3.3
     safe: ok
-    note: "Output of the board's 3.3 V regulator."
+    note: "Output of the board's 3.3 V regulator, rated 800 mA and shared with the module."
     cites:
       - { source: s1, page: 5 }
       - { source: s1, page: 8 }
       - { source: s2, page: 1 }
       - { source: s1, page: 4 }
+      - { source: s1, page: 2 }
   - id: gnd-j2-7
     header: j2
     row: 1
@@ -721,7 +721,7 @@ pins:
     voltage: 3.3
     five_v_tolerant: false
     safe: caution
-    note: "Wired to the USB chip's RX."
+    note: "Wired to the USB chip's RX. At power-on the chip prints boot text here."
     functions:
       - { type: gpio }
       - { type: spi, signal: "SPICS1" }
@@ -737,6 +737,7 @@ pins:
       - { source: s10, ref: "variants/nodemcu/pins_arduino.h" }
       - { source: s9, section: "GPIO Module" }
       - { source: s1, page: 3 }
+      - { source: s3, page: 21 }
       - { source: s3, page: 24 }
       - { source: s2, page: 2 }
       - { source: s5, page: 16 }
@@ -759,9 +760,10 @@ pins:
     direction: power
     voltage: 3.3
     safe: ok
-    note: "Output of the board's 3.3 V regulator."
+    note: "Output of the board's 3.3 V regulator, rated 800 mA and shared with the module."
     cites:
       - { source: s1, page: 5 }
       - { source: s1, page: 8 }
       - { source: s2, page: 1 }
       - { source: s1, page: 4 }
+      - { source: s1, page: 2 }
