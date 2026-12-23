@@ -74,7 +74,7 @@ gotchas:
     severity: info
     title: IOREF reads 5 V on this board
     body: >-
-      IOREF tells a shield the board's logic voltage. On the Mega it is tied to the 5 V rail.
+      IOREF is the board's reference for its logic voltage. On the Mega it is tied to the 5 V rail.
     pins: [ioref]
     cites:
       - { source: s1, page: 10 }

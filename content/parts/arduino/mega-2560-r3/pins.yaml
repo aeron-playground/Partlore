@@ -108,7 +108,6 @@ pins:
       - { source: s1, page: 10 }
       - { source: s2, page: 1 }
       - { source: s5, ref: "MEGA2560_Rev3e.brd POWER pad 2, net +5V" }
-      - { source: s3, page: 1 }
   - id: reset
     header: power
     row: 1
@@ -133,7 +132,7 @@ pins:
     header: power
     row: 1
     index: 4
-    label_aliases: ["+3V3", "3.3V"]
+    label_aliases: ["+3V3", "3.3V", "3V3"]
     direction: power
     voltage: 3.3
     safe: ok
@@ -142,7 +141,6 @@ pins:
       - { source: s1, page: 10 }
       - { source: s2, page: 1 }
       - { source: s5, ref: "MEGA2560_Rev3e.brd POWER pad 4, net +3V3" }
-      - { source: s3, page: 1 }
       - { source: s5, ref: "MEGA2560_Rev3e.sch, part IC6 (LP2985-33DBVR), net +3V3" }
   - id: 5v
     header: power
@@ -1769,7 +1767,6 @@ pins:
     safe: ok
     note: "The board's 5 V rail."
     cites:
-      - { source: s2, page: 3 }
       - { source: s5, ref: "MEGA2560_Rev3e.brd ICSP pad 2, net +5V" }
       - { source: s3, page: 1 }
   - id: icsp-sck
@@ -1786,7 +1783,6 @@ pins:
     functions:
       - { type: spi, signal: "SCK" }
     cites:
-      - { source: s2, page: 3 }
       - { source: s5, ref: "MEGA2560_Rev3e.brd ICSP pad 3, net PB1" }
       - { source: s3, page: 1 }
       - { source: s4, page: 2 }
@@ -1824,7 +1820,6 @@ pins:
     functions:
       - { type: reset }
     cites:
-      - { source: s2, page: 3 }
       - { source: s5, ref: "MEGA2560_Rev3e.brd ICSP pad 5, net RESET" }
       - { source: s3, page: 1 }
       - { source: s4, page: 2 }
@@ -1837,6 +1832,5 @@ pins:
     direction: ground
     safe: ok
     cites:
-      - { source: s2, page: 3 }
       - { source: s5, ref: "MEGA2560_Rev3e.brd ICSP pad 6, net GND" }
       - { source: s3, page: 1 }
