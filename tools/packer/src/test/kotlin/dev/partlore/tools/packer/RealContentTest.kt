@@ -56,6 +56,8 @@ class RealContentTest {
             "raspberry-pi/pico" to "none",
             "raspberry-pi/pico-2" to "some",
             "raspberry-pi/pico-w" to "none",
+            "nodemcu/devkit-v1-0" to "none",
+            "lolin/d1-mini" to "none",
         )
         assertEquals(expected, glance.filterKeys { it in expected })
     }
@@ -67,6 +69,8 @@ class RealContentTest {
             "espressif/esp32-devkitc-v4-wroom-32e",
             "espressif/esp32-s3-devkitc-1",
             "espressif/esp32-wroom-32e",
+            "lolin/d1-mini",
+            "nodemcu/devkit-v1-0",
             "raspberry-pi/pico",
             "raspberry-pi/pico-2",
             "raspberry-pi/pico-w",
