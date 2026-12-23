@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../../../schema/part.schema.json
+id: arduino/mega-2560-r3
+kind: board
+name: Arduino Mega 2560 Rev3
+aliases: [Arduino Mega 2560, Arduino Mega, A000067]
+manufacturer: Arduino
+category: arduino-boards
+tags: [5v-logic, usb-b]
+related: [arduino/uno-r3]
+summary: Arduino's large ATmega2560 board, with 54 digital and 16 analog pins, four serial ports, an ATmega16U2 USB serial chip and a USB-B port.
+specs:
+  - { key: io.logic_level, unit: V, value: 5, source: s1, page: 10 }
+  - { key: io.current_per_pin, unit: mA, value: 20, source: s2, page: 1 }
+  - { key: cpu.clock_max, unit: MHz, value: 16, source: s1, page: 7 }
+  - { key: flash.size, value: "256 kB", source: s1, page: 2 }
+  - { key: sram.size, unit: KB, value: 8, source: s1, page: 2 }
+  - { key: eeprom.size, unit: KB, value: 4, source: s1, page: 2 }
+  - { key: usb.connector, value: "USB-B", source: s1, page: 6 }
+  - { key: usb.bridge, value: "ATmega16U2", source: s1, page: 7 }
+  - { key: input.voltage, unit: V, min: 7, max: 12, condition: "VIN pin or DC jack", source: s1, page: 5 }
+  - { key: input.voltage, unit: V, min: 4.8, typ: 5, max: 5.5, condition: "USB connector", source: s1, page: 5 }
+  - key: temperature.operating
+    unit: °C
+    min: -40
+    max: 85
+    condition: "Recommended operating conditions"
+    source: s1
+    page: 5
+absolute_max:
+  - { key: io.current_per_pin, unit: mA, value: 40, condition: "ATmega2560", source: s4, page: 355 }
+  - { key: io.current_total, unit: mA, value: 200, condition: "Through the ATmega2560's VCC and GND pins", source: s4, page: 355 }
+status:
+  level: draft
