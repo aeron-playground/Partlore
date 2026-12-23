@@ -15,6 +15,10 @@ categories:
     name: Raspberry Pi boards
     parent: boards
     sort: 3
+  - id: esp8266-boards
+    name: ESP8266 boards
+    parent: boards
+    sort: 4
   - id: modules
     name: Modules
     sort: 2
