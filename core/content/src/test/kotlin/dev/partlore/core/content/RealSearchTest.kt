@@ -36,6 +36,15 @@ class RealSearchTest {
         }
     }
 
+    // "Nano" names two boards: the word "esp32" keeps only the Nano ESP32.
+    @Test
+    fun nanoNamesTwoBoards() {
+        fun pins(text: String) = search(text).pins.map { "${it.partId} ${it.pinId}" }
+        assertEquals(listOf("arduino/nano d4", "arduino/nano-esp32 d4"), pins("nano d4"))
+        assertEquals(listOf("arduino/nano-esp32 d4"), pins("nano esp32 d4"))
+        assertEquals("arduino/mega-2560-r3 d20", pins("mega d20").firstOrNull())
+    }
+
     @Test
     fun aPartAndAPinTogetherFindThatPin() {
         assertPin("esp32 gpio 34", "espressif/esp32-devkitc-v4-wroom-32e", "gpio34")

@@ -1,5 +1,6 @@
 package dev.partlore.core.content
 
+import dev.partlore.core.model.PinDirection
 import dev.partlore.core.model.PinInfo
 import dev.partlore.core.model.PinSafety
 import dev.partlore.core.model.Pinout
@@ -222,10 +223,127 @@ class RealPinoutTest {
         assertEquals(PinSafety.Avoid, pin.safe)
     }
 
+    // Pad order from the Eagle files and the Nano ESP32 schematic, with "-" where nothing is printed.
+    @Test
+    fun arduinoHeadersFollowTheCadFiles() {
+        fun names(p: Pinout, header: String, name: (PinInfo) -> String?) =
+            p.pins.filter { it.headerId == header }.sortedBy { (it.index - 1) * 2 + it.row }.joinToString(" ") {
+                name(it) ?: "-"
+            }
+        val nano = pinout(NANO)
+        assertEquals("TX1 RX0 RST GND D2 D3 D4 D5 D6 D7 D8 D9 D10 D11 D12", names(nano, "j1") { it.boardLabel })
+        assertEquals("VIN GND RST 5V A7 A6 A5 A4 A3 A2 A1 A0 REF 3V3 D13", names(nano, "j2") { it.boardLabel })
+        val esp = pinout(NANO_ESP32)
+        assertEquals("D13 3.3V B0 A0 A1 A2 A3 A4 A5 A6 A7 VBUS B1 - VIN", names(esp, "jp1") { it.boardLabel })
+        assertEquals("TX1 RX0 RST - D2 D3 D4 D5 D6 D7 D8 D9 D10 D11 D12", names(esp, "jp2") { it.boardLabel })
+        val mega = pinout(MEGA)
+        val ids = mapOf(
+            "power" to "nc ioref reset 3v3 5v gnd-power-6 gnd-power-7 vin",
+            "adcl" to (0..7).joinToString(" ") { "a$it" },
+            "adch" to (8..15).joinToString(" ") { "a$it" },
+            "jp6" to "scl sda aref gnd-jp6-4 d13 d12 d11 d10 d9 d8",
+            "pwml" to (0..7).joinToString(" ") { "d$it" },
+            "communication" to (21 downTo 14).joinToString(" ") { "d$it" },
+            "xio" to "5v-xio-1 5v-xio-2 ${(22..53).joinToString(" ") { "d$it" }} gnd-xio-35 gnd-xio-36",
+        )
+        for ((header, want) in ids) assertEquals(header, want, names(mega, header) { it.id })
+    }
+
+    // USB end on the left for all three, as the Eagle boards and the Nano ESP32 manual cover show it.
+    @Test
+    fun arduinoRunsStartWhereTheBoardsShowThem() {
+        val runs = listOf(
+            Triple(NANO, "j1", "top right"), Triple(NANO, "j2", "bottom right"), Triple(NANO, "icsp", "right bottom"),
+            Triple(NANO_ESP32, "jp2", "top right"), Triple(NANO_ESP32, "jp1", "bottom left"),
+            Triple(MEGA, "power", "bottom left"), Triple(MEGA, "adch", "bottom left"), Triple(MEGA, "jp6", "top left"),
+            Triple(MEGA, "communication", "top right"), Triple(MEGA, "xio", "right top"),
+        )
+        for ((id, rows) in runs.groupBy({ it.first }, { it.second to it.third })) {
+            val p = pinout(id)
+            val board = PinoutLayout.place(p, Rotation.R0)
+            assertEquals(id, emptyList<String>(), board.unplacedHeaders)
+            for ((header, where) in rows) {
+                val (edge, first) = where.split(" ")
+                val cells = p.pins.filter { it.headerId == header && it.row == 1 }.sortedBy { it.index }.map {
+                    board.cellOf(it)
+                }
+                val all = p.pins.filter { it.headerId == header }.map { board.cellOf(it) }
+                val onEdge = when (edge) {
+                    "top" -> all.minOf { it.second } == 0
+                    "bottom" -> all.maxOf { it.second } == board.rows - 1
+                    else -> all.maxOf { it.first } == board.columns - 1
+                }
+                assertTrue("$id $header on the $edge edge", onEdge)
+                val start = when (first) {
+                    "left" -> cells.minOf { it.first } == cells.first().first
+                    "right" -> cells.maxOf { it.first } == cells.first().first
+                    "top" -> cells.minOf { it.second } == cells.first().second
+                    else -> cells.maxOf { it.second } == cells.first().second
+                }
+                assertTrue("$id $header starts at the $first", start)
+            }
+        }
+    }
+
+    // The default "By Arduino pin" number and the GPIO behind each name, from the arduino_nano_nora variant.
+    @Test
+    fun nanoEsp32LabelsMapToTheVariantGpios() {
+        val gpios = listOf(44, 43, 5, 6, 7, 8, 9, 10, 17, 18, 21, 38, 47, 48).mapIndexed { n, g -> "D$n" to g } +
+            listOf(1, 2, 3, 4, 11, 12, 13, 14).mapIndexed { n, g -> "A$n" to g }
+        val pins = pinout(NANO_ESP32).pins
+        for ((name, gpio) in gpios) {
+            val pin = pins.single { it.boardLabel == name || name in it.aliases }
+            assertEquals(name, "GPIO$gpio", pin.chipName)
+            assertEquals(name, name.removePrefix("D"), pin.arduino)
+        }
+    }
+
+    // B0 and B1 carry the chip's boot pins GPIO46 and GPIO0, as the schematic shows.
+    @Test
+    fun nanoEsp32BootPinsAreStrappingPins() {
+        val pins = pinout(NANO_ESP32).pins
+        val roles = pins.filter { it.strapping != null }.associate { it.id to it.strapping?.role }
+        assertEquals(mapOf("a2" to "jtag-source", "b0" to "boot-mode", "b1" to "boot-mode"), roles)
+        assertEquals("GPIO46", pins.single { it.id == "b0" }.chipName)
+        assertEquals("GPIO0", pins.single { it.id == "b1" }.chipName)
+    }
+
+    // The Mega has I2C on D20/D21 and SPI on D50-D53, not where a UNO shield expects them.
+    @Test
+    fun megaI2cAndSpiAreNotWhereTheUnoHasThem() {
+        val pins = pinout(MEGA).pins.associateBy { it.id }
+        for ((ids, chip) in listOf(listOf("sda", "d20") to "PD1", listOf("scl", "d21") to "PD0")) {
+            ids.forEach { assertEquals(it, chip, pins.getValue(it).chipName) }
+        }
+        val spi = listOf("d50" to "PB3 CIPO", "d51" to "PB2 COPI", "d52" to "PB1 SCK", "d53" to "PB0 SS")
+        for ((id, want) in spi) {
+            val (chip, signal) = want.split(" ")
+            val pin = pins.getValue(id)
+            assertEquals(id, chip, pin.chipName)
+            assertTrue(id, pin.functions.any { it.type == "spi" && it.signal == signal && it.isDefault })
+        }
+        listOf("a4", "a5").forEach { id -> assertTrue(id, pins.getValue(id).functions.none { it.type == "i2c" }) }
+    }
+
+    // ADC6 and ADC7 have no port on the ATmega328P, so they cannot be digital pins.
+    @Test
+    fun nanoA6AndA7AreAnalogInputsOnly() {
+        val pins = pinout(NANO).pins.associateBy { it.id }
+        for (n in 6..7) {
+            val pin = pins.getValue("a$n")
+            assertEquals("ADC$n", pin.chipName)
+            assertEquals(PinDirection.In, pin.direction)
+            assertEquals(listOf("adc"), pin.functions.map { it.type })
+        }
+    }
+
     private companion object {
         val PICOS = listOf("raspberry-pi/pico", "raspberry-pi/pico-w", "raspberry-pi/pico-2")
         const val NODEMCU = "nodemcu/devkit-v1-0"
         const val D1_MINI = "lolin/d1-mini"
         val ESP8266_BOARDS = listOf(NODEMCU, D1_MINI)
+        const val NANO = "arduino/nano"
+        const val MEGA = "arduino/mega-2560-r3"
+        const val NANO_ESP32 = "arduino/nano-esp32"
     }
 }
