@@ -70,7 +70,8 @@ gotchas:
     severity: info
     title: The board LED is on D4
     body: >-
-      The board's LED is on D4 (GPIO2) and lights when D4 is low. The Arduino core calls it LED_BUILTIN.
+      The board's LED is on D4 (GPIO2) and lights when D4 is low. The Arduino core calls it LED_BUILTIN. Its
+      resistor is 1k on V3 and 2k on V4.0.0.
     pins: [d4]
     cites:
       - { source: s3, page: 1 }
@@ -95,7 +96,7 @@ gotchas:
     body: >-
       The 5V pin carries USB 5 V. V3 boards feed it through a diode and a 0.5 A fuse. On V4.0.0, where it is
       printed VBUS, it is wired straight to the USB-C port with no diode, so a supply on that pin is joined to
-      the USB port's 5 V.
+      the USB port's 5 V. On V4.0.0, unplug USB before you power the board through this pin.
     pins: [5v]
     cites:
       - { source: s3, page: 1 }
@@ -122,6 +123,17 @@ gotchas:
     pins: [d0, d5, d6, d7, d8, tx, rx, d1, d2, d3, d4]
     cites:
       - { source: s6, page: 24 }
+  - id: more-pwm-i2c
+    severity: info
+    title: PWM and I2C work on more pins than listed
+    body: >-
+      LOLIN lists PWM and I2C on every digital pin except D0, and the datasheet says its four PWM outputs can
+      be extended. So the PWM and I2C pins listed here are the defaults, not the only choices.
+    pins: [d5, d6, d7, d8, tx, rx, d1, d2, d3, d4]
+    cites:
+      - { source: s1, section: "Features" }
+      - { source: s2, section: "Features" }
+      - { source: s6, page: 21 }
   - id: auto-program
     severity: info
     title: The USB chip can reset the board and pull D3 low

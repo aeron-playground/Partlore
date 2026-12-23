@@ -84,7 +84,7 @@ pins:
     voltage: 3.3
     five_v_tolerant: false
     safe: caution
-    note: "No interrupt, and LOLIN lists no PWM, I2C or one-wire on it. The sleep jumper joins it to RST."
+    note: "No interrupt, and LOLIN lists no PWM, I2C or one-wire on it. Closing the sleep jumper joins it to RST."
     functions:
       - { type: gpio }
       - { type: rtc }
@@ -430,7 +430,7 @@ pins:
     direction: power
     voltage: 5
     safe: caution
-    note: "USB 5 V. V3 boards feed it through a diode and a 0.5 A fuse. V4.0.0 wires it straight to the USB-C port."
+    note: "USB 5 V, which also feeds the 3.3 V regulator. V3 boards feed it through a diode and a 0.5 A fuse. V4.0.0 wires it straight to the USB-C port."
     cites:
       - { source: s1, section: "Pin" }
       - { source: s2, section: "LOLIN D1 mini v3.1.0" }
