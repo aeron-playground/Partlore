@@ -32,4 +32,6 @@ specs:
 absolute_max:
   - { key: temperature.storage, unit: °C, min: -40, max: 85, condition: "NORA-W106-10B module", source: s5, page: 20 }
 status:
-  level: draft
+  level: checked
+  checked_on: 2026-12-23
+  against: [s1, s2, s3, s4, s5, s6, s7]
