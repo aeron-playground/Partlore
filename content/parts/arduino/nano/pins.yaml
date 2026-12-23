@@ -357,7 +357,6 @@ pins:
       - { source: s2, page: 1 }
       - { source: s5, ref: "NanoV3.3.brd J2 pad 1, net VIN" }
       - { source: s3, page: 1 }
-      - { source: s1, page: 2 }
   - id: gnd-j2-2
     header: j2
     row: 1
@@ -588,14 +587,15 @@ pins:
     direction: in
     voltage: 5
     five_v_tolerant: true
-    safe: ok
-    note: "Reference voltage for the analog inputs."
+    safe: caution
+    note: "Reference voltage for the analog inputs. The chip's selected reference also appears here."
     functions:
       - { type: analog-ref }
     cites:
       - { source: s2, page: 1 }
       - { source: s5, ref: "NanoV3.3.brd J2 pad 13, net AREF" }
       - { source: s4, page: 12 }
+      - { source: s4, page: 252 }
       - { source: s4, page: 308 }
   - id: 3v3
     header: j2

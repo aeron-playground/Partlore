@@ -70,11 +70,22 @@ gotchas:
     body: >-
       D13 also lights the LED marked L (LED_BUILTIN). The LED and its 1 kΩ resistor hang on the pin directly,
       with no buffer between.
-    pins: [d13]
+    pins: [d13, icsp-sck]
     cites:
       - { source: s2, page: 1 }
       - { source: s3, page: 1 }
       - { source: s5, ref: "NanoV3.3.sch, net D13/SCK" }
+  - id: aref-external
+    severity: caution
+    title: With a voltage on AREF, use only the external reference
+    body: >-
+      If a voltage source feeds AREF, set the analog reference to external in code and keep it there. The
+      chip's other references, AVCC and 1.1 V, would be shorted to that source. With nothing on AREF, the code
+      may switch between AVCC and 1.1 V.
+    pins: [aref]
+    cites:
+      - { source: s4, page: 252 }
+      - { source: s5, ref: "NanoV3.3.sch, net AREF" }
   - id: a6-a7-analog-only
     severity: caution
     title: A6 and A7 are analog inputs only
