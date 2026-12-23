@@ -6,6 +6,7 @@ aliases: [NodeMCU, NodeMCU 1.0, Amica]
 manufacturer: NodeMCU
 category: esp8266-boards
 tags: [3v3-logic, micro-usb, wifi]
+related: [lolin/d1-mini]
 summary: The NodeMCU team's open ESP8266 board, with an ESP-12E module, a CP2102 USB serial chip, micro-USB and two rows of 15 pins.
 specs:
   - { key: io.logic_level, unit: V, value: 3.3, source: s5, page: 16 }

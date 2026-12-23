@@ -80,9 +80,10 @@ gotchas:
     severity: info
     title: A timed wake from deep sleep needs D0 wired to RST
     body: >-
-      When the sleep time is up, the chip pulls GPIO16 low, so D0 has to reach RST. Use a wire, or fit a 0 Ω
-      resistor at R10, which the board leaves empty. D0 is then taken for this. A low pulse on RST from
-      outside also wakes the chip.
+      For a timed wake, the chip pulls GPIO16 low at the end of the sleep, so D0 has to reach RST. Use a wire,
+      or fit a 0 Ω resistor at R10, which the board leaves empty. The instruction sheet says R3, but on the
+      schematic R3 is the EN pull-up. D0 is then taken for this. A low pulse on RST from outside also wakes
+      the chip.
     pins: [d0, rst]
     cites:
       - { source: s1, page: 2 }
@@ -147,3 +148,15 @@ gotchas:
       computer can reset the board. An open serial port, or a plain USB charger, avoids it.
     cites:
       - { source: s2, page: 2 }
+  - id: auto-program
+    severity: info
+    title: The USB chip can reset the board and pull D3 low
+    body: >-
+      The CP2102's DTR and RTS lines drive RST and D3 (GPIO0) through a small auto-program circuit. That is
+      how an upload starts without pressing FLASH. A serial program that changes DTR or RTS can reset the
+      board or start the serial download.
+    pins: [rst, d3]
+    cites:
+      - { source: s1, page: 3 }
+      - { source: s1, page: 6 }
+      - { source: s7, section: "Automatic Bootloader" }
