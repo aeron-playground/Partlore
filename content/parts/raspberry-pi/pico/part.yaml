@@ -10,6 +10,7 @@ related: [raspberry-pi/pico-w, raspberry-pi/pico-2]
 summary: Raspberry Pi's RP2040 board with 26 GPIO pins, three of them ADC inputs, micro-USB, and edge pads that solder down like a module.
 specs:
   - { key: io.logic_level, unit: V, value: 3.3, source: s1, page: 20 }
+  - { key: io.current_total, unit: mA, value: 50, condition: "Sum over all GPIO and QSPI pins, sourced or sunk", source: s2, page: 593 }
   - { key: cpu.cores, value: 2, source: s1, page: 4 }
   - { key: cpu.clock_max, unit: MHz, value: 133, source: s1, page: 4 }
   - { key: cpu.clock_max, unit: MHz, value: 200, condition: "With the RP2040 core at 1.15 V", source: s2, page: 11 }
@@ -27,4 +28,6 @@ specs:
     page: 11
   - { key: temperature.operating, unit: °C, max: 70, condition: "Recommended ambient maximum", source: s1, page: 12 }
 status:
-  level: draft
+  level: checked
+  checked_on: 2026-12-23
+  against: [s1, s2, s3, s4, s5]

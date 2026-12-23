@@ -1,6 +1,8 @@
 # yaml-language-server: $schema=../../../schema/pins.schema.json
 status:
-  level: draft
+  level: checked
+  checked_on: 2026-12-23
+  against: [s1, s2, s3, s4, s5]
 headers:
   - id: j0
     label: J0
@@ -20,7 +22,7 @@ headers:
     pins_per_row: 3
     pitch_mm: 2.54
     source: s4
-    ref: "Pico-R3-Fritzing.fzpz, PCB view, connector40pin to connector42pin"
+    ref: "Pico-R3-Fritzing.fzpz, PCB view, connector pins 41 to 43"
     edges:
       - { edge: bottom, pins: 3, first: left, source: s1, page: 8 }
 pins:
@@ -530,6 +532,7 @@ pins:
       - { type: uart, signal: UART1_TX }
       - { type: i2c, signal: I2C0_SDA }
       - { type: pwm, signal: PWM2_A }
+      - { type: clock, signal: CLOCK_GPIN0 }
     cites:
       - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 26" }
       - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 26" }
@@ -552,6 +555,7 @@ pins:
       - { type: uart, signal: UART1_RX }
       - { type: i2c, signal: I2C0_SCL }
       - { type: pwm, signal: PWM2_B }
+      - { type: clock, signal: CLOCK_GPOUT0 }
     cites:
       - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 27" }
       - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 27" }
@@ -584,6 +588,7 @@ pins:
       - { type: uart, signal: UART1_CTS }
       - { type: i2c, signal: I2C1_SDA }
       - { type: pwm, signal: PWM3_A }
+      - { type: clock, signal: CLOCK_GPIN1 }
     cites:
       - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 29" }
       - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 29" }
@@ -619,7 +624,7 @@ pins:
     direction: io
     voltage: 3.3
     five_v_tolerant: false
-    safe: ok
+    safe: caution
     note: "Also an ADC input. See the gotcha about its diode to 3.3 V."
     functions:
       - { type: gpio }
@@ -644,7 +649,7 @@ pins:
     direction: io
     voltage: 3.3
     five_v_tolerant: false
-    safe: ok
+    safe: caution
     note: "Also an ADC input. See the gotcha about its diode to 3.3 V."
     functions:
       - { type: gpio }
@@ -682,7 +687,7 @@ pins:
     direction: io
     voltage: 3.3
     five_v_tolerant: false
-    safe: ok
+    safe: caution
     note: "Also an ADC input. See the gotcha about its diode to 3.3 V."
     functions:
       - { type: gpio }
@@ -740,7 +745,7 @@ pins:
     voltage: 5.5
     five_v_tolerant: true
     safe: caution
-    note: "Pulled up to VSYS through 100 kΩ. Short it to ground to switch off the 3.3 V supply."
+    note: "Pulled up to VSYS (1.8 to 5.5 V) through 100 kΩ. Ground it to switch off the 3.3 V supply."
     cites:
       - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J0 pin 37" }
       - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 37" }
@@ -804,6 +809,8 @@ pins:
     cites:
       - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J2 pin 1" }
       - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 41" }
+      - { source: s1, page: 9 }
+      - { source: s1, page: 20 }
       - { source: s1, page: 24 }
       - { source: s2, page: 590 }
       - { source: s2, page: 592 }
@@ -831,6 +838,8 @@ pins:
     cites:
       - { source: s3, ref: "RPI-PICO-R3-PUBLIC-SCHEMATIC.pdf, J2 pin 3" }
       - { source: s4, ref: "Pico-R3-Fritzing.fzpz, connector pin 43" }
+      - { source: s1, page: 9 }
+      - { source: s1, page: 20 }
       - { source: s1, page: 24 }
       - { source: s2, page: 590 }
       - { source: s2, page: 592 }
