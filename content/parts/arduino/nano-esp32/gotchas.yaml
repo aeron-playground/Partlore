@@ -54,6 +54,7 @@ gotchas:
     pins: [vin]
     cites:
       - { source: s1, page: 5 }
+      - { source: s1, page: 12 }
       - { source: s1, page: 13 }
       - { source: s1, page: 14 }
   - id: pin-current
@@ -102,7 +103,9 @@ gotchas:
       - { source: s1, page: 1 }
       - { source: s1, page: 12 }
       - { source: s1, page: 13 }
+      - { source: s1, page: 16 }
       - { source: s2, page: 1 }
+      - { source: s4, page: 32 }
   - id: temperature-range
     severity: caution
     title: The module limits the temperature range
