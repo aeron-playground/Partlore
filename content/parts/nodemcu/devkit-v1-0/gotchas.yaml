@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=../../../schema/gotchas.schema.json
+status:
+  level: draft
+gotchas:
+  - id: not-5v-tolerant
+    severity: danger
+    title: The pins are 3.3 V only
+    body: >-
+      The ESP8266 runs its pins at 3.3 V, and a high input may be at most 3.6 V. The board's makers say never
+      to wire a pin straight to a 5 V device. Use a level shifter.
+    pins: [d0, d1, d2, d3, d4, d5, d6, d7, d8, rx, tx, sd3, sd2, sd1, cmd, sd0, clk]
+    cites:
+      - { source: s3, page: 24 }
+      - { source: s2, page: 2 }
+      - { source: s5, page: 16 }
+  - id: boot-pins
+    severity: caution
+    title: D3, D4 and D8 choose how the chip starts
+    body: >-
+      At reset the chip reads D3 (GPIO0), D4 (GPIO2) and D8 (GPIO15). To run your program, D3 and D4 must be
+      high and D8 low, and the board's resistors set this. A part that pulls one of them the other way, like a
+      pull-down on D4 or a pull-up on D8, stops the board from starting. D3 low starts the serial download
+      instead.
+    pins: [d3, d4, d8]
+    cites:
+      - { source: s1, page: 2 }
+      - { source: s2, page: 2 }
+      - { source: s8, page: 8 }
+      - { source: s4, page: 21 }
+      - { source: s7, section: "Required Pins" }
+  - id: bare-adc-pin
+    severity: danger
+    title: The RSV pin under A0 takes only 1.0 V
+    body: >-
+      The pin printed RSV right under A0 is wired straight to the chip's ADC input, after the A0 divider. It
+      reads only 0 to 1.0 V, so 3.3 V there is far out of range. Use A0 and leave this pin free.
+    pins: [rsv-j1-2]
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 2 }
+      - { source: s1, page: 7 }
+      - { source: s3, page: 22 }
+  - id: a0-range
+    severity: info
+    title: A0 reads 0 to 3.2 V
+    body: >-
+      A0 goes through a 220k and 100k divider to the chip's ADC, which reads 0 to 1.0 V. So A0 reads full
+      scale at 3.2 V.
+    pins: [a0]
+    cites:
+      - { source: s1, page: 7 }
+      - { source: s3, page: 22 }
+  - id: flash-pins
+    severity: danger
+    title: Six pins belong to the flash chip
+    body: >-
+      SD0 to SD3, CMD and CLK connect to the module's flash memory, which holds the program the chip runs.
+      Leave them free.
+    pins: [sd3, sd2, sd1, cmd, sd0, clk]
+    cites:
+      - { source: s1, page: 2 }
+      - { source: s3, page: 10 }
+      - { source: s8, page: 11 }
+      - { source: s10, ref: "variants/generic/common.h" }
+  - id: gpio16
+    severity: info
+    title: D0 is a plain input and output only
+    body: >-
+      D0 is GPIO16, which sits in the chip's real-time clock part. It has no interrupt, PWM, I2C or One-Wire.
+    pins: [d0]
+    cites:
+      - { source: s3, page: 10 }
+      - { source: s4, page: 15 }
+      - { source: s2, page: 2 }
+  - id: deep-sleep-wake
+    severity: info
+    title: Deep sleep needs D0 wired to RST
+    body: >-
+      The chip wakes from deep sleep by pulling GPIO16 low, so D0 has to reach RST. Use a wire, or fit a 0 Ω
+      resistor at R10, which the board leaves empty. D0 is then taken for this.
+    pins: [d0, rst]
+    cites:
+      - { source: s1, page: 2 }
+      - { source: s1, page: 6 }
+      - { source: s1, page: 9 }
+      - { source: s2, page: 2 }
+      - { source: s6, page: 9 }
+  - id: board-led
+    severity: info
+    title: The board LED is on D0, not on LED_BUILTIN
+    body: >-
+      The board's blue LED is on D0 and lights when D0 is low. In the Arduino core for this board, LED_BUILTIN
+      is 2, which is D4, and LED_BUILTIN_AUX is 16, the board's LED.
+    pins: [d0, d4]
+    cites:
+      - { source: s1, page: 6 }
+      - { source: s10, ref: "variants/nodemcu/pins_arduino.h" }
+  - id: serial-pins
+    severity: caution
+    title: RX and TX are wired to the USB chip
+    body: >-
+      RX and TX connect to the CP2102 USB serial chip, which uploads programs and talks to the computer.
+      Another device on these pins competes with the USB chip.
+    pins: [rx, tx]
+    cites:
+      - { source: s1, page: 3 }
+  - id: vin
+    severity: caution
+    title: Vin takes 5 V at most
+    body: >-
+      Vin is the 5 V rail that feeds the 3.3 V regulator. USB reaches it through a Schottky diode. The board's
+      makers say never to feed it more than 5 V.
+    pins: [vin]
+    cites:
+      - { source: s1, page: 4 }
+      - { source: s1, page: 5 }
+      - { source: s2, page: 2 }
+  - id: pin-current
+    severity: info
+    title: One pin carries 12 mA at most
+    body: >-
+      The datasheet gives 12 mA as the most one pin should carry. Drive bigger loads through a transistor.
+    pins: [d0, d1, d2, d3, d4, d5, d6, d7, d8, rx, tx]
+    cites:
+      - { source: s3, page: 24 }
+  - id: lolin-v3
+    severity: info
+    title: Boards sold as LoLin NodeMCU V3 differ
+    body: >-
+      Boards sold as LoLin NodeMCU V3 are larger than this board. They use the two RSV places for an extra GND
+      and for USB 5 V out, so check the print before you wire one.
+    pins: [rsv-j1-2, rsv-j1-3]
+    cites:
+      - { source: s11, section: "V3" }
+  - id: usb-reset
+    severity: info
+    title: Plugging in other USB devices can reset the board
+    body: >-
+      With the board on a computer's USB and its serial port closed, plugging other USB devices into the
+      computer can reset the board. An open serial port, or a plain USB charger, avoids it.
+    cites:
+      - { source: s2, page: 2 }

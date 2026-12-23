@@ -1,0 +1,767 @@
+# yaml-language-server: $schema=../../../schema/pins.schema.json
+status:
+  level: draft
+headers:
+  - id: j1
+    label: J1
+    type: header
+    rows: 1
+    pins_per_row: 15
+    pitch_mm: 2.54
+    source: s1
+    page: 9
+    edges:
+      - { edge: left, pins: 15, first: top, source: s1, page: 8 }
+  - id: j2
+    label: J2
+    type: header
+    rows: 1
+    pins_per_row: 15
+    pitch_mm: 2.54
+    source: s1
+    page: 9
+    edges:
+      - { edge: right, pins: 15, first: top, source: s1, page: 8 }
+pins:
+  - id: a0
+    header: j1
+    row: 1
+    index: 1
+    chip_name: TOUT
+    module_pad: ADC
+    board_label: "A0"
+    arduino: A0
+    direction: in
+    voltage: 3.2
+    five_v_tolerant: false
+    safe: caution
+    note: "Goes through a 220k/100k divider to the chip's 0 to 1.0 V ADC, so 3.2 V reads full scale."
+    functions:
+      - { type: adc, signal: TOUT }
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+      - { source: s1, page: 7 }
+      - { source: s3, page: 22 }
+      - { source: s10, ref: "variants/generic/common.h" }
+      - { source: s3, page: 10 }
+      - { source: s8, page: 7 }
+      - { source: s3, page: 24 }
+      - { source: s2, page: 2 }
+      - { source: s5, page: 16 }
+  - id: rsv-j1-2
+    header: j1
+    row: 1
+    index: 2
+    chip_name: TOUT
+    module_pad: ADC
+    board_label: "RSV"
+    direction: in
+    five_v_tolerant: false
+    safe: avoid
+    note: "The chip's own ADC input, after the A0 divider: it reads only 0 to 1.0 V. Leave it free."
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+      - { source: s1, page: 2 }
+      - { source: s1, page: 7 }
+      - { source: s3, page: 22 }
+      - { source: s3, page: 10 }
+      - { source: s8, page: 7 }
+  - id: rsv-j1-3
+    header: j1
+    row: 1
+    index: 3
+    board_label: "RSV"
+    direction: nc
+    safe: caution
+    note: "Not connected on this board. LoLin \"V3\" boards use the two RSV places for GND and USB 5 V."
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+      - { source: s11, section: "V3" }
+  - id: sd3
+    header: j1
+    row: 1
+    index: 4
+    chip_name: GPIO10
+    module_pad: IO10
+    board_label: "SD3"
+    label_aliases: ["D12"]
+    arduino: 10
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: avoid
+    note: "Wired to the module's flash chip, which holds the program. Leave it free."
+    functions:
+      - { type: gpio }
+      - { type: sdio, signal: "SDIO_DATA_3" }
+      - { type: spi, signal: "SPIWP" }
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+      - { source: s3, page: 10 }
+      - { source: s8, page: 8 }
+      - { source: s3, page: 18 }
+      - { source: s3, page: 19 }
+      - { source: s1, page: 2 }
+      - { source: s10, ref: "variants/generic/common.h" }
+      - { source: s10, ref: "variants/nodemcu/pins_arduino.h" }
+      - { source: s9, section: "GPIO Module" }
+      - { source: s3, page: 24 }
+      - { source: s2, page: 2 }
+      - { source: s5, page: 16 }
+  - id: sd2
+    header: j1
+    row: 1
+    index: 5
+    chip_name: GPIO9
+    module_pad: IO9
+    board_label: "SD2"
+    label_aliases: ["D11"]
+    arduino: 9
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: avoid
+    note: "Wired to the module's flash chip, which holds the program. Leave it free."
+    functions:
+      - { type: gpio }
+      - { type: sdio, signal: "SDIO_DATA_2" }
+      - { type: spi, signal: "SPIHD" }
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+      - { source: s3, page: 10 }
+      - { source: s8, page: 8 }
+      - { source: s3, page: 18 }
+      - { source: s3, page: 19 }
+      - { source: s1, page: 2 }
+      - { source: s10, ref: "variants/generic/common.h" }
+      - { source: s10, ref: "variants/nodemcu/pins_arduino.h" }
+      - { source: s9, section: "GPIO Module" }
+      - { source: s3, page: 24 }
+      - { source: s2, page: 2 }
+      - { source: s5, page: 16 }
+  - id: sd1
+    header: j1
+    row: 1
+    index: 6
+    chip_name: GPIO8
+    module_pad: MOSI
+    board_label: "SD1"
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: avoid
+    note: "Wired to the module's flash chip, which holds the program. Leave it free."
+    functions:
+      - { type: gpio }
+      - { type: sdio, signal: "SDIO_DATA1" }
+      - { type: spi, signal: "SPID/MOSI" }
+      - { type: uart, signal: "U1RXD" }
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+      - { source: s3, page: 10 }
+      - { source: s8, page: 8 }
+      - { source: s3, page: 18 }
+      - { source: s3, page: 19 }
+      - { source: s3, page: 20 }
+      - { source: s1, page: 2 }
+      - { source: s10, ref: "variants/generic/common.h" }
+      - { source: s3, page: 24 }
+      - { source: s2, page: 2 }
+      - { source: s5, page: 16 }
+  - id: cmd
+    header: j1
+    row: 1
+    index: 7
+    chip_name: GPIO11
+    module_pad: CS0
+    board_label: "CMD"
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: avoid
+    note: "Wired to the module's flash chip, which holds the program. Leave it free."
+    functions:
+      - { type: gpio }
+      - { type: sdio, signal: "SDIO_CMD" }
+      - { type: spi, signal: "SPICS0" }
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+      - { source: s3, page: 10 }
+      - { source: s8, page: 7 }
+      - { source: s3, page: 18 }
+      - { source: s3, page: 19 }
+      - { source: s1, page: 2 }
+      - { source: s10, ref: "variants/generic/common.h" }
+      - { source: s3, page: 24 }
+      - { source: s2, page: 2 }
+      - { source: s5, page: 16 }
+  - id: sd0
+    header: j1
+    row: 1
+    index: 8
+    chip_name: GPIO7
+    module_pad: MISO
+    board_label: "SD0"
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: avoid
+    note: "Wired to the module's flash chip, which holds the program. Leave it free."
+    functions:
+      - { type: gpio }
+      - { type: sdio, signal: "SDIO_DATA0" }
+      - { type: spi, signal: "SPIQ/MISO" }
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+      - { source: s3, page: 10 }
+      - { source: s8, page: 7 }
+      - { source: s3, page: 18 }
+      - { source: s3, page: 19 }
+      - { source: s1, page: 2 }
+      - { source: s10, ref: "variants/generic/common.h" }
+      - { source: s3, page: 24 }
+      - { source: s2, page: 2 }
+      - { source: s5, page: 16 }
+  - id: clk
+    header: j1
+    row: 1
+    index: 9
+    chip_name: GPIO6
+    module_pad: SCLK
+    board_label: "CLK"
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: avoid
+    note: "Wired to the module's flash chip, which holds the program. Leave it free."
+    functions:
+      - { type: gpio }
+      - { type: sdio, signal: "SDIO_CLK" }
+      - { type: spi, signal: "SPICLK" }
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+      - { source: s3, page: 10 }
+      - { source: s8, page: 8 }
+      - { source: s3, page: 18 }
+      - { source: s3, page: 19 }
+      - { source: s1, page: 2 }
+      - { source: s10, ref: "variants/generic/common.h" }
+      - { source: s3, page: 24 }
+      - { source: s2, page: 2 }
+      - { source: s5, page: 16 }
+  - id: gnd-j1-10
+    header: j1
+    row: 1
+    index: 10
+    board_label: "GND"
+    direction: ground
+    safe: ok
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+  - id: 3v3-j1-11
+    header: j1
+    row: 1
+    index: 11
+    board_label: "3V3"
+    direction: power
+    voltage: 3.3
+    safe: ok
+    note: "Output of the board's 3.3 V regulator."
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+      - { source: s1, page: 4 }
+  - id: en
+    header: j1
+    row: 1
+    index: 12
+    chip_name: CHIP_EN
+    module_pad: EN
+    board_label: "EN"
+    direction: in
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: caution
+    note: "Chip enable, pulled up on the board. Low turns the chip off."
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+      - { source: s1, page: 2 }
+      - { source: s3, page: 10 }
+      - { source: s8, page: 7 }
+      - { source: s3, page: 24 }
+      - { source: s2, page: 2 }
+      - { source: s5, page: 16 }
+  - id: rst
+    header: j1
+    row: 1
+    index: 13
+    chip_name: EXT_RSTB
+    module_pad: RST
+    board_label: "RST"
+    direction: in
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    note: "Pulled up on the board. Low resets the chip, as the RST button does."
+    functions:
+      - { type: reset }
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+      - { source: s1, page: 2 }
+      - { source: s1, page: 6 }
+      - { source: s3, page: 10 }
+      - { source: s8, page: 7 }
+      - { source: s3, page: 24 }
+      - { source: s2, page: 2 }
+      - { source: s5, page: 16 }
+  - id: gnd-j1-14
+    header: j1
+    row: 1
+    index: 14
+    board_label: "GND"
+    direction: ground
+    safe: ok
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+  - id: vin
+    header: j1
+    row: 1
+    index: 15
+    board_label: "Vin"
+    direction: power
+    voltage: 5
+    safe: caution
+    note: "The 5 V rail before the regulator. USB feeds it through a diode. Never more than 5 V."
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+      - { source: s1, page: 4 }
+      - { source: s2, page: 2 }
+  - id: d0
+    header: j2
+    row: 1
+    index: 1
+    chip_name: GPIO16
+    module_pad: IO16
+    board_label: "D0"
+    arduino: 16
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: caution
+    note: "Only plain input and output: no interrupt, PWM or I2C. The board's blue LED is on this pin and lights when it is low."
+    functions:
+      - { type: gpio }
+      - { type: rtc }
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+      - { source: s3, page: 10 }
+      - { source: s8, page: 7 }
+      - { source: s10, ref: "variants/nodemcu/pins_arduino.h" }
+      - { source: s9, section: "GPIO Module" }
+      - { source: s4, page: 15 }
+      - { source: s2, page: 2 }
+      - { source: s1, page: 6 }
+      - { source: s3, page: 24 }
+      - { source: s5, page: 16 }
+  - id: d1
+    header: j2
+    row: 1
+    index: 2
+    chip_name: GPIO5
+    module_pad: IO5
+    board_label: "D1"
+    arduino: 5
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: i2c, signal: SCL, default: true }
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+      - { source: s3, page: 10 }
+      - { source: s8, page: 8 }
+      - { source: s10, ref: "variants/nodemcu/pins_arduino.h" }
+      - { source: s9, section: "GPIO Module" }
+      - { source: s3, page: 24 }
+      - { source: s2, page: 2 }
+      - { source: s5, page: 16 }
+  - id: d2
+    header: j2
+    row: 1
+    index: 3
+    chip_name: GPIO4
+    module_pad: IO4
+    board_label: "D2"
+    arduino: 4
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: pwm, signal: "PWM3" }
+      - { type: i2c, signal: SDA, default: true }
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+      - { source: s3, page: 10 }
+      - { source: s8, page: 8 }
+      - { source: s3, page: 21 }
+      - { source: s10, ref: "variants/nodemcu/pins_arduino.h" }
+      - { source: s9, section: "GPIO Module" }
+      - { source: s3, page: 24 }
+      - { source: s2, page: 2 }
+      - { source: s5, page: 16 }
+  - id: d3
+    header: j2
+    row: 1
+    index: 4
+    chip_name: GPIO0
+    module_pad: IO0
+    board_label: "D3"
+    arduino: 0
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    strapping: { role: boot-mode, must_be: high, at: reset }
+    safe: caution
+    note: "Read at reset: high runs the program, low starts the serial download. The FLASH button pulls it low."
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: "SPICS2" }
+      - { type: boot }
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+      - { source: s3, page: 10 }
+      - { source: s8, page: 8 }
+      - { source: s3, page: 19 }
+      - { source: s10, ref: "variants/nodemcu/pins_arduino.h" }
+      - { source: s9, section: "GPIO Module" }
+      - { source: s1, page: 2 }
+      - { source: s4, page: 21 }
+      - { source: s7, section: "Required Pins" }
+      - { source: s1, page: 6 }
+      - { source: s3, page: 24 }
+      - { source: s2, page: 2 }
+      - { source: s5, page: 16 }
+  - id: d4
+    header: j2
+    row: 1
+    index: 5
+    chip_name: GPIO2
+    module_pad: IO2
+    board_label: "D4"
+    arduino: 2
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    strapping: { role: boot-mode, must_be: high, at: reset }
+    safe: caution
+    note: "Read at reset: it must be high to start. The board pulls it up."
+    functions:
+      - { type: gpio }
+      - { type: i2c, signal: "I2C_SDA" }
+      - { type: i2s, signal: "I2SO_WS" }
+      - { type: uart, signal: "U1TXD" }
+      - { type: boot }
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+      - { source: s3, page: 10 }
+      - { source: s8, page: 8 }
+      - { source: s3, page: 20 }
+      - { source: s10, ref: "variants/nodemcu/pins_arduino.h" }
+      - { source: s9, section: "GPIO Module" }
+      - { source: s1, page: 2 }
+      - { source: s4, page: 21 }
+      - { source: s7, section: "Required Pins" }
+      - { source: s3, page: 24 }
+      - { source: s2, page: 2 }
+      - { source: s5, page: 16 }
+  - id: 3v3-j2-6
+    header: j2
+    row: 1
+    index: 6
+    board_label: "3V3"
+    direction: power
+    voltage: 3.3
+    safe: ok
+    note: "Output of the board's 3.3 V regulator."
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+      - { source: s1, page: 4 }
+  - id: gnd-j2-7
+    header: j2
+    row: 1
+    index: 7
+    board_label: "GND"
+    direction: ground
+    safe: ok
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+  - id: d5
+    header: j2
+    row: 1
+    index: 8
+    chip_name: GPIO14
+    module_pad: IO14
+    board_label: "D5"
+    arduino: 14
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: "HSPICLK", default: true }
+      - { type: i2c, signal: "I2C_SCL" }
+      - { type: i2s, signal: "I2SI_WS" }
+      - { type: pwm, signal: "PWM2" }
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+      - { source: s3, page: 10 }
+      - { source: s8, page: 7 }
+      - { source: s3, page: 19 }
+      - { source: s3, page: 20 }
+      - { source: s3, page: 21 }
+      - { source: s10, ref: "variants/nodemcu/pins_arduino.h" }
+      - { source: s10, ref: "variants/generic/common.h" }
+      - { source: s9, section: "GPIO Module" }
+      - { source: s3, page: 24 }
+      - { source: s2, page: 2 }
+      - { source: s5, page: 16 }
+  - id: d6
+    header: j2
+    row: 1
+    index: 9
+    chip_name: GPIO12
+    module_pad: IO12
+    board_label: "D6"
+    arduino: 12
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: "HSPIQ/MISO", default: true }
+      - { type: i2s, signal: "I2SI_DATA" }
+      - { type: pwm, signal: "PWM0" }
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+      - { source: s3, page: 10 }
+      - { source: s8, page: 7 }
+      - { source: s3, page: 19 }
+      - { source: s3, page: 20 }
+      - { source: s3, page: 21 }
+      - { source: s10, ref: "variants/nodemcu/pins_arduino.h" }
+      - { source: s10, ref: "variants/generic/common.h" }
+      - { source: s9, section: "GPIO Module" }
+      - { source: s3, page: 24 }
+      - { source: s2, page: 2 }
+      - { source: s5, page: 16 }
+  - id: d7
+    header: j2
+    row: 1
+    index: 10
+    chip_name: GPIO13
+    module_pad: IO13
+    board_label: "D7"
+    arduino: 13
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: "HSPID/MOSI", default: true }
+      - { type: i2s, signal: "I2SI_BCK" }
+      - { type: uart, signal: "U0CTS" }
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+      - { source: s3, page: 10 }
+      - { source: s8, page: 7 }
+      - { source: s3, page: 19 }
+      - { source: s3, page: 20 }
+      - { source: s10, ref: "variants/nodemcu/pins_arduino.h" }
+      - { source: s10, ref: "variants/generic/common.h" }
+      - { source: s9, section: "GPIO Module" }
+      - { source: s3, page: 24 }
+      - { source: s2, page: 2 }
+      - { source: s5, page: 16 }
+  - id: d8
+    header: j2
+    row: 1
+    index: 11
+    chip_name: GPIO15
+    module_pad: IO15
+    board_label: "D8"
+    arduino: 15
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    strapping: { role: boot-mode, must_be: low, at: reset }
+    safe: caution
+    note: "Read at reset: it must be low to start. The board pulls it down."
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: "HSPICS", default: true }
+      - { type: i2s, signal: "I2SO_BCK" }
+      - { type: uart, signal: "U0RTS" }
+      - { type: pwm, signal: "PWM1" }
+      - { type: boot }
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+      - { source: s3, page: 10 }
+      - { source: s8, page: 8 }
+      - { source: s3, page: 19 }
+      - { source: s3, page: 20 }
+      - { source: s3, page: 21 }
+      - { source: s10, ref: "variants/nodemcu/pins_arduino.h" }
+      - { source: s10, ref: "variants/generic/common.h" }
+      - { source: s9, section: "GPIO Module" }
+      - { source: s1, page: 2 }
+      - { source: s4, page: 21 }
+      - { source: s7, section: "Required Pins" }
+      - { source: s3, page: 24 }
+      - { source: s2, page: 2 }
+      - { source: s5, page: 16 }
+  - id: rx
+    header: j2
+    row: 1
+    index: 12
+    chip_name: GPIO3
+    module_pad: RXD
+    board_label: "RX"
+    label_aliases: ["D9"]
+    arduino: 3
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: caution
+    note: "Wired to the USB chip's TX through 470 Ω."
+    functions:
+      - { type: gpio }
+      - { type: i2s, signal: "I2SO_DATA" }
+      - { type: uart, signal: "U0RXD", default: true }
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+      - { source: s3, page: 10 }
+      - { source: s8, page: 8 }
+      - { source: s3, page: 20 }
+      - { source: s10, ref: "variants/nodemcu/pins_arduino.h" }
+      - { source: s9, section: "GPIO Module" }
+      - { source: s1, page: 3 }
+      - { source: s3, page: 24 }
+      - { source: s2, page: 2 }
+      - { source: s5, page: 16 }
+  - id: tx
+    header: j2
+    row: 1
+    index: 13
+    chip_name: GPIO1
+    module_pad: TXD
+    board_label: "TX"
+    label_aliases: ["D10"]
+    arduino: 1
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: caution
+    note: "Wired to the USB chip's RX."
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: "SPICS1" }
+      - { type: uart, signal: "U0TXD", default: true }
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+      - { source: s3, page: 10 }
+      - { source: s8, page: 8 }
+      - { source: s3, page: 19 }
+      - { source: s3, page: 20 }
+      - { source: s10, ref: "variants/nodemcu/pins_arduino.h" }
+      - { source: s9, section: "GPIO Module" }
+      - { source: s1, page: 3 }
+      - { source: s3, page: 24 }
+      - { source: s2, page: 2 }
+      - { source: s5, page: 16 }
+  - id: gnd-j2-14
+    header: j2
+    row: 1
+    index: 14
+    board_label: "GND"
+    direction: ground
+    safe: ok
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+  - id: 3v3-j2-15
+    header: j2
+    row: 1
+    index: 15
+    board_label: "3V3"
+    direction: power
+    voltage: 3.3
+    safe: ok
+    note: "Output of the board's 3.3 V regulator."
+    cites:
+      - { source: s1, page: 5 }
+      - { source: s1, page: 8 }
+      - { source: s2, page: 1 }
+      - { source: s1, page: 4 }

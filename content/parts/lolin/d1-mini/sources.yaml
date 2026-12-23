@@ -94,4 +94,4 @@ sources:
     url: "https://github.com/esp8266/Arduino/tree/7d5a4cec8f4639177995bd15f583a922ecd2f793"
     version: "commit 7d5a4ce"
     retrieved: "2026-12-23"
-    license: LGPL-2.1-or-later
+    license: link-only
