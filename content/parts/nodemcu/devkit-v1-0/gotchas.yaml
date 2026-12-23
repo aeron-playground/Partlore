@@ -148,6 +148,16 @@ gotchas:
       computer can reset the board. An open serial port, or a plain USB charger, avoids it.
     cites:
       - { source: s2, page: 2 }
+  - id: more-pwm-i2c
+    severity: info
+    title: PWM and I2C work on more pins than listed
+    body: >-
+      The NodeMCU makers name only D0 as lacking PWM and I2C, and the datasheet says its four PWM outputs can
+      be extended. So the PWM and I2C pins listed here are the defaults, not the only choices.
+    pins: [d1, d2, d3, d4, d5, d6, d7, d8, rx, tx]
+    cites:
+      - { source: s2, page: 2 }
+      - { source: s3, page: 21 }
   - id: auto-program
     severity: info
     title: The USB chip can reset the board and pull D3 low
