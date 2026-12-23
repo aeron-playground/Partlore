@@ -1,0 +1,1838 @@
+# yaml-language-server: $schema=../../../schema/pins.schema.json
+status:
+  level: checked
+  checked_on: 2026-12-23
+  against: [s1, s2, s3, s4, s5, s6]
+headers:
+  - id: power
+    label: POWER
+    type: socket
+    rows: 1
+    pins_per_row: 8
+    pitch_mm: 2.54
+    source: s5
+    ref: "MEGA2560_Rev3e.brd, element POWER (FH254-108DF08500V, package 1X08)"
+    edges:
+      - { edge: bottom, pins: 8, first: left, order: 1, source: s5, ref: "MEGA2560_Rev3e.brd, element POWER" }
+  - id: adcl
+    label: ADCL
+    type: socket
+    rows: 1
+    pins_per_row: 8
+    pitch_mm: 2.54
+    source: s5
+    ref: "MEGA2560_Rev3e.brd, element ADCL (FH254-108DF08500V, package 1X08)"
+    edges:
+      - { edge: bottom, pins: 8, first: left, order: 2, source: s5, ref: "MEGA2560_Rev3e.brd, element ADCL" }
+  - id: adch
+    label: ADCH
+    type: socket
+    rows: 1
+    pins_per_row: 8
+    pitch_mm: 2.54
+    source: s5
+    ref: "MEGA2560_Rev3e.brd, element ADCH (FH254-108DF08500V, package 1X08)"
+    edges:
+      - { edge: bottom, pins: 8, first: left, order: 3, source: s5, ref: "MEGA2560_Rev3e.brd, element ADCH" }
+  - id: jp6
+    label: JP6
+    type: socket
+    rows: 1
+    pins_per_row: 10
+    pitch_mm: 2.54
+    source: s5
+    ref: "MEGA2560_Rev3e.brd, element JP6 (FH254-110DF08500V, package 1X10)"
+    edges:
+      - { edge: top, pins: 10, first: left, order: 1, source: s5, ref: "MEGA2560_Rev3e.brd, element JP6" }
+  - id: pwml
+    label: PWML
+    type: socket
+    rows: 1
+    pins_per_row: 8
+    pitch_mm: 2.54
+    source: s5
+    ref: "MEGA2560_Rev3e.brd, element PWML (FH254-108DF08500V, package 1X08)"
+    edges:
+      - { edge: top, pins: 8, first: right, order: 2, source: s5, ref: "MEGA2560_Rev3e.brd, element PWML" }
+  - id: communication
+    label: COMMUNICATION
+    type: socket
+    rows: 1
+    pins_per_row: 8
+    pitch_mm: 2.54
+    source: s5
+    ref: "MEGA2560_Rev3e.brd, element COMMUNICATION (FH254-108DF08500V, package 1X08)"
+    edges:
+      - { edge: top, pins: 8, first: right, order: 3, source: s5, ref: "MEGA2560_Rev3e.brd, element COMMUNICATION" }
+  - id: xio
+    label: XIO
+    type: socket
+    rows: 2
+    pins_per_row: 18
+    pitch_mm: 2.54
+    source: s5
+    ref: "MEGA2560_Rev3e.brd, element XIO (18x2F-H8.5, package 2X18)"
+    edges:
+      - { edge: right, pins: 18, first: top, row1: left, source: s5, ref: "MEGA2560_Rev3e.brd, element XIO" }
+  - id: icsp
+    label: ICSP
+    type: header
+    rows: 2
+    pins_per_row: 3
+    pitch_mm: 2.54
+    source: s5
+    ref: "MEGA2560_Rev3e.brd, element ICSP (ICSP, package 2X03)"
+    edges:
+      - { edge: inside, run: vertical, pins: 3, first: top, row1: left, source: s5, ref: "MEGA2560_Rev3e.brd, element ICSP" }
+pins:
+  - id: nc
+    header: power
+    row: 1
+    index: 1
+    label_aliases: ["NC"]
+    direction: nc
+    safe: avoid
+    note: "Not connected."
+    cites:
+      - { source: s1, page: 10 }
+      - { source: s2, page: 1 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd POWER pad 1, net -" }
+  - id: ioref
+    header: power
+    row: 1
+    index: 2
+    label_aliases: ["IOREF"]
+    direction: power
+    voltage: 5
+    safe: ok
+    note: "Logic-level reference, connected to 5 V."
+    cites:
+      - { source: s1, page: 10 }
+      - { source: s2, page: 1 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd POWER pad 2, net +5V" }
+  - id: reset
+    header: power
+    row: 1
+    index: 3
+    chip_name: RESET
+    label_aliases: ["RESET"]
+    direction: in
+    voltage: 5
+    five_v_tolerant: true
+    safe: caution
+    note: "Pull low to reset the board."
+    functions:
+      - { type: reset }
+    cites:
+      - { source: s1, page: 10 }
+      - { source: s2, page: 1 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd POWER pad 3, net RESET" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+  - id: 3v3
+    header: power
+    row: 1
+    index: 4
+    label_aliases: ["+3V3", "3.3V", "3V3"]
+    direction: power
+    voltage: 3.3
+    safe: ok
+    note: "From the board's LP2985 3.3 V regulator, at most 50 mA."
+    cites:
+      - { source: s1, page: 10 }
+      - { source: s2, page: 1 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd POWER pad 4, net +3V3" }
+      - { source: s5, ref: "MEGA2560_Rev3e.sch, part IC6 (LP2985-33DBVR), net +3V3" }
+  - id: 5v
+    header: power
+    row: 1
+    index: 5
+    label_aliases: ["+5V", "5V"]
+    direction: power
+    voltage: 5
+    safe: ok
+    note: "The board's 5 V rail."
+    cites:
+      - { source: s1, page: 10 }
+      - { source: s2, page: 1 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd POWER pad 5, net +5V" }
+      - { source: s3, page: 1 }
+  - id: gnd-power-6
+    header: power
+    row: 1
+    index: 6
+    label_aliases: ["GND"]
+    direction: ground
+    safe: ok
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd POWER pad 6, net GND" }
+  - id: gnd-power-7
+    header: power
+    row: 1
+    index: 7
+    label_aliases: ["GND"]
+    direction: ground
+    safe: ok
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd POWER pad 7, net GND" }
+  - id: vin
+    header: power
+    row: 1
+    index: 8
+    label_aliases: ["VIN"]
+    direction: power
+    safe: caution
+    note: "Power input to the board's 5 V regulator, 7 to 12 V recommended."
+    cites:
+      - { source: s1, page: 10 }
+      - { source: s2, page: 1 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd POWER pad 8, net VIN" }
+      - { source: s3, page: 1 }
+      - { source: s1, page: 5 }
+  - id: a0
+    header: adcl
+    row: 1
+    index: 1
+    chip_name: PF0
+    label_aliases: ["D54"]
+    arduino: "A0"
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: adc, signal: "ADC[0]" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd ADCL pad 1, net ADC0" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: a1
+    header: adcl
+    row: 1
+    index: 2
+    chip_name: PF1
+    label_aliases: ["D55"]
+    arduino: "A1"
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: adc, signal: "ADC[1]" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd ADCL pad 2, net ADC1" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: a2
+    header: adcl
+    row: 1
+    index: 3
+    chip_name: PF2
+    label_aliases: ["D56"]
+    arduino: "A2"
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: adc, signal: "ADC[2]" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd ADCL pad 3, net ADC2" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: a3
+    header: adcl
+    row: 1
+    index: 4
+    chip_name: PF3
+    label_aliases: ["D57"]
+    arduino: "A3"
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: adc, signal: "ADC[3]" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd ADCL pad 4, net ADC3" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: a4
+    header: adcl
+    row: 1
+    index: 5
+    chip_name: PF4
+    label_aliases: ["D58"]
+    arduino: "A4"
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: adc, signal: "ADC[4]" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd ADCL pad 5, net ADC4" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: a5
+    header: adcl
+    row: 1
+    index: 6
+    chip_name: PF5
+    label_aliases: ["D59"]
+    arduino: "A5"
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: adc, signal: "ADC[5]" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd ADCL pad 6, net ADC5" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: a6
+    header: adcl
+    row: 1
+    index: 7
+    chip_name: PF6
+    label_aliases: ["D60"]
+    arduino: "A6"
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: adc, signal: "ADC[6]" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd ADCL pad 7, net ADC6" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: a7
+    header: adcl
+    row: 1
+    index: 8
+    chip_name: PF7
+    label_aliases: ["D61"]
+    arduino: "A7"
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: adc, signal: "ADC[7]" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd ADCL pad 8, net ADC7" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: a8
+    header: adch
+    row: 1
+    index: 1
+    chip_name: PK0
+    label_aliases: ["D62"]
+    arduino: "A8"
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: adc, signal: "ADC[8]" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd ADCH pad 1, net ADC8" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: a9
+    header: adch
+    row: 1
+    index: 2
+    chip_name: PK1
+    label_aliases: ["D63"]
+    arduino: "A9"
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: adc, signal: "ADC[9]" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd ADCH pad 2, net ADC9" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: a10
+    header: adch
+    row: 1
+    index: 3
+    chip_name: PK2
+    label_aliases: ["D64"]
+    arduino: "A10"
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: adc, signal: "ADC[10]" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd ADCH pad 3, net ADC10" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: a11
+    header: adch
+    row: 1
+    index: 4
+    chip_name: PK3
+    label_aliases: ["D65"]
+    arduino: "A11"
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: adc, signal: "ADC[11]" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd ADCH pad 4, net ADC11" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: a12
+    header: adch
+    row: 1
+    index: 5
+    chip_name: PK4
+    label_aliases: ["D66"]
+    arduino: "A12"
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: adc, signal: "ADC[12]" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd ADCH pad 5, net ADC12" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: a13
+    header: adch
+    row: 1
+    index: 6
+    chip_name: PK5
+    label_aliases: ["D67"]
+    arduino: "A13"
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: adc, signal: "ADC[13]" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd ADCH pad 6, net ADC13" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: a14
+    header: adch
+    row: 1
+    index: 7
+    chip_name: PK6
+    label_aliases: ["D68"]
+    arduino: "A14"
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: adc, signal: "ADC[14]" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd ADCH pad 7, net ADC14" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: a15
+    header: adch
+    row: 1
+    index: 8
+    chip_name: PK7
+    label_aliases: ["D69"]
+    arduino: "A15"
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: adc, signal: "ADC[15]" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd ADCH pad 8, net ADC15" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: scl
+    header: jp6
+    row: 1
+    index: 1
+    chip_name: PD0
+    label_aliases: ["SCL", "D21"]
+    arduino: 21
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    note: "The same pin as D21. Pulled up to 5 V by a 10 kΩ resistor."
+    functions:
+      - { type: i2c, signal: "SCL", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd JP6 pad 1, net SCL" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: sda
+    header: jp6
+    row: 1
+    index: 2
+    chip_name: PD1
+    label_aliases: ["SDA", "D20"]
+    arduino: 20
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    note: "The same pin as D20. Pulled up to 5 V by a 10 kΩ resistor."
+    functions:
+      - { type: i2c, signal: "SDA", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd JP6 pad 2, net SDA" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: aref
+    header: jp6
+    row: 1
+    index: 3
+    label_aliases: ["AREF"]
+    direction: in
+    voltage: 5
+    five_v_tolerant: true
+    safe: caution
+    note: "Reference voltage for the analog inputs. The chip's selected reference also appears here."
+    functions:
+      - { type: analog-ref }
+    cites:
+      - { source: s1, page: 10 }
+      - { source: s2, page: 1 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd JP6 pad 3, net AREF" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 275 }
+      - { source: s4, page: 355 }
+  - id: gnd-jp6-4
+    header: jp6
+    row: 1
+    index: 4
+    label_aliases: ["GND"]
+    direction: ground
+    safe: ok
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd JP6 pad 4, net GND" }
+  - id: d13
+    header: jp6
+    row: 1
+    index: 5
+    chip_name: PB7
+    label_aliases: ["D13", "LED_BUILTIN"]
+    arduino: 13
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    note: "Also drives the L LED, through an LMV358 op-amp buffer."
+    functions:
+      - { type: gpio }
+      - { type: pwm }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd JP6 pad 5, net PB7" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d12
+    header: jp6
+    row: 1
+    index: 6
+    chip_name: PB6
+    label_aliases: ["D12"]
+    arduino: 12
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: pwm }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd JP6 pad 6, net PB6" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d11
+    header: jp6
+    row: 1
+    index: 7
+    chip_name: PB5
+    label_aliases: ["D11"]
+    arduino: 11
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: pwm }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd JP6 pad 7, net PB5" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d10
+    header: jp6
+    row: 1
+    index: 8
+    chip_name: PB4
+    label_aliases: ["D10"]
+    arduino: 10
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: pwm }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd JP6 pad 8, net PB4" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d9
+    header: jp6
+    row: 1
+    index: 9
+    chip_name: PH6
+    label_aliases: ["D9"]
+    arduino: 9
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: pwm }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd JP6 pad 9, net PH6" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d8
+    header: jp6
+    row: 1
+    index: 10
+    chip_name: PH5
+    label_aliases: ["D8"]
+    arduino: 8
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: pwm }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd JP6 pad 10, net PH5" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d0
+    header: pwml
+    row: 1
+    index: 1
+    chip_name: PE0
+    label_aliases: ["D0", "RX0"]
+    arduino: 0
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: caution
+    note: "Also wired through a 1 kΩ resistor to the ATmega16U2 USB serial chip."
+    functions:
+      - { type: gpio }
+      - { type: uart, signal: "RX0", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd PWML pad 1, net PE0" }
+      - { source: s3, page: 1 }
+      - { source: s3, page: 2 }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d1
+    header: pwml
+    row: 1
+    index: 2
+    chip_name: PE1
+    label_aliases: ["D1", "TX0"]
+    arduino: 1
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: caution
+    note: "Also wired through a 1 kΩ resistor to the ATmega16U2 USB serial chip."
+    functions:
+      - { type: gpio }
+      - { type: uart, signal: "TX0", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd PWML pad 2, net PE1" }
+      - { source: s3, page: 1 }
+      - { source: s3, page: 2 }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d2
+    header: pwml
+    row: 1
+    index: 3
+    chip_name: PE4
+    label_aliases: ["D2"]
+    arduino: 2
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: pwm }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd PWML pad 3, net PE4" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d3
+    header: pwml
+    row: 1
+    index: 4
+    chip_name: PE5
+    label_aliases: ["D3"]
+    arduino: 3
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: pwm }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd PWML pad 4, net PE5" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d4
+    header: pwml
+    row: 1
+    index: 5
+    chip_name: PG5
+    label_aliases: ["D4"]
+    arduino: 4
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: pwm }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd PWML pad 5, net PG5" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d5
+    header: pwml
+    row: 1
+    index: 6
+    chip_name: PE3
+    label_aliases: ["D5"]
+    arduino: 5
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: pwm }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd PWML pad 6, net PE3" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d6
+    header: pwml
+    row: 1
+    index: 7
+    chip_name: PH3
+    label_aliases: ["D6"]
+    arduino: 6
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: pwm }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd PWML pad 7, net PH3" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d7
+    header: pwml
+    row: 1
+    index: 8
+    chip_name: PH4
+    label_aliases: ["D7"]
+    arduino: 7
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: pwm }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd PWML pad 8, net PH4" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d21
+    header: communication
+    row: 1
+    index: 1
+    chip_name: PD0
+    label_aliases: ["D21", "SCL"]
+    arduino: 21
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    note: "Also on the SCL pin next to AREF. Pulled up to 5 V by a 10 kΩ resistor."
+    functions:
+      - { type: gpio }
+      - { type: i2c, signal: "SCL", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd COMMUNICATION pad 1, net SCL" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d20
+    header: communication
+    row: 1
+    index: 2
+    chip_name: PD1
+    label_aliases: ["D20", "SDA"]
+    arduino: 20
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    note: "Also on the SDA pin next to AREF. Pulled up to 5 V by a 10 kΩ resistor."
+    functions:
+      - { type: gpio }
+      - { type: i2c, signal: "SDA", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd COMMUNICATION pad 2, net SDA" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d19
+    header: communication
+    row: 1
+    index: 3
+    chip_name: PD2
+    label_aliases: ["D19", "RX1"]
+    arduino: 19
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: uart, signal: "RX1", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd COMMUNICATION pad 3, net RXD1" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d18
+    header: communication
+    row: 1
+    index: 4
+    chip_name: PD3
+    label_aliases: ["D18", "TX1"]
+    arduino: 18
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: uart, signal: "TX1", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd COMMUNICATION pad 4, net TXD1" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d17
+    header: communication
+    row: 1
+    index: 5
+    chip_name: PH0
+    label_aliases: ["D17", "RX2"]
+    arduino: 17
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: uart, signal: "RX2", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd COMMUNICATION pad 5, net RXD2" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d16
+    header: communication
+    row: 1
+    index: 6
+    chip_name: PH1
+    label_aliases: ["D16", "TX2"]
+    arduino: 16
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: uart, signal: "TX2", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd COMMUNICATION pad 6, net TXD2" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d15
+    header: communication
+    row: 1
+    index: 7
+    chip_name: PJ0
+    label_aliases: ["D15", "RX3"]
+    arduino: 15
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: uart, signal: "RX3", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd COMMUNICATION pad 7, net RXD3" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d14
+    header: communication
+    row: 1
+    index: 8
+    chip_name: PJ1
+    label_aliases: ["D14", "TX3"]
+    arduino: 14
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: uart, signal: "TX3", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd COMMUNICATION pad 8, net TXD3" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: 5v-xio-1
+    header: xio
+    row: 1
+    index: 1
+    label_aliases: ["+5V", "5V"]
+    direction: power
+    voltage: 5
+    safe: ok
+    note: "The board's 5 V rail."
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 1, net +5V" }
+      - { source: s3, page: 1 }
+  - id: 5v-xio-2
+    header: xio
+    row: 2
+    index: 1
+    label_aliases: ["+5V", "5V"]
+    direction: power
+    voltage: 5
+    safe: ok
+    note: "The board's 5 V rail."
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 2, net +5V" }
+      - { source: s3, page: 1 }
+  - id: d22
+    header: xio
+    row: 1
+    index: 2
+    chip_name: PA0
+    label_aliases: ["D22"]
+    arduino: 22
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 3, net PA0" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d23
+    header: xio
+    row: 2
+    index: 2
+    chip_name: PA1
+    label_aliases: ["D23"]
+    arduino: 23
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 4, net PA1" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d24
+    header: xio
+    row: 1
+    index: 3
+    chip_name: PA2
+    label_aliases: ["D24"]
+    arduino: 24
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 5, net PA2" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d25
+    header: xio
+    row: 2
+    index: 3
+    chip_name: PA3
+    label_aliases: ["D25"]
+    arduino: 25
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 6, net PA3" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d26
+    header: xio
+    row: 1
+    index: 4
+    chip_name: PA4
+    label_aliases: ["D26"]
+    arduino: 26
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 7, net PA4" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d27
+    header: xio
+    row: 2
+    index: 4
+    chip_name: PA5
+    label_aliases: ["D27"]
+    arduino: 27
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 8, net PA5" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d28
+    header: xio
+    row: 1
+    index: 5
+    chip_name: PA6
+    label_aliases: ["D28"]
+    arduino: 28
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 9, net PA6" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d29
+    header: xio
+    row: 2
+    index: 5
+    chip_name: PA7
+    label_aliases: ["D29"]
+    arduino: 29
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 10, net PA7" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d30
+    header: xio
+    row: 1
+    index: 6
+    chip_name: PC7
+    label_aliases: ["D30"]
+    arduino: 30
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 11, net PC7" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d31
+    header: xio
+    row: 2
+    index: 6
+    chip_name: PC6
+    label_aliases: ["D31"]
+    arduino: 31
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 12, net PC6" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d32
+    header: xio
+    row: 1
+    index: 7
+    chip_name: PC5
+    label_aliases: ["D32"]
+    arduino: 32
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 13, net PC5" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d33
+    header: xio
+    row: 2
+    index: 7
+    chip_name: PC4
+    label_aliases: ["D33"]
+    arduino: 33
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 14, net PC4" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d34
+    header: xio
+    row: 1
+    index: 8
+    chip_name: PC3
+    label_aliases: ["D34"]
+    arduino: 34
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 15, net PC3" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d35
+    header: xio
+    row: 2
+    index: 8
+    chip_name: PC2
+    label_aliases: ["D35"]
+    arduino: 35
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 16, net PC2" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d36
+    header: xio
+    row: 1
+    index: 9
+    chip_name: PC1
+    label_aliases: ["D36"]
+    arduino: 36
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 17, net PC1" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d37
+    header: xio
+    row: 2
+    index: 9
+    chip_name: PC0
+    label_aliases: ["D37"]
+    arduino: 37
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 18, net PC0" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d38
+    header: xio
+    row: 1
+    index: 10
+    chip_name: PD7
+    label_aliases: ["D38"]
+    arduino: 38
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 19, net PD7" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d39
+    header: xio
+    row: 2
+    index: 10
+    chip_name: PG2
+    label_aliases: ["D39"]
+    arduino: 39
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 20, net PG2" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d40
+    header: xio
+    row: 1
+    index: 11
+    chip_name: PG1
+    label_aliases: ["D40"]
+    arduino: 40
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 21, net PG1" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d41
+    header: xio
+    row: 2
+    index: 11
+    chip_name: PG0
+    label_aliases: ["D41"]
+    arduino: 41
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 22, net PG0" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d42
+    header: xio
+    row: 1
+    index: 12
+    chip_name: PL7
+    label_aliases: ["D42"]
+    arduino: 42
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 23, net PL7" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d43
+    header: xio
+    row: 2
+    index: 12
+    chip_name: PL6
+    label_aliases: ["D43"]
+    arduino: 43
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 24, net PL6" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d44
+    header: xio
+    row: 1
+    index: 13
+    chip_name: PL5
+    label_aliases: ["D44"]
+    arduino: 44
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: pwm }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 25, net PL5" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d45
+    header: xio
+    row: 2
+    index: 13
+    chip_name: PL4
+    label_aliases: ["D45"]
+    arduino: 45
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: pwm }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 26, net PL4" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d46
+    header: xio
+    row: 1
+    index: 14
+    chip_name: PL3
+    label_aliases: ["D46"]
+    arduino: 46
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: pwm }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 27, net PL3" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d47
+    header: xio
+    row: 2
+    index: 14
+    chip_name: PL2
+    label_aliases: ["D47"]
+    arduino: 47
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 28, net PL2" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d48
+    header: xio
+    row: 1
+    index: 15
+    chip_name: PL1
+    label_aliases: ["D48"]
+    arduino: 48
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 29, net PL1" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d49
+    header: xio
+    row: 2
+    index: 15
+    chip_name: PL0
+    label_aliases: ["D49"]
+    arduino: 49
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 30, net PL0" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d50
+    header: xio
+    row: 1
+    index: 16
+    chip_name: PB3
+    label_aliases: ["D50", "CIPO"]
+    arduino: 50
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    note: "Also on the ICSP header."
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: "CIPO", default: true }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 31, net PB3" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d51
+    header: xio
+    row: 2
+    index: 16
+    chip_name: PB2
+    label_aliases: ["D51", "COPI"]
+    arduino: 51
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    note: "Also on the ICSP header."
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: "COPI", default: true }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 32, net PB2" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d52
+    header: xio
+    row: 1
+    index: 17
+    chip_name: PB1
+    label_aliases: ["D52", "SCK"]
+    arduino: 52
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    note: "Also on the ICSP header."
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: "SCK", default: true }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 33, net PB1" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: d53
+    header: xio
+    row: 2
+    index: 17
+    chip_name: PB0
+    label_aliases: ["D53", "SS"]
+    arduino: 53
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: "SS", default: true }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 34, net PB0" }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+      - { source: s6, ref: "variants/mega/pins_arduino.h" }
+  - id: gnd-xio-35
+    header: xio
+    row: 1
+    index: 18
+    label_aliases: ["GND"]
+    direction: ground
+    safe: ok
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 35, net GND" }
+  - id: gnd-xio-36
+    header: xio
+    row: 2
+    index: 18
+    label_aliases: ["GND"]
+    direction: ground
+    safe: ok
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd XIO pad 36, net GND" }
+  - id: icsp-cipo
+    header: icsp
+    row: 1
+    index: 1
+    chip_name: PB3
+    label_aliases: ["CIPO", "MISO"]
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    note: "The same pin as D50."
+    functions:
+      - { type: spi, signal: "CIPO" }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd ICSP pad 1, net PB3" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+  - id: icsp-5v
+    header: icsp
+    row: 2
+    index: 1
+    label_aliases: ["+5V"]
+    direction: power
+    voltage: 5
+    safe: ok
+    note: "The board's 5 V rail."
+    cites:
+      - { source: s5, ref: "MEGA2560_Rev3e.brd ICSP pad 2, net +5V" }
+      - { source: s3, page: 1 }
+  - id: icsp-sck
+    header: icsp
+    row: 1
+    index: 2
+    chip_name: PB1
+    label_aliases: ["SCK"]
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    note: "The same pin as D52."
+    functions:
+      - { type: spi, signal: "SCK" }
+    cites:
+      - { source: s5, ref: "MEGA2560_Rev3e.brd ICSP pad 3, net PB1" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+  - id: icsp-copi
+    header: icsp
+    row: 2
+    index: 2
+    chip_name: PB2
+    label_aliases: ["COPI", "MOSI"]
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    note: "The same pin as D51."
+    functions:
+      - { type: spi, signal: "COPI" }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "MEGA2560_Rev3e.brd ICSP pad 4, net PB2" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+  - id: icsp-reset
+    header: icsp
+    row: 1
+    index: 3
+    chip_name: RESET
+    label_aliases: ["RESET"]
+    direction: in
+    voltage: 5
+    five_v_tolerant: true
+    safe: caution
+    note: "The same signal as the RESET pin. Low resets the board."
+    functions:
+      - { type: reset }
+    cites:
+      - { source: s5, ref: "MEGA2560_Rev3e.brd ICSP pad 5, net RESET" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 2 }
+      - { source: s4, page: 355 }
+  - id: icsp-gnd
+    header: icsp
+    row: 2
+    index: 3
+    label_aliases: ["GND"]
+    direction: ground
+    safe: ok
+    cites:
+      - { source: s5, ref: "MEGA2560_Rev3e.brd ICSP pad 6, net GND" }
+      - { source: s3, page: 1 }

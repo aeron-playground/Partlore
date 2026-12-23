@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../../../schema/sources.schema.json
+sources:
+  - id: s1
+    type: user-guide
+    title: "Arduino Mega 2560 Rev3 User Manual (SKU A000067)"
+    publisher: "Arduino"
+    url: "https://docs.arduino.cc/resources/datasheets/A000067-datasheet.pdf"
+    version: "Modified 23/12/2026"
+    retrieved: "2026-12-23"
+    sha256: "09ec44981680bbf1d773e9b7269b2061d3ca1ac3922e0d3a637b655eef05f28c"
+    license: link-only
+  - id: s2
+    type: pinout
+    title: "Arduino Mega 2560 Rev3 Full Pinout"
+    publisher: "Arduino"
+    url: "https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf"
+    version: "Last update 16/12/2020"
+    retrieved: "2026-12-23"
+    sha256: "ecc6204d0683269e8ee3f328764c92932121f2d98daca7fd3ff3ea45bd4d090f"
+    license: CC-BY-SA-4.0
+  - id: s3
+    type: schematic
+    title: "Arduino Mega 2560 Rev3 schematic"
+    publisher: "Arduino"
+    url: "https://docs.arduino.cc/resources/schematics/A000067-schematics.pdf"
+    version: "no revision printed"
+    retrieved: "2026-12-23"
+    sha256: "7d1b66c8822220e38d84540fafdf5e6bc000030e2dc9a72fdc69f0a9d72b1b21"
+    license: CC-BY-SA-4.0
+  - id: s4
+    type: datasheet
+    title: "ATmega640/V-1280/V-1281/V-2560/V-2561/V Data Sheet"
+    publisher: "Microchip Technology"
+    url: "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/ATmega640-1280-1281-2560-2561-Datasheet-DS40002211A.pdf"
+    version: "DS40002211A"
+    retrieved: "2026-12-23"
+    sha256: "978a018098bc1a136d3232b1b58aa3c652324c9b693a99830e0770bed2c76fb4"
+    license: link-only
+  - id: s5
+    type: dataset
+    title: "Arduino Mega 2560 Rev3 CAD files (Eagle)"
+    publisher: "Arduino"
+    url: "https://docs.arduino.cc/static/00ab83283ad8f7aae17832d0fe1b1d51/A000067-cad-files.zip"
+    version: "MEGA2560_Rev3e"
+    retrieved: "2026-12-23"
+    sha256: "b58d0345f7956a94009787576612320a54011df9b14ba83b8c92f105ab8bd955"
+    license: CC-BY-SA-4.0
+  - id: s6
+    type: dataset
+    title: "Arduino AVR core"
+    publisher: "Arduino"
+    url: "https://github.com/arduino/ArduinoCore-avr/tree/11b9130371e8447920edb65a75706a6c951e51fc"
+    version: "commit 11b9130"
+    retrieved: "2026-12-23"
+    license: link-only

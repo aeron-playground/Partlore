@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=../../../schema/gotchas.schema.json
+status:
+  level: checked
+  checked_on: 2026-12-23
+  against: [s1, s2, s3, s4, s5, s6]
+gotchas:
+  - id: pin-current
+    severity: danger
+    title: Keep each I/O pin at or below 20 mA
+    body: >-
+      Arduino gives 20 mA as the maximum current per I/O pin. The ATmega328P's absolute limits are 40 mA per
+      pin and 200 mA through its supply pins. Going past them can damage the chip.
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s4, page: 308 }
+  - id: usb-serial-pins
+    severity: caution
+    title: D0 and D1 are shared with the USB serial chip
+    body: >-
+      D0 (RX0) and D1 (TX1) also connect, through 1 kΩ resistors, to the FT232RL that the board uses to talk
+      to the computer over USB.
+    pins: [d0, d1]
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s3, page: 1 }
+      - { source: s5, ref: "NanoV3.3.sch, nets D0/RX and D1/TX" }
+  - id: i2c-on-a4-a5
+    severity: info
+    title: I²C uses A4 and A5
+    body: >-
+      The Arduino core puts SDA on A4 and SCL on A5. The Nano has no separate SDA and SCL pins, so I²C takes
+      both of these analog inputs.
+    pins: [a4, a5]
+    cites:
+      - { source: s2, page: 2 }
+      - { source: s6, ref: "variants/standard/pins_arduino.h" }
+  - id: vin-range
+    severity: caution
+    title: VIN takes 7 to 12 V
+    body: >-
+      VIN feeds the board's LM1117 5 V regulator. Arduino's pinout gives 7 to 12 V for VIN, and the user
+      manual lists a 7 to 15 V supply. Staying within 7 to 12 V meets both.
+    pins: [vin]
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s1, page: 2 }
+      - { source: s5, ref: "NanoV3.3.sch, part IC2 (LM1117IMPX-5.0)" }
+  - id: 3v3-current
+    severity: caution
+    title: The 3V3 pin supplies at most 50 mA
+    body: >-
+      The 3V3 pin is fed by the FT232RL USB serial chip's own 3.3 V output. Arduino gives 50 mA as the maximum
+      for this pin.
+    pins: [3v3]
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s5, ref: "NanoV3.3.sch, net 3V3" }
+  - id: icsp-repeats-spi
+    severity: info
+    title: The ICSP header repeats D11, D12, D13 and RESET
+    body: >-
+      The six-pin ICSP header at the end of the board carries the same SPI signals as D11, D12 and D13, plus
+      RESET, 5 V and GND.
+    pins: [icsp-cipo, icsp-sck, icsp-copi, icsp-reset]
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "NanoV3.3.brd, element J4" }
+  - id: d13-led
+    severity: info
+    title: D13 also drives the L LED
+    body: >-
+      D13 also lights the LED marked L (LED_BUILTIN). The LED and its 1 kΩ resistor hang on the pin directly,
+      with no buffer between.
+    pins: [d13, icsp-sck]
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s5, ref: "NanoV3.3.sch, net D13/SCK" }
+  - id: aref-external
+    severity: caution
+    title: With a voltage on AREF, use only the external reference
+    body: >-
+      If a voltage source feeds AREF, set the analog reference to external in code and keep it there. The
+      chip's other references, AVCC and 1.1 V, would be shorted to that source. With nothing on AREF, the code
+      may switch between AVCC and 1.1 V.
+    pins: [aref]
+    cites:
+      - { source: s4, page: 252 }
+      - { source: s5, ref: "NanoV3.3.sch, net AREF" }
+  - id: a6-a7-analog-only
+    severity: caution
+    title: A6 and A7 are analog inputs only
+    body: >-
+      A6 and A7 are the ATmega328P's ADC6 and ADC7 inputs, which have no digital port. The Arduino core lists
+      only 20 digital pins, D0 to D19, so these two work with analogRead only. The user manual's pin table
+      calls them GPIO, which they are not.
+    pins: [a6, a7]
+    cites:
+      - { source: s4, page: 12 }
+      - { source: s6, ref: "variants/standard/pins_arduino.h" }
+      - { source: s2, page: 1 }
+      - { source: s1, page: 10 }

@@ -53,6 +53,9 @@ class RealContentTest {
         val glance = query(release, "SELECT part_id, five_v_tolerant FROM glance").associate { it[0] to it[1] }
         val expected = mapOf(
             "arduino/uno-r3" to "all",
+            "arduino/nano" to "all",
+            "arduino/mega-2560-r3" to "all",
+            "arduino/nano-esp32" to "none",
             "raspberry-pi/pico" to "none",
             "raspberry-pi/pico-2" to "some",
             "raspberry-pi/pico-w" to "none",
@@ -64,6 +67,9 @@ class RealContentTest {
 
     private companion object {
         val CHECKED = listOf(
+            "arduino/mega-2560-r3",
+            "arduino/nano",
+            "arduino/nano-esp32",
             "arduino/uno-r3",
             "espressif/esp32-c3-devkitm-1",
             "espressif/esp32-devkitc-v4-wroom-32e",

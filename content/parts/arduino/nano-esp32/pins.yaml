@@ -1,0 +1,855 @@
+# yaml-language-server: $schema=../../../schema/pins.schema.json
+status:
+  level: checked
+  checked_on: 2026-12-23
+  against: [s1, s2, s3, s4, s5, s6, s7]
+headers:
+  - id: jp1
+    label: JP1
+    type: header
+    rows: 1
+    pins_per_row: 15
+    pitch_mm: 2.54
+    source: s7
+    ref: "PCB.PcbDoc, component JP1, 15 castellated pads"
+    edges:
+      - { edge: bottom, pins: 15, first: left, order: 1, source: s7, ref: "PCB.PcbDoc, JP1 pads 1 to 15" }
+  - id: jp2
+    label: JP2
+    type: header
+    rows: 1
+    pins_per_row: 15
+    pitch_mm: 2.54
+    source: s7
+    ref: "PCB.PcbDoc, component JP2, 15 castellated pads"
+    edges:
+      - { edge: top, pins: 15, first: right, order: 1, source: s7, ref: "PCB.PcbDoc, JP2 pads 1 to 15" }
+pins:
+  - id: d13
+    header: jp1
+    row: 1
+    index: 1
+    chip_name: GPIO48
+    module_pad: E3
+    board_label: D13
+    label_aliases: ["SCK", "LED_BUILTIN"]
+    arduino: 13
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    note: "Works at 3.3 V like the other pins: this board's chip is an ESP32-S3R8, not an R8V. Also switches the LED marked SCK through a transistor, so the LED's current does not come from the pin."
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: "SPICLK_N_DIFF" }
+      - { type: spi, signal: "SUBSPICLK_N_DIFF" }
+      - { type: spi, signal: "SCK", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP1 pad 1, net GPIO48_1" }
+      - { source: s5, page: 17 }
+      - { source: s4, page: 22 }
+      - { source: s4, page: 27 }
+      - { source: s6, ref: "variants/arduino_nano_nora/pins_arduino.h" }
+      - { source: s1, page: 13 }
+      - { source: s5, page: 20 }
+      - { source: s4, page: 18 }
+      - { source: s5, page: 33 }
+      - { source: s1, page: 7 }
+      - { source: s7, ref: "PCB.PcbDoc, Q1 gate on GPIO48, DL2 and R9 to +3V3" }
+  - id: 3v3
+    header: jp1
+    row: 1
+    index: 2
+    board_label: 3.3V
+    label_aliases: ["+3V3", "3V3"]
+    direction: power
+    voltage: 3.3
+    safe: ok
+    note: "The board's 3.3 V rail, from the MP2322GQH step-down converter. Cutting solder jumper SJ1 lets a battery feed the board through this pin, but the module on this rail takes at most 3.6 V."
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP1 pad 2, net +3V3" }
+      - { source: s1, page: 14 }
+      - { source: s2, page: 4 }
+      - { source: s5, page: 20 }
+      - { source: s7, ref: "PCB.PcbDoc, SJ1 between NetC25_2 and +3V3, M1 pad A8 (VCC) on +3V3" }
+  - id: b0
+    header: jp1
+    row: 1
+    index: 3
+    chip_name: GPIO46
+    module_pad: H7
+    board_label: B0
+    label_aliases: ["BOOT0", "LED_RED", "D14"]
+    arduino: 14
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    strapping: { role: boot-mode, at: reset }
+    safe: caution
+    note: "BOOT0: GPIO46, a strapping pin read at reset. It also drives the RGB LED's red channel, which lights when the pin is low."
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP1 pad 3, net GPIO46_1" }
+      - { source: s5, page: 18 }
+      - { source: s4, page: 22 }
+      - { source: s4, page: 27 }
+      - { source: s6, ref: "variants/arduino_nano_nora/pins_arduino.h" }
+      - { source: s1, page: 13 }
+      - { source: s5, page: 20 }
+      - { source: s4, page: 32 }
+      - { source: s4, page: 33 }
+      - { source: s1, page: 16 }
+      - { source: s2, page: 3 }
+  - id: a0
+    header: jp1
+    row: 1
+    index: 4
+    chip_name: GPIO1
+    module_pad: E8
+    board_label: A0
+    label_aliases: ["D17"]
+    arduino: "A0"
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: rtc, signal: "RTC_GPIO1" }
+      - { type: touch, signal: "TOUCH1" }
+      - { type: adc, signal: "ADC1_CH0" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP1 pad 4, net GPIO1_1" }
+      - { source: s5, page: 17 }
+      - { source: s4, page: 21 }
+      - { source: s4, page: 27 }
+      - { source: s4, page: 23 }
+      - { source: s4, page: 24 }
+      - { source: s6, ref: "variants/arduino_nano_nora/pins_arduino.h" }
+      - { source: s1, page: 13 }
+      - { source: s5, page: 20 }
+  - id: a1
+    header: jp1
+    row: 1
+    index: 5
+    chip_name: GPIO2
+    module_pad: H8
+    board_label: A1
+    label_aliases: ["D18"]
+    arduino: "A1"
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: rtc, signal: "RTC_GPIO2" }
+      - { type: touch, signal: "TOUCH2" }
+      - { type: adc, signal: "ADC1_CH1" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP1 pad 5, net GPIO2_1" }
+      - { source: s5, page: 18 }
+      - { source: s4, page: 21 }
+      - { source: s4, page: 27 }
+      - { source: s4, page: 23 }
+      - { source: s4, page: 24 }
+      - { source: s6, ref: "variants/arduino_nano_nora/pins_arduino.h" }
+      - { source: s1, page: 13 }
+      - { source: s5, page: 20 }
+  - id: a2
+    header: jp1
+    row: 1
+    index: 6
+    chip_name: GPIO3
+    module_pad: J9
+    board_label: A2
+    label_aliases: ["D19"]
+    arduino: "A2"
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    strapping: { role: jtag-source, at: reset }
+    safe: caution
+    note: "A strapping pin: read at reset to pick the JTAG source, but only when the chip's eFuses ask for it. The chip leaves it floating at reset."
+    functions:
+      - { type: gpio }
+      - { type: rtc, signal: "RTC_GPIO3" }
+      - { type: touch, signal: "TOUCH3" }
+      - { type: adc, signal: "ADC1_CH2" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP1 pad 6, net GPIO3_1" }
+      - { source: s5, page: 18 }
+      - { source: s4, page: 21 }
+      - { source: s4, page: 27 }
+      - { source: s4, page: 23 }
+      - { source: s4, page: 24 }
+      - { source: s6, ref: "variants/arduino_nano_nora/pins_arduino.h" }
+      - { source: s1, page: 13 }
+      - { source: s5, page: 20 }
+      - { source: s4, page: 32 }
+      - { source: s4, page: 35 }
+  - id: a3
+    header: jp1
+    row: 1
+    index: 7
+    chip_name: GPIO4
+    module_pad: D8
+    board_label: A3
+    label_aliases: ["D20"]
+    arduino: "A3"
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: rtc, signal: "RTC_GPIO4" }
+      - { type: touch, signal: "TOUCH4" }
+      - { type: adc, signal: "ADC1_CH3" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP1 pad 7, net GPIO4_1" }
+      - { source: s5, page: 17 }
+      - { source: s4, page: 21 }
+      - { source: s4, page: 27 }
+      - { source: s4, page: 23 }
+      - { source: s4, page: 24 }
+      - { source: s6, ref: "variants/arduino_nano_nora/pins_arduino.h" }
+      - { source: s1, page: 13 }
+      - { source: s5, page: 20 }
+  - id: a4
+    header: jp1
+    row: 1
+    index: 8
+    chip_name: GPIO11
+    module_pad: G3
+    board_label: A4
+    label_aliases: ["D21"]
+    arduino: "A4"
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: rtc, signal: "RTC_GPIO11" }
+      - { type: touch, signal: "TOUCH11" }
+      - { type: adc, signal: "ADC2_CH0" }
+      - { type: spi, signal: "FSPID" }
+      - { type: spi, signal: "FSPIIO5" }
+      - { type: spi, signal: "SUBSPID" }
+      - { type: i2c, signal: "SDA", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP1 pad 8, net GPIO11_1" }
+      - { source: s5, page: 18 }
+      - { source: s4, page: 21 }
+      - { source: s4, page: 27 }
+      - { source: s4, page: 23 }
+      - { source: s4, page: 24 }
+      - { source: s6, ref: "variants/arduino_nano_nora/pins_arduino.h" }
+      - { source: s1, page: 13 }
+      - { source: s5, page: 20 }
+  - id: a5
+    header: jp1
+    row: 1
+    index: 9
+    chip_name: GPIO12
+    module_pad: G2
+    board_label: A5
+    label_aliases: ["D22"]
+    arduino: "A5"
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: rtc, signal: "RTC_GPIO12" }
+      - { type: touch, signal: "TOUCH12" }
+      - { type: adc, signal: "ADC2_CH1" }
+      - { type: spi, signal: "FSPICLK" }
+      - { type: spi, signal: "FSPIIO6" }
+      - { type: spi, signal: "SUBSPICLK" }
+      - { type: i2c, signal: "SCL", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP1 pad 9, net GPIO12_1" }
+      - { source: s5, page: 18 }
+      - { source: s4, page: 21 }
+      - { source: s4, page: 27 }
+      - { source: s4, page: 23 }
+      - { source: s4, page: 24 }
+      - { source: s6, ref: "variants/arduino_nano_nora/pins_arduino.h" }
+      - { source: s1, page: 13 }
+      - { source: s5, page: 20 }
+  - id: a6
+    header: jp1
+    row: 1
+    index: 10
+    chip_name: GPIO13
+    module_pad: A6
+    board_label: A6
+    label_aliases: ["D23"]
+    arduino: "A6"
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: rtc, signal: "RTC_GPIO13" }
+      - { type: touch, signal: "TOUCH13" }
+      - { type: adc, signal: "ADC2_CH2" }
+      - { type: spi, signal: "FSPIQ" }
+      - { type: spi, signal: "FSPIIO7" }
+      - { type: spi, signal: "SUBSPIQ" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP1 pad 10, net GPIO13_1" }
+      - { source: s5, page: 16 }
+      - { source: s4, page: 21 }
+      - { source: s4, page: 27 }
+      - { source: s4, page: 23 }
+      - { source: s4, page: 24 }
+      - { source: s6, ref: "variants/arduino_nano_nora/pins_arduino.h" }
+      - { source: s1, page: 13 }
+      - { source: s5, page: 20 }
+  - id: a7
+    header: jp1
+    row: 1
+    index: 11
+    chip_name: GPIO14
+    module_pad: A5
+    board_label: A7
+    label_aliases: ["D24"]
+    arduino: "A7"
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: rtc, signal: "RTC_GPIO14" }
+      - { type: touch, signal: "TOUCH14" }
+      - { type: adc, signal: "ADC2_CH3" }
+      - { type: spi, signal: "FSPIWP" }
+      - { type: spi, signal: "FSPIDQS" }
+      - { type: spi, signal: "SUBSPIWP" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP1 pad 11, net GPIO14_1" }
+      - { source: s5, page: 16 }
+      - { source: s4, page: 21 }
+      - { source: s4, page: 27 }
+      - { source: s4, page: 23 }
+      - { source: s4, page: 24 }
+      - { source: s6, ref: "variants/arduino_nano_nora/pins_arduino.h" }
+      - { source: s1, page: 13 }
+      - { source: s5, page: 20 }
+  - id: vbus
+    header: jp1
+    row: 1
+    index: 12
+    board_label: VBUS
+    label_aliases: ["VUSB"]
+    direction: power
+    voltage: 5
+    safe: caution
+    note: "5 V straight from the USB-C port, only while USB powers the board."
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP1 pad 12, net VUSB" }
+      - { source: s1, page: 14 }
+  - id: b1
+    header: jp1
+    row: 1
+    index: 13
+    chip_name: GPIO0
+    module_pad: F7
+    board_label: B1
+    label_aliases: ["BOOT1", "LED_GREEN", "D15"]
+    arduino: 15
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    strapping: { role: boot-mode, must_be: high, at: reset }
+    safe: caution
+    note: "BOOT1: GPIO0, a strapping pin read at reset. Low at reset, with GPIO46 low, starts download mode instead of your program. It also drives the RGB LED's green channel, which lights when the pin is low."
+    functions:
+      - { type: gpio }
+      - { type: rtc, signal: "RTC_GPIO0" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP1 pad 13, net GPIO0_1" }
+      - { source: s5, page: 18 }
+      - { source: s4, page: 21 }
+      - { source: s4, page: 27 }
+      - { source: s4, page: 23 }
+      - { source: s6, ref: "variants/arduino_nano_nora/pins_arduino.h" }
+      - { source: s1, page: 13 }
+      - { source: s5, page: 20 }
+      - { source: s4, page: 32 }
+      - { source: s4, page: 33 }
+      - { source: s1, page: 16 }
+      - { source: s2, page: 3 }
+  - id: gnd-jp1-14
+    header: jp1
+    row: 1
+    index: 14
+    label_aliases: ["GND"]
+    direction: ground
+    safe: ok
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP1 pad 14, net GND" }
+  - id: vin
+    header: jp1
+    row: 1
+    index: 15
+    board_label: VIN
+    direction: power
+    safe: caution
+    note: "Power input to the MP2322GQH step-down converter, 6 to 21 V."
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP1 pad 15, net VIN" }
+      - { source: s1, page: 5 }
+      - { source: s1, page: 12 }
+  - id: d1
+    header: jp2
+    row: 1
+    index: 1
+    chip_name: GPIO43
+    module_pad: G8
+    board_label: TX1
+    label_aliases: ["D1", "TX", "TX0"]
+    arduino: 1
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    note: "Has a 499 Ω resistor (R4) in series, so it can supply only a small current."
+    functions:
+      - { type: gpio }
+      - { type: uart, signal: "U0TXD", default: true }
+      - { type: clock, signal: "CLK_OUT1" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP2 pad 1, net NetJP2_1, R4 to GPIO43_1" }
+      - { source: s5, page: 18 }
+      - { source: s4, page: 22 }
+      - { source: s4, page: 27 }
+      - { source: s6, ref: "variants/arduino_nano_nora/pins_arduino.h" }
+      - { source: s1, page: 13 }
+      - { source: s5, page: 20 }
+      - { source: s2, page: 3 }
+  - id: d0
+    header: jp2
+    row: 1
+    index: 2
+    chip_name: GPIO44
+    module_pad: G9
+    board_label: RX0
+    label_aliases: ["D0", "RX"]
+    arduino: 0
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: uart, signal: "U0RXD", default: true }
+      - { type: clock, signal: "CLK_OUT2" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP2 pad 2, net GPIO44_1" }
+      - { source: s5, page: 18 }
+      - { source: s4, page: 22 }
+      - { source: s4, page: 27 }
+      - { source: s6, ref: "variants/arduino_nano_nora/pins_arduino.h" }
+      - { source: s1, page: 13 }
+      - { source: s5, page: 20 }
+  - id: rst
+    header: jp2
+    row: 1
+    index: 3
+    module_pad: J3
+    board_label: RST
+    label_aliases: ["RESET"]
+    direction: in
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: caution
+    note: "Pull low to reset the board."
+    functions:
+      - { type: reset }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP2 pad 3, net RESET_1" }
+      - { source: s5, page: 18 }
+      - { source: s1, page: 13 }
+      - { source: s5, page: 20 }
+  - id: gnd-jp2-4
+    header: jp2
+    row: 1
+    index: 4
+    label_aliases: ["GND"]
+    direction: ground
+    safe: ok
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP2 pad 4, net GND" }
+  - id: d2
+    header: jp2
+    row: 1
+    index: 5
+    chip_name: GPIO5
+    module_pad: J8
+    board_label: D2
+    arduino: 2
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: rtc, signal: "RTC_GPIO5" }
+      - { type: touch, signal: "TOUCH5" }
+      - { type: adc, signal: "ADC1_CH4" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP2 pad 5, net GPIO5_1" }
+      - { source: s5, page: 18 }
+      - { source: s4, page: 21 }
+      - { source: s4, page: 27 }
+      - { source: s4, page: 23 }
+      - { source: s4, page: 24 }
+      - { source: s6, ref: "variants/arduino_nano_nora/pins_arduino.h" }
+      - { source: s1, page: 13 }
+      - { source: s5, page: 20 }
+  - id: d3
+    header: jp2
+    row: 1
+    index: 6
+    chip_name: GPIO6
+    module_pad: F9
+    board_label: D3
+    arduino: 3
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: rtc, signal: "RTC_GPIO6" }
+      - { type: touch, signal: "TOUCH6" }
+      - { type: adc, signal: "ADC1_CH5" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP2 pad 6, net GPIO6_1" }
+      - { source: s5, page: 18 }
+      - { source: s4, page: 21 }
+      - { source: s4, page: 27 }
+      - { source: s4, page: 23 }
+      - { source: s4, page: 24 }
+      - { source: s6, ref: "variants/arduino_nano_nora/pins_arduino.h" }
+      - { source: s1, page: 13 }
+      - { source: s5, page: 20 }
+  - id: d4
+    header: jp2
+    row: 1
+    index: 7
+    chip_name: GPIO7
+    module_pad: E9
+    board_label: D4
+    arduino: 4
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: rtc, signal: "RTC_GPIO7" }
+      - { type: touch, signal: "TOUCH7" }
+      - { type: adc, signal: "ADC1_CH6" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP2 pad 7, net GPIO7_1" }
+      - { source: s5, page: 18 }
+      - { source: s4, page: 21 }
+      - { source: s4, page: 27 }
+      - { source: s4, page: 23 }
+      - { source: s4, page: 24 }
+      - { source: s6, ref: "variants/arduino_nano_nora/pins_arduino.h" }
+      - { source: s1, page: 13 }
+      - { source: s5, page: 20 }
+  - id: d5
+    header: jp2
+    row: 1
+    index: 8
+    chip_name: GPIO8
+    module_pad: H9
+    board_label: D5
+    arduino: 5
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: rtc, signal: "RTC_GPIO8" }
+      - { type: touch, signal: "TOUCH8" }
+      - { type: adc, signal: "ADC1_CH7" }
+      - { type: spi, signal: "SUBSPICS1" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP2 pad 8, net GPIO8_1" }
+      - { source: s5, page: 18 }
+      - { source: s4, page: 21 }
+      - { source: s4, page: 27 }
+      - { source: s4, page: 23 }
+      - { source: s4, page: 24 }
+      - { source: s6, ref: "variants/arduino_nano_nora/pins_arduino.h" }
+      - { source: s1, page: 13 }
+      - { source: s5, page: 20 }
+  - id: d6
+    header: jp2
+    row: 1
+    index: 9
+    chip_name: GPIO9
+    module_pad: E7
+    board_label: D6
+    arduino: 6
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: rtc, signal: "RTC_GPIO9" }
+      - { type: touch, signal: "TOUCH9" }
+      - { type: adc, signal: "ADC1_CH8" }
+      - { type: spi, signal: "FSPIHD" }
+      - { type: spi, signal: "SUBSPIHD" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP2 pad 9, net GPIO9_1" }
+      - { source: s5, page: 17 }
+      - { source: s4, page: 21 }
+      - { source: s4, page: 27 }
+      - { source: s4, page: 23 }
+      - { source: s4, page: 24 }
+      - { source: s6, ref: "variants/arduino_nano_nora/pins_arduino.h" }
+      - { source: s1, page: 13 }
+      - { source: s5, page: 20 }
+  - id: d7
+    header: jp2
+    row: 1
+    index: 10
+    chip_name: GPIO10
+    module_pad: H3
+    board_label: D7
+    arduino: 7
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: rtc, signal: "RTC_GPIO10" }
+      - { type: touch, signal: "TOUCH10" }
+      - { type: adc, signal: "ADC1_CH9" }
+      - { type: spi, signal: "FSPICS0" }
+      - { type: spi, signal: "FSPIIO4" }
+      - { type: spi, signal: "SUBSPICS0" }
+      - { type: i2s, signal: "SCK", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP2 pad 10, net GPIO10_1" }
+      - { source: s5, page: 18 }
+      - { source: s4, page: 21 }
+      - { source: s4, page: 27 }
+      - { source: s4, page: 23 }
+      - { source: s4, page: 24 }
+      - { source: s6, ref: "variants/arduino_nano_nora/pins_arduino.h" }
+      - { source: s1, page: 13 }
+      - { source: s5, page: 20 }
+  - id: d8
+    header: jp2
+    row: 1
+    index: 11
+    chip_name: GPIO17
+    module_pad: A3
+    board_label: D8
+    arduino: 8
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: rtc, signal: "RTC_GPIO17" }
+      - { type: uart, signal: "U1TXD" }
+      - { type: adc, signal: "ADC2_CH6" }
+      - { type: i2s, signal: "FS", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP2 pad 11, net GPIO17_1" }
+      - { source: s5, page: 16 }
+      - { source: s4, page: 21 }
+      - { source: s4, page: 27 }
+      - { source: s4, page: 23 }
+      - { source: s4, page: 24 }
+      - { source: s6, ref: "variants/arduino_nano_nora/pins_arduino.h" }
+      - { source: s1, page: 13 }
+      - { source: s5, page: 20 }
+  - id: d9
+    header: jp2
+    row: 1
+    index: 12
+    chip_name: GPIO18
+    module_pad: B4
+    board_label: D9
+    arduino: 9
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: rtc, signal: "RTC_GPIO18" }
+      - { type: uart, signal: "U1RXD" }
+      - { type: adc, signal: "ADC2_CH7" }
+      - { type: clock, signal: "CLK_OUT3" }
+      - { type: i2s, signal: "SD", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP2 pad 12, net GPIO18_1" }
+      - { source: s5, page: 17 }
+      - { source: s4, page: 21 }
+      - { source: s4, page: 27 }
+      - { source: s4, page: 23 }
+      - { source: s4, page: 24 }
+      - { source: s6, ref: "variants/arduino_nano_nora/pins_arduino.h" }
+      - { source: s1, page: 13 }
+      - { source: s5, page: 20 }
+  - id: d10
+    header: jp2
+    row: 1
+    index: 13
+    chip_name: GPIO21
+    module_pad: C8
+    board_label: D10
+    arduino: 10
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: rtc, signal: "RTC_GPIO21" }
+      - { type: spi, signal: "SS", default: true }
+      - { type: i2s, signal: "SD_IN", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP2 pad 13, net GPIO21_1" }
+      - { source: s5, page: 17 }
+      - { source: s4, page: 21 }
+      - { source: s4, page: 27 }
+      - { source: s4, page: 23 }
+      - { source: s6, ref: "variants/arduino_nano_nora/pins_arduino.h" }
+      - { source: s1, page: 13 }
+      - { source: s5, page: 20 }
+  - id: d11
+    header: jp2
+    row: 1
+    index: 14
+    chip_name: GPIO38
+    module_pad: A2
+    board_label: D11
+    arduino: 11
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: "FSPIWP" }
+      - { type: spi, signal: "SUBSPIWP" }
+      - { type: spi, signal: "COPI", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP2 pad 14, net GPIO38_1" }
+      - { source: s5, page: 16 }
+      - { source: s4, page: 22 }
+      - { source: s4, page: 27 }
+      - { source: s6, ref: "variants/arduino_nano_nora/pins_arduino.h" }
+      - { source: s1, page: 13 }
+      - { source: s5, page: 20 }
+  - id: d12
+    header: jp2
+    row: 1
+    index: 15
+    chip_name: GPIO47
+    module_pad: F3
+    board_label: D12
+    arduino: 12
+    direction: io
+    voltage: 3.3
+    five_v_tolerant: false
+    safe: ok
+    note: "Works at 3.3 V like the other pins: this board's chip is an ESP32-S3R8, not an R8V."
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: "SPICLK_P_DIFF" }
+      - { type: spi, signal: "SUBSPICLK_P_DIFF" }
+      - { type: spi, signal: "CIPO", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s3, page: 1 }
+      - { source: s7, ref: "PCB.PcbDoc JP2 pad 15, net GPIO47_1" }
+      - { source: s5, page: 18 }
+      - { source: s4, page: 22 }
+      - { source: s4, page: 27 }
+      - { source: s6, ref: "variants/arduino_nano_nora/pins_arduino.h" }
+      - { source: s1, page: 13 }
+      - { source: s5, page: 20 }
+      - { source: s4, page: 18 }
+      - { source: s5, page: 33 }

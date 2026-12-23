@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../../schema/part.schema.json
+id: arduino/nano-esp32
+kind: board
+name: Arduino Nano ESP32
+aliases: [Nano ESP32, ABX00083]
+manufacturer: Arduino
+category: arduino-boards
+tags: [wifi, bluetooth, 3v3-logic]
+related: [arduino/nano]
+summary: Arduino's Nano-sized ESP32-S3 board, with a u-blox NORA-W106-10B module for Wi-Fi and Bluetooth LE, 3.3 V pins and a USB-C port.
+specs:
+  - { key: io.logic_level, unit: V, value: 3.3, source: s1, page: 13 }
+  - { key: io.current_per_pin, unit: mA, value: 40, condition: "Source", source: s1, page: 14 }
+  - { key: io.current_per_pin, unit: mA, value: 28, condition: "Sink", source: s1, page: 14 }
+  - { key: cpu.cores, value: 2, source: s1, page: 2 }
+  - { key: cpu.clock_max, unit: MHz, value: 240, source: s1, page: 2 }
+  - { key: flash.size, value: "16 MB", source: s1, page: 12 }
+  - { key: sram.size, unit: KB, value: 512, source: s1, page: 2 }
+  - { key: psram.size, value: "8 MB", source: s5, page: 7 }
+  - { key: radio.wifi, value: "802.11 b/g/n, 2.4 GHz", source: s5, page: 7 }
+  - { key: radio.bluetooth, value: "Bluetooth LE (Bluetooth 5.0)", source: s5, page: 7 }
+  - { key: usb.connector, value: "USB-C", source: s1, page: 12 }
+  - { key: input.voltage, unit: V, min: 6, typ: 7, max: 21, condition: "VIN pin", source: s1, page: 5 }
+  - { key: input.voltage, unit: V, min: 4.8, typ: 5, max: 5.5, condition: "USB-C port", source: s1, page: 5 }
+  - key: temperature.operating
+    unit: °C
+    min: -40
+    max: 65
+    condition: "NORA-W106-10B module, 85 °C with the PSRAM's ECC on"
+    source: s5
+    page: 20
+absolute_max:
+  - { key: temperature.storage, unit: °C, min: -40, max: 85, condition: "NORA-W106-10B module", source: s5, page: 20 }
+status:
+  level: checked
+  checked_on: 2026-12-23
+  against: [s1, s2, s3, s4, s5, s6, s7]

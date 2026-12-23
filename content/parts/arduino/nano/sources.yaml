@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../../../schema/sources.schema.json
+sources:
+  - id: s1
+    type: user-guide
+    title: "Arduino Nano User Manual (SKU A000005)"
+    publisher: "Arduino"
+    url: "https://docs.arduino.cc/resources/datasheets/A000005-datasheet.pdf"
+    version: "Modified 23/12/2026"
+    retrieved: "2026-12-23"
+    sha256: "e4af1800cbe321f6523c3649ad1b84f6841314ae28297b23f380e2ee75bcdf7f"
+    license: link-only
+  - id: s2
+    type: pinout
+    title: "Arduino Nano Full Pinout"
+    publisher: "Arduino"
+    url: "https://docs.arduino.cc/resources/pinouts/A000005-full-pinout.pdf"
+    version: "Last update 30/06/2021"
+    retrieved: "2026-12-23"
+    sha256: "2b9140b09cb66c788c1c4e01da33498a63e245fc133ac7d32697e140b00ea317"
+    license: CC-BY-SA-4.0
+  - id: s3
+    type: schematic
+    title: "Arduino Nano schematic"
+    publisher: "Arduino"
+    url: "https://docs.arduino.cc/resources/schematics/A000005-schematics.pdf"
+    version: "no revision printed"
+    retrieved: "2026-12-23"
+    sha256: "e90b0a893ee464169b59638bdfa7d102db5c5360d8589d8f8d62b3a953f9c1aa"
+    license: CC-BY-SA-4.0
+  - id: s4
+    type: datasheet
+    title: "ATmega48A/PA/88A/PA/168A/PA/328/P Data Sheet"
+    publisher: "Microchip Technology"
+    url: "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf"
+    version: "DS40002061B"
+    retrieved: "2026-12-23"
+    sha256: "b9b9d83cda56a95d999ea8d54fe5a540748ae9020e5e7ae19b913d384ba9320e"
+    license: link-only
+  - id: s5
+    type: dataset
+    title: "Arduino Nano CAD files (Eagle)"
+    publisher: "Arduino"
+    url: "https://docs.arduino.cc/static/e3c4fe1f9bee7ec63df398422b3257f4/A000005-cad-files.zip"
+    version: "NanoV3.3"
+    retrieved: "2026-12-23"
+    sha256: "a0c14d7e4d39ec9f032b6220148bc3d0c6c08d116fc7759126d86206cc677832"
+    license: CC-BY-SA-4.0
+  - id: s6
+    type: dataset
+    title: "Arduino AVR core"
+    publisher: "Arduino"
+    url: "https://github.com/arduino/ArduinoCore-avr/tree/11b9130371e8447920edb65a75706a6c951e51fc"
+    version: "commit 11b9130"
+    retrieved: "2026-12-23"
+    license: link-only

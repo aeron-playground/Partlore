@@ -1,0 +1,740 @@
+# yaml-language-server: $schema=../../../schema/pins.schema.json
+status:
+  level: checked
+  checked_on: 2026-12-23
+  against: [s1, s2, s3, s4, s5, s6]
+headers:
+  - id: j1
+    label: J1
+    type: header
+    rows: 1
+    pins_per_row: 15
+    pitch_mm: 2.54
+    source: s5
+    ref: "NanoV3.3.brd, element J1 (package HEAD15-NOSS)"
+    edges:
+      - { edge: top, pins: 15, first: right, order: 1, source: s5, ref: "NanoV3.3.brd, element J1" }
+  - id: j2
+    label: J2
+    type: header
+    rows: 1
+    pins_per_row: 15
+    pitch_mm: 2.54
+    source: s5
+    ref: "NanoV3.3.brd, element J2 (package HEAD15-NOSS)"
+    edges:
+      - { edge: bottom, pins: 15, first: right, order: 1, source: s5, ref: "NanoV3.3.brd, element J2" }
+  - id: icsp
+    label: ICSP
+    type: header
+    rows: 2
+    pins_per_row: 3
+    pitch_mm: 2.54
+    source: s5
+    ref: "NanoV3.3.brd, element J4 (package 2X03)"
+    edges:
+      - { edge: right, pins: 3, first: bottom, row1: right, source: s5, ref: "NanoV3.3.brd, element J4" }
+pins:
+  - id: d1
+    header: j1
+    row: 1
+    index: 1
+    chip_name: PD1
+    board_label: TX1
+    label_aliases: ["D1", "TX"]
+    arduino: 1
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: caution
+    note: "Also wired through a 1 kΩ resistor to the FT232RL USB serial chip."
+    functions:
+      - { type: gpio }
+      - { type: uart, signal: "TX", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "NanoV3.3.brd J1 pad 1, net D1/TX" }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+      - { source: s6, ref: "variants/standard/pins_arduino.h" }
+      - { source: s2, page: 3 }
+      - { source: s3, page: 1 }
+  - id: d0
+    header: j1
+    row: 1
+    index: 2
+    chip_name: PD0
+    board_label: RX0
+    label_aliases: ["D0", "RX"]
+    arduino: 0
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: caution
+    note: "Also wired through a 1 kΩ resistor to the FT232RL USB serial chip."
+    functions:
+      - { type: gpio }
+      - { type: uart, signal: "RX", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "NanoV3.3.brd J1 pad 2, net D0/RX" }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+      - { source: s6, ref: "variants/standard/pins_arduino.h" }
+      - { source: s2, page: 3 }
+      - { source: s3, page: 1 }
+  - id: rst-j1-3
+    header: j1
+    row: 1
+    index: 3
+    chip_name: PC6
+    board_label: RST
+    label_aliases: ["RESET"]
+    direction: in
+    voltage: 5
+    five_v_tolerant: true
+    safe: caution
+    note: "Pull low to reset the board. Joined to the other RST pin and the reset button."
+    functions:
+      - { type: reset }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s5, ref: "NanoV3.3.brd J1 pad 3, net RESET" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+  - id: gnd-j1-4
+    header: j1
+    row: 1
+    index: 4
+    board_label: GND
+    direction: ground
+    safe: ok
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s5, ref: "NanoV3.3.brd J1 pad 4, net COM" }
+  - id: d2
+    header: j1
+    row: 1
+    index: 5
+    chip_name: PD2
+    board_label: D2
+    arduino: 2
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "NanoV3.3.brd J1 pad 5, net D2" }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+      - { source: s6, ref: "variants/standard/pins_arduino.h" }
+  - id: d3
+    header: j1
+    row: 1
+    index: 6
+    chip_name: PD3
+    board_label: D3
+    arduino: 3
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: pwm }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "NanoV3.3.brd J1 pad 6, net D3" }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+      - { source: s6, ref: "variants/standard/pins_arduino.h" }
+  - id: d4
+    header: j1
+    row: 1
+    index: 7
+    chip_name: PD4
+    board_label: D4
+    arduino: 4
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "NanoV3.3.brd J1 pad 7, net D4" }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+      - { source: s6, ref: "variants/standard/pins_arduino.h" }
+  - id: d5
+    header: j1
+    row: 1
+    index: 8
+    chip_name: PD5
+    board_label: D5
+    arduino: 5
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: pwm }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "NanoV3.3.brd J1 pad 8, net D5" }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+      - { source: s6, ref: "variants/standard/pins_arduino.h" }
+  - id: d6
+    header: j1
+    row: 1
+    index: 9
+    chip_name: PD6
+    board_label: D6
+    arduino: 6
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: pwm }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "NanoV3.3.brd J1 pad 9, net D6" }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+      - { source: s6, ref: "variants/standard/pins_arduino.h" }
+  - id: d7
+    header: j1
+    row: 1
+    index: 10
+    chip_name: PD7
+    board_label: D7
+    arduino: 7
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "NanoV3.3.brd J1 pad 10, net D7" }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+      - { source: s6, ref: "variants/standard/pins_arduino.h" }
+  - id: d8
+    header: j1
+    row: 1
+    index: 11
+    chip_name: PB0
+    board_label: D8
+    arduino: 8
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "NanoV3.3.brd J1 pad 11, net D8" }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+      - { source: s6, ref: "variants/standard/pins_arduino.h" }
+  - id: d9
+    header: j1
+    row: 1
+    index: 12
+    chip_name: PB1
+    board_label: D9
+    arduino: 9
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: pwm }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "NanoV3.3.brd J1 pad 12, net D9" }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+      - { source: s6, ref: "variants/standard/pins_arduino.h" }
+  - id: d10
+    header: j1
+    row: 1
+    index: 13
+    chip_name: PB2
+    board_label: D10
+    label_aliases: ["SS"]
+    arduino: 10
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: pwm }
+      - { type: spi, signal: "SS", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "NanoV3.3.brd J1 pad 13, net D10" }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+      - { source: s6, ref: "variants/standard/pins_arduino.h" }
+  - id: d11
+    header: j1
+    row: 1
+    index: 14
+    chip_name: PB3
+    board_label: D11
+    label_aliases: ["COPI", "MOSI"]
+    arduino: 11
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: pwm }
+      - { type: spi, signal: "COPI", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "NanoV3.3.brd J1 pad 14, net D11/MOSI" }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+      - { source: s6, ref: "variants/standard/pins_arduino.h" }
+  - id: d12
+    header: j1
+    row: 1
+    index: 15
+    chip_name: PB4
+    board_label: D12
+    label_aliases: ["CIPO", "MISO"]
+    arduino: 12
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: "CIPO", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "NanoV3.3.brd J1 pad 15, net D12/MISO" }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+      - { source: s6, ref: "variants/standard/pins_arduino.h" }
+  - id: vin
+    header: j2
+    row: 1
+    index: 1
+    board_label: VIN
+    direction: power
+    safe: caution
+    note: "Power input to the board's 5 V regulator, 7 to 12 V."
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s5, ref: "NanoV3.3.brd J2 pad 1, net VIN" }
+      - { source: s3, page: 1 }
+  - id: gnd-j2-2
+    header: j2
+    row: 1
+    index: 2
+    board_label: GND
+    direction: ground
+    safe: ok
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s5, ref: "NanoV3.3.brd J2 pad 2, net COM" }
+  - id: rst-j2-3
+    header: j2
+    row: 1
+    index: 3
+    chip_name: PC6
+    board_label: RST
+    label_aliases: ["RESET"]
+    direction: in
+    voltage: 5
+    five_v_tolerant: true
+    safe: caution
+    note: "Pull low to reset the board. Joined to the other RST pin and the reset button."
+    functions:
+      - { type: reset }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s5, ref: "NanoV3.3.brd J2 pad 3, net RESET" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+  - id: 5v
+    header: j2
+    row: 1
+    index: 4
+    board_label: 5V
+    label_aliases: ["+5V"]
+    direction: power
+    voltage: 5
+    safe: ok
+    note: "The board's 5 V rail. It can also take a regulated 5 V supply."
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s5, ref: "NanoV3.3.brd J2 pad 4, net +5V" }
+      - { source: s3, page: 1 }
+      - { source: s1, page: 2 }
+  - id: a7
+    header: j2
+    row: 1
+    index: 5
+    chip_name: ADC7
+    board_label: A7
+    arduino: "A7"
+    direction: in
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    note: "Analog input only: it has no digital mode."
+    functions:
+      - { type: adc, signal: "ADC[7]" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s5, ref: "NanoV3.3.brd J2 pad 5, net A7" }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+      - { source: s6, ref: "variants/eightanaloginputs/pins_arduino.h" }
+      - { source: s6, ref: "variants/standard/pins_arduino.h" }
+  - id: a6
+    header: j2
+    row: 1
+    index: 6
+    chip_name: ADC6
+    board_label: A6
+    arduino: "A6"
+    direction: in
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    note: "Analog input only: it has no digital mode."
+    functions:
+      - { type: adc, signal: "ADC[6]" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s5, ref: "NanoV3.3.brd J2 pad 6, net A6" }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+      - { source: s6, ref: "variants/eightanaloginputs/pins_arduino.h" }
+      - { source: s6, ref: "variants/standard/pins_arduino.h" }
+  - id: a5
+    header: j2
+    row: 1
+    index: 7
+    chip_name: PC5
+    board_label: A5
+    label_aliases: ["D19", "SCL"]
+    arduino: "A5"
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: adc, signal: "ADC[5]" }
+      - { type: i2c, signal: "SCL", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "NanoV3.3.brd J2 pad 7, net A5" }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+      - { source: s6, ref: "variants/standard/pins_arduino.h" }
+  - id: a4
+    header: j2
+    row: 1
+    index: 8
+    chip_name: PC4
+    board_label: A4
+    label_aliases: ["D18", "SDA"]
+    arduino: "A4"
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: adc, signal: "ADC[4]" }
+      - { type: i2c, signal: "SDA", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "NanoV3.3.brd J2 pad 8, net A4" }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+      - { source: s6, ref: "variants/standard/pins_arduino.h" }
+  - id: a3
+    header: j2
+    row: 1
+    index: 9
+    chip_name: PC3
+    board_label: A3
+    label_aliases: ["D17"]
+    arduino: "A3"
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: adc, signal: "ADC[3]" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "NanoV3.3.brd J2 pad 9, net A3" }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+      - { source: s6, ref: "variants/standard/pins_arduino.h" }
+  - id: a2
+    header: j2
+    row: 1
+    index: 10
+    chip_name: PC2
+    board_label: A2
+    label_aliases: ["D16"]
+    arduino: "A2"
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: adc, signal: "ADC[2]" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "NanoV3.3.brd J2 pad 10, net A2" }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+      - { source: s6, ref: "variants/standard/pins_arduino.h" }
+  - id: a1
+    header: j2
+    row: 1
+    index: 11
+    chip_name: PC1
+    board_label: A1
+    label_aliases: ["D15"]
+    arduino: "A1"
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: adc, signal: "ADC[1]" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "NanoV3.3.brd J2 pad 11, net A1" }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+      - { source: s6, ref: "variants/standard/pins_arduino.h" }
+  - id: a0
+    header: j2
+    row: 1
+    index: 12
+    chip_name: PC0
+    board_label: A0
+    label_aliases: ["D14"]
+    arduino: "A0"
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    functions:
+      - { type: gpio }
+      - { type: adc, signal: "ADC[0]" }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "NanoV3.3.brd J2 pad 12, net A0" }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+      - { source: s6, ref: "variants/standard/pins_arduino.h" }
+  - id: aref
+    header: j2
+    row: 1
+    index: 13
+    board_label: REF
+    label_aliases: ["AREF"]
+    direction: in
+    voltage: 5
+    five_v_tolerant: true
+    safe: caution
+    note: "Reference voltage for the analog inputs. The chip's selected reference also appears here."
+    functions:
+      - { type: analog-ref }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s5, ref: "NanoV3.3.brd J2 pad 13, net AREF" }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 252 }
+      - { source: s4, page: 308 }
+  - id: 3v3
+    header: j2
+    row: 1
+    index: 14
+    board_label: 3V3
+    label_aliases: ["+3V3", "3.3V"]
+    direction: power
+    voltage: 3.3
+    safe: ok
+    note: "From the FT232RL USB serial chip's 3.3 V output, at most 50 mA."
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s5, ref: "NanoV3.3.brd J2 pad 14, net 3V3" }
+      - { source: s3, page: 1 }
+  - id: d13
+    header: j2
+    row: 1
+    index: 15
+    chip_name: PB5
+    board_label: D13
+    label_aliases: ["SCK", "LED_BUILTIN"]
+    arduino: 13
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    note: "Also lights the L LED, through a 1 kΩ resistor."
+    functions:
+      - { type: gpio }
+      - { type: spi, signal: "SCK", default: true }
+    cites:
+      - { source: s2, page: 1 }
+      - { source: s2, page: 2 }
+      - { source: s5, ref: "NanoV3.3.brd J2 pad 15, net D13/SCK" }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+      - { source: s6, ref: "variants/standard/pins_arduino.h" }
+      - { source: s2, page: 3 }
+      - { source: s3, page: 1 }
+  - id: icsp-cipo
+    header: icsp
+    row: 1
+    index: 1
+    chip_name: PB4
+    label_aliases: ["CIPO", "MISO"]
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    note: "The same pin as D12."
+    functions:
+      - { type: spi, signal: "CIPO" }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "NanoV3.3.brd J4 pad 1, net D12/MISO" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+  - id: icsp-5v
+    header: icsp
+    row: 2
+    index: 1
+    label_aliases: ["+5V"]
+    direction: power
+    voltage: 5
+    safe: ok
+    note: "The board's 5 V rail."
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "NanoV3.3.brd J4 pad 2, net +5V" }
+      - { source: s3, page: 1 }
+  - id: icsp-sck
+    header: icsp
+    row: 1
+    index: 2
+    chip_name: PB5
+    label_aliases: ["SCK"]
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    note: "The same pin as D13."
+    functions:
+      - { type: spi, signal: "SCK" }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "NanoV3.3.brd J4 pad 3, net D13/SCK" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+  - id: icsp-copi
+    header: icsp
+    row: 2
+    index: 2
+    chip_name: PB3
+    label_aliases: ["COPI", "MOSI"]
+    direction: io
+    voltage: 5
+    five_v_tolerant: true
+    safe: ok
+    note: "The same pin as D11."
+    functions:
+      - { type: spi, signal: "COPI" }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "NanoV3.3.brd J4 pad 4, net D11/MOSI" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+  - id: icsp-reset
+    header: icsp
+    row: 1
+    index: 3
+    chip_name: PC6
+    label_aliases: ["RESET"]
+    direction: in
+    voltage: 5
+    five_v_tolerant: true
+    safe: caution
+    note: "The same signal as the RST pins. Low resets the board."
+    functions:
+      - { type: reset }
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "NanoV3.3.brd J4 pad 5, net RESET" }
+      - { source: s3, page: 1 }
+      - { source: s4, page: 12 }
+      - { source: s4, page: 308 }
+  - id: icsp-gnd
+    header: icsp
+    row: 2
+    index: 3
+    label_aliases: ["GND"]
+    direction: ground
+    safe: ok
+    cites:
+      - { source: s2, page: 3 }
+      - { source: s5, ref: "NanoV3.3.brd J4 pad 6, net COM" }
+      - { source: s3, page: 1 }

@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=../../../schema/sources.schema.json
+sources:
+  - id: s1
+    type: user-guide
+    title: "Arduino Nano ESP32 User Manual (SKU ABX00083)"
+    publisher: "Arduino"
+    url: "https://docs.arduino.cc/resources/datasheets/ABX00083-datasheet.pdf"
+    version: "Modified 23/12/2026"
+    retrieved: "2026-12-23"
+    sha256: "83852ff95ac9452770800efdcff3944b0e8f72138e662ed95081cf074be08c40"
+    license: link-only
+  - id: s2
+    type: pinout
+    title: "Arduino Nano ESP32 Full Pinout"
+    publisher: "Arduino"
+    url: "https://docs.arduino.cc/resources/pinouts/ABX00083-full-pinout.pdf"
+    version: "Last update 5 Dec 2023"
+    retrieved: "2026-12-23"
+    sha256: "2418c2a90c9099d20f3425647607ce0b2ba426a0f1ff04ced50416fc789dc47d"
+    license: CC-BY-SA-4.0
+  - id: s3
+    type: schematic
+    title: "Arduino Nano ESP32 schematic"
+    publisher: "Arduino"
+    url: "https://docs.arduino.cc/resources/schematics/ABX00083-schematics.pdf"
+    version: "V0.3, 7/11/2023"
+    retrieved: "2026-12-23"
+    sha256: "ff7a7c1d0a997a9701ef16c4b598fe253ea8c1237a6ba0d380c78a6148de296a"
+    license: CC-BY-SA-4.0
+  - id: s4
+    type: datasheet
+    title: "ESP32-S3 Series Datasheet"
+    publisher: "Espressif Systems"
+    url: "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+    version: "2.2"
+    retrieved: "2026-12-23"
+    sha256: "2d5a7cb7fd559d8d972bd88db32669c0196d23f22d7afaafb0f63d099b589a3f"
+    license: link-only
+  - id: s5
+    type: datasheet
+    title: "NORA-W10 series data sheet"
+    publisher: "u-blox"
+    url: "https://content.u-blox.com/sites/default/files/documents/NORA-W10_DataSheet_UBX-21036702.pdf"
+    version: "UBX-21036702 R05"
+    retrieved: "2026-12-23"
+    sha256: "0516f15804d62f7946b545297a8f1688531390a01ee1bcb5adfa53911b6eaea8"
+    license: link-only
+  - id: s6
+    type: dataset
+    title: "ESP32 core for Arduino"
+    publisher: "Espressif Systems"
+    url: "https://github.com/espressif/arduino-esp32/tree/03097f4d27eda2467e3f6a5b01a8e4c1707b0d6e"
+    version: "commit 03097f4"
+    retrieved: "2026-12-23"
+    license: link-only
+  - id: s7
+    type: dataset
+    title: "Arduino Nano ESP32 CAD files (Altium)"
+    publisher: "Arduino"
+    url: "https://docs.arduino.cc/static/7ad906834db029723652f0e885968d73/ABX00083-cad-files.zip"
+    version: "NanoESP32.PrjPcb"
+    retrieved: "2026-12-23"
+    sha256: "99d89d826d59487b2ba9de6c886f3a4419bc79da25faa5cb3d40bd61979b5c5d"
+    license: CC-BY-SA-4.0
