@@ -54,3 +54,11 @@ sources:
     retrieved: "2026-10-31"
     sha256: "5f25ae344dd67b9c1c503570ed4bcb3ffd34e99c6931210fc501a9a26683e496"
     license: link-only
+  - id: s7
+    type: web-doc
+    title: ESP-IDF Programming Guide, ADC oneshot mode driver (ESP32-S3)
+    publisher: Espressif Systems
+    url: https://docs.espressif.com/projects/esp-idf/en/v6.1.1/esp32s3/api-reference/peripherals/adc/adc_oneshot.html
+    version: "v6.1.1"
+    retrieved: 2026-12-25
+    license: link-only

@@ -59,6 +59,16 @@ class PartloreShellTest {
     }
 
     @Test
+    fun pickerOpensFromTools() {
+        compose.setContent { PartloreTheme { PartloreShell(screens = fakeScreens()) } }
+        compose.onNodeWithText("Tools").performClick()
+        compose.onNodeWithText("Open picker").performClick()
+        compose.onNodeWithText("Picker page").assertExists()
+        compose.onNodeWithText("Close picker").performClick()
+        compose.onNodeWithText("Tools page").assertExists()
+    }
+
+    @Test
     fun aPartOpenedFromCompareKeepsCompareBelowIt() {
         compose.setContent { PartloreTheme { PartloreShell(screens = fakeScreens()) } }
         compose.onNodeWithText("Open boards").performClick()

@@ -28,6 +28,7 @@ import dev.partlore.app.navigation.DividerKey
 import dev.partlore.app.navigation.LedResistorKey
 import dev.partlore.app.navigation.LibraryHomeKey
 import dev.partlore.app.navigation.PartKey
+import dev.partlore.app.navigation.PickerKey
 import dev.partlore.app.navigation.PinoutKey
 import dev.partlore.app.navigation.SearchHomeKey
 import dev.partlore.app.navigation.SettingsKey
@@ -60,6 +61,7 @@ fun PartloreShell(screens: ShellScreens, modifier: Modifier = Modifier, tabs: Ta
             entry<LedResistorKey> { key -> screens.tools.ledResistor(key.partId, nav) }
             entry<DividerKey> { screens.tools.divider(nav) }
             entry<CompareKey> { key -> screens.tools.compare(key.partId, nav) }
+            entry<PickerKey> { screens.tools.picker(nav) }
             entry<BenchHomeKey> { screens.bench.home(nav) }
             entry<SettingsKey> { screens.bench.settings(nav) }
         }

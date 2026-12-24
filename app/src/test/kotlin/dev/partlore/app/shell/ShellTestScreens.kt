@@ -3,6 +3,8 @@ package dev.partlore.app.shell
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import dev.partlore.app.navigation.DividerKey
+import dev.partlore.app.navigation.PickerKey
 import dev.partlore.core.designsystem.components.PlButton
 import dev.partlore.core.model.ContentResult
 import dev.partlore.core.testing.SampleContent
@@ -85,7 +87,7 @@ internal fun sampleScreens() = ShellScreens(
         },
         settings = {},
     ),
-    tools = ToolsScreens(home = {}, ledResistor = { _, _ -> }, divider = {}, compare = { _, _ -> }),
+    tools = ToolsScreens(home = {}, ledResistor = { _, _ -> }, divider = {}, compare = { _, _ -> }, picker = {}),
 )
 
 private fun fakeTools() = ToolsScreens(
@@ -93,8 +95,9 @@ private fun fakeTools() = ToolsScreens(
         Column {
             Text("Tools page")
             PlButton("Open LED resistor", onClick = { nav.openLedResistor(null) })
-            PlButton("Open divider", onClick = nav::openDivider)
+            PlButton("Open divider", onClick = { nav.openTool(DividerKey) })
             PlButton("Open compare", onClick = { nav.openCompare(null) })
+            PlButton("Open picker", onClick = { nav.openTool(PickerKey) })
         }
     },
     ledResistor = { partId, nav ->
@@ -114,6 +117,12 @@ private fun fakeTools() = ToolsScreens(
             Text("Compare page" + partId?.let { " with $it" }.orEmpty())
             partId?.let { PlButton("Open $it from compare", onClick = { nav.openPart(it, onTop = true) }) }
             PlButton("Close compare", onClick = nav::back)
+        }
+    },
+    picker = { nav ->
+        Column {
+            Text("Picker page")
+            PlButton("Close picker", onClick = nav::back)
         }
     },
 )

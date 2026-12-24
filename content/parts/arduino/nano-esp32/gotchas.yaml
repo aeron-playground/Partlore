@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../schema/gotchas.schema.json
 status:
   level: checked
-  checked_on: 2026-12-23
-  against: [s1, s2, s3, s4, s5, s6, s7]
+  checked_on: 2026-12-25
+  against: [s1, s2, s3, s4, s5, s6, s7, s8]
 gotchas:
   - id: not-5v-tolerant
     severity: danger
@@ -119,3 +119,14 @@ gotchas:
       - { source: s1, page: 5 }
       - { source: s5, page: 7 }
       - { source: s5, page: 20 }
+  - id: adc2-shared-with-wifi
+    severity: caution
+    title: Wi-Fi also uses the ADC2 pins' converter
+    body: >-
+      A4 to A7, D8 and D9 read through the ESP32-S3's ADC2 unit, which the Wi-Fi driver also uses.
+      While another driver is using the ADC, a read can fail, and analogRead() then returns 0.
+    pins: [a4, a5, a6, a7, d8, d9]
+    cites:
+      - { source: s8, section: Hardware Limitations }
+      - { source: s8, section: Read Conversion Result }
+      - { source: s6, ref: "cores/esp32/esp32-hal-adc.c, __analogRead" }

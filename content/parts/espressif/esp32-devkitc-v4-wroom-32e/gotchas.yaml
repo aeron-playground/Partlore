@@ -1,9 +1,8 @@
 # yaml-language-server: $schema=../../../schema/gotchas.schema.json
 status:
   level: checked
-  checked_by: [aeron-gh]
-  checked_on: 2026-10-05
-  against: [s1, s2, s3]
+  checked_on: 2026-12-25
+  against: [s1, s2, s3, s6]
 gotchas:
   - id: one-power-source
     severity: danger
@@ -103,3 +102,15 @@ gotchas:
     cites:
       - { source: s2, section: Overview }
       - { source: s2, section: "Header Block, J2" }
+  - id: adc2-shared-with-wifi
+    severity: caution
+    title: Wi-Fi also uses the ADC2 pins' converter
+    body: >-
+      These pins read through the ESP32's ADC2 unit, which the Wi-Fi driver also uses. While
+      another driver is using the ADC, a read can fail with ESP_ERR_TIMEOUT, and its value is not
+      valid. On this board, ESP-IDF's one-shot ADC mode can't use GPIO0 at all, because the board
+      uses it for automatic flashing.
+    pins: [gpio0, gpio2, gpio4, gpio12, gpio13, gpio14, gpio15, gpio25, gpio26, gpio27]
+    cites:
+      - { source: s6, section: Hardware Limitations }
+      - { source: s6, section: Read Conversion Result }

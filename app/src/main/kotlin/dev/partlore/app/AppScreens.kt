@@ -1,5 +1,7 @@
 package dev.partlore.app
 
+import dev.partlore.app.navigation.DividerKey
+import dev.partlore.app.navigation.PickerKey
 import dev.partlore.app.shell.BenchScreens
 import dev.partlore.app.shell.LibraryScreens
 import dev.partlore.app.shell.ShellScreens
@@ -12,6 +14,7 @@ import dev.partlore.feature.compare.CompareRoute
 import dev.partlore.feature.library.CategoryRoute
 import dev.partlore.feature.library.LibraryHomeRoute
 import dev.partlore.feature.part.PartRoute
+import dev.partlore.feature.picker.PickerRoute
 import dev.partlore.feature.pinout.PinoutRoute
 import dev.partlore.feature.search.SearchActions
 import dev.partlore.feature.search.SearchRoute
@@ -50,8 +53,9 @@ internal fun appScreens(versionName: String): ShellScreens = ShellScreens(
         home = { nav ->
             ToolsHomeRoute(
                 onOpenLedResistor = { nav.openLedResistor(null) },
-                onOpenDivider = nav::openDivider,
+                onOpenDivider = { nav.openTool(DividerKey) },
                 onOpenCompare = { nav.openCompare(null) },
+                onOpenPicker = { nav.openTool(PickerKey) },
             )
         },
         ledResistor = { partId, nav -> LedResistorRoute(partId, nav::back) },
@@ -59,5 +63,6 @@ internal fun appScreens(versionName: String): ShellScreens = ShellScreens(
         compare = { partId, nav ->
             CompareRoute(partId, onBack = nav::back, onOpenPart = { nav.openPart(it, onTop = true) })
         },
+        picker = { nav -> PickerRoute(onClose = nav::back, onOpenPart = { nav.openPart(it) }) },
     ),
 )

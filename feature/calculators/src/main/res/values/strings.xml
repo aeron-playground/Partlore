@@ -31,6 +31,8 @@
     <string name="calc_tools_parts">Parts</string>
     <string name="calc_compare_title">Compare parts</string>
     <string name="calc_tools_compare_detail">Specs side by side, for 2 to 4 parts.</string>
+    <string name="calc_picker_title">Pick a board</string>
+    <string name="calc_tools_picker_detail">Answer 4 questions, see the boards that fit.</string>
     <string name="calc_tools_led_detail">The resistor for an LED, from supply, LED voltage and current.</string>
     <string name="calc_tools_divider_detail">V out from two resistors, or the pair for a target voltage.</string>
 

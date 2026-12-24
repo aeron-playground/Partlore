@@ -87,6 +87,7 @@ dependencies {
     implementation(project(":feature:calculators"))
     implementation(project(":feature:bench"))
     implementation(project(":feature:compare"))
+    implementation(project(":feature:picker"))
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.android)
     implementation(libs.koin.compose.viewmodel)

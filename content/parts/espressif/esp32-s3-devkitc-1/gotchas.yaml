@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../schema/gotchas.schema.json
+status:
+  level: checked
+  checked_on: 2026-12-25
+  against: [s7]
+gotchas:
+  - id: adc2-shared-with-wifi
+    severity: caution
+    title: Wi-Fi also uses the ADC2 pins' converter
+    body: >-
+      These pins read through the ESP32-S3's ADC2 unit, which the Wi-Fi driver also uses. While
+      another driver is using the ADC, a read can fail with ESP_ERR_TIMEOUT, and its value is not
+      valid.
+    pins: [gpio11, gpio12, gpio13, gpio14, gpio15, gpio16, gpio17, gpio18, gpio19, gpio20]
+    cites:
+      - { source: s7, section: Hardware Limitations }
+      - { source: s7, section: Read Conversion Result }

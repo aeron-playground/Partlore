@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="picker_title">Pick a board</string>
+    <string name="picker_next">Next</string>
+    <string name="picker_show">Show boards</string>
+    <string name="picker_start_over">Start over</string>
+    <string name="picker_fits">Fits because</string>
+    <string name="picker_watch_out">Watch out</string>
+    <string name="picker_none">No boards to pick from.</string>
+
+    <string name="picker_q_wireless">Does it need wireless?</string>
+    <!-- Same order as Wireless. -->
+    <string-array name="picker_wireless">
+        <item>No</item>
+        <item>Wi-Fi</item>
+        <item>Bluetooth</item>
+        <item>Wi-Fi and Bluetooth</item>
+    </string-array>
+    <string name="picker_q_logic">Will it connect to 5 V parts?</string>
+    <!-- Same order as LogicNeed. -->
+    <string-array name="picker_logic">
+        <item>Not sure</item>
+        <item>Yes, 5 V parts</item>
+        <item>No, only 3.3 V parts</item>
+    </string-array>
+    <string name="picker_q_gpio">How many pins will you wire?</string>
+    <!-- Same order as PickerAnswers.GPIO_NEEDS. -->
+    <string-array name="picker_gpio">
+        <item>Not sure</item>
+        <item>Up to 10</item>
+        <item>Up to 20</item>
+        <item>Up to 30</item>
+        <item>More than 30</item>
+    </string-array>
+    <string name="picker_q_analog">How many analog inputs?</string>
+    <!-- Same order as PickerAnswers.ANALOG_NEEDS. -->
+    <string-array name="picker_analog">
+        <item>None</item>
+        <item>1</item>
+        <item>2 to 4</item>
+        <item>5 to 8</item>
+        <item>More than 8</item>
+    </string-array>
+
+    <string name="picker_wifi">Wi-Fi</string>
+    <string name="picker_wifi_detail">Wi-Fi: %1$s</string>
+    <string name="picker_bluetooth">Bluetooth</string>
+    <string name="picker_bluetooth_detail">Bluetooth: %1$s</string>
+    <string name="picker_logic_level">%1$s V logic</string>
+    <string name="picker_logic_mismatch">%1$s V logic, not %2$s V</string>
+    <string name="picker_some_tolerant">Only some pins are 5 V tolerant</string>
+    <string name="picker_not_tolerant">Its pins are not 5 V tolerant</string>
+    <string name="picker_no_wifi">No Wi-Fi listed</string>
+    <string name="picker_no_bluetooth">No Bluetooth listed</string>
+    <string name="picker_logic_not_listed">Logic level not listed</string>
+    <string name="picker_gpio_not_listed">GPIO count not listed</string>
+    <string name="picker_analog_not_listed">Analog input count not listed</string>
+    <plurals name="picker_gpio_pins">
+        <item quantity="one">%d GPIO pin</item>
+        <item quantity="other">%d GPIO pins</item>
+    </plurals>
+    <plurals name="picker_analog_inputs">
+        <item quantity="one">%d analog input</item>
+        <item quantity="other">%d analog inputs</item>
+    </plurals>
+    <plurals name="picker_few_gpio">
+        <item quantity="one">Only %d GPIO pin</item>
+        <item quantity="other">Only %d GPIO pins</item>
+    </plurals>
+    <plurals name="picker_few_analog">
+        <item quantity="one">Only %d analog input</item>
+        <item quantity="other">Only %d analog inputs</item>
+    </plurals>
+    <plurals name="picker_danger_notes">
+        <item quantity="one">%d danger note on its page</item>
+        <item quantity="other">%d danger notes on its page</item>
+    </plurals>
+</resources>
