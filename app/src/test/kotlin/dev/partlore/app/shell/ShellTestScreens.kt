@@ -30,6 +30,7 @@ internal fun fakeScreens(settings: @Composable (ShellNav) -> Unit = { Text("Sett
             Text("Part $id" + if (openGotchas) " at its gotchas" else "")
             PlButton("Go back", onClick = nav::back)
             PlButton("Open pinout", onClick = { nav.openPinout(id, null) })
+            PlButton("Compare this part", onClick = { nav.openCompare(id) })
         }
     },
     pinout = { id, pin, nav ->
@@ -111,6 +112,7 @@ private fun fakeTools() = ToolsScreens(
     compare = { partId, nav ->
         Column {
             Text("Compare page" + partId?.let { " with $it" }.orEmpty())
+            partId?.let { PlButton("Open $it from compare", onClick = { nav.openPart(it, onTop = true) }) }
             PlButton("Close compare", onClick = nav::back)
         }
     },

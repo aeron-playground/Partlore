@@ -56,6 +56,8 @@ internal fun appScreens(versionName: String): ShellScreens = ShellScreens(
         },
         ledResistor = { partId, nav -> LedResistorRoute(partId, nav::back) },
         divider = { nav -> DividerRoute(nav::back) },
-        compare = { partId, nav -> CompareRoute(partId, onBack = nav::back, onOpenPart = nav::openPart) },
+        compare = { partId, nav ->
+            CompareRoute(partId, onBack = nav::back, onOpenPart = { nav.openPart(it, onTop = true) })
+        },
     ),
 )

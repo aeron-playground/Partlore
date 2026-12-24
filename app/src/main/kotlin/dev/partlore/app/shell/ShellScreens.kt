@@ -19,7 +19,9 @@ class ShellNav(private val tabs: TabsState) {
 
     fun openCategory(id: String) = tabs.navigate(CategoryKey(id))
 
-    fun openPart(id: String) = tabs.navigate(PartKey(id))
+    /** Opens a part. onTop keeps every page below, even one with the same part: Compare stays under it. */
+    fun openPart(id: String, onTop: Boolean = false) =
+        tabs.navigate(PartKey(id, depth = if (onTop) tabs.currentStack.size else null))
 
     fun openSearch() = tabs.select(Tab.Search)
 

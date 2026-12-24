@@ -59,6 +59,17 @@ class PartloreShellTest {
     }
 
     @Test
+    fun aPartOpenedFromCompareKeepsCompareBelowIt() {
+        compose.setContent { PartloreTheme { PartloreShell(screens = fakeScreens()) } }
+        compose.onNodeWithText("Open boards").performClick()
+        compose.onNodeWithText("Open the dev board").performClick()
+        compose.onNodeWithText("Compare this part").performClick()
+        compose.onNodeWithText("Open example/devboard-v1 from compare").performClick()
+        compose.onNodeWithText("Go back").performClick()
+        compose.onNodeWithText("Compare page with example/devboard-v1").assertExists()
+    }
+
+    @Test
     fun aHiddenTabKeepsItsPageAndItsState() {
         val counterPage: @androidx.compose.runtime.Composable (ShellNav) -> Unit = {
             var taps by rememberSaveable { mutableIntStateOf(0) }

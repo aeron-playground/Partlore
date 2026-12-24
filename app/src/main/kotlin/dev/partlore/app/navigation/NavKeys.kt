@@ -15,7 +15,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable data class CategoryKey(val id: String) : NavKey
 
-@Serializable data class PartKey(val id: String, val gotchas: Boolean = false) : NavKey
+// depth is set by openPart(onTop = true), so the key never matches the same part further down.
+@Serializable data class PartKey(val id: String, val gotchas: Boolean = false, val depth: Int? = null) : NavKey
 
 @Serializable data class PinoutKey(val partId: String, val pinId: String? = null) : NavKey
 
