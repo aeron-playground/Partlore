@@ -27,7 +27,7 @@ object CitationRules {
         }
     }
 
-    private fun placeProblem(source: Source, cite: Citation): String? = when {
+    internal fun placeProblem(source: Source, cite: Citation): String? = when {
         source.type in PDF_TYPES && cite.page == null -> "source \"${source.id}\" is a ${source.type}: cite a page"
         source.type == "web-doc" && cite.section == null -> "source \"${source.id}\" is a web page: cite a section"
         source.type == "dataset" && cite.ref == null -> "source \"${source.id}\" is a dataset: cite a ref"

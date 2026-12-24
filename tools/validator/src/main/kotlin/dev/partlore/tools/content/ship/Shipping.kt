@@ -1,5 +1,6 @@
 package dev.partlore.tools.content.ship
 
+import dev.partlore.tools.content.model.Glossary
 import dev.partlore.tools.content.model.Level
 import dev.partlore.tools.content.model.Part
 
@@ -22,6 +23,10 @@ object Shipping {
         val level = part.gotchas?.status?.level
         return level != null && partShips(part, mode) && (mode == Mode.PREVIEW || level in CHECKED_LEVELS)
     }
+
+    /** Like gotchas: release packs carry the glossary once it is checked. */
+    fun glossaryShips(glossary: Glossary?, mode: Mode): Boolean =
+        glossary != null && (mode == Mode.PREVIEW || glossary.status.level in CHECKED_LEVELS)
 
     fun articleShips(part: Part, mode: Mode): Boolean =
         part.article != null && partShips(part, mode) && (mode == Mode.PREVIEW || part.status.level in CHECKED_LEVELS)

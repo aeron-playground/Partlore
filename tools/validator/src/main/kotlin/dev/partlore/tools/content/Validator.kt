@@ -6,6 +6,7 @@ import dev.partlore.tools.content.diag.Severity
 import dev.partlore.tools.content.load.ContentLoader
 import dev.partlore.tools.content.model.Content
 import dev.partlore.tools.content.rules.CitationRules
+import dev.partlore.tools.content.rules.GlossaryRules
 import dev.partlore.tools.content.rules.HeaderRunRules
 import dev.partlore.tools.content.rules.LicenceRules
 import dev.partlore.tools.content.rules.PartLinkRules
@@ -29,6 +30,7 @@ class Validator(private val contentDir: File, private val today: LocalDate = lat
         val content = ContentLoader(contentDir).load(diagnostics)
         SharedFileRules.check(content, diagnostics)
         CitationRules.check(content, diagnostics)
+        GlossaryRules.check(content, mode, diagnostics)
         PartLinkRules.check(content, diagnostics)
         PinLayoutRules.check(content, diagnostics)
         HeaderRunRules.check(content, diagnostics)

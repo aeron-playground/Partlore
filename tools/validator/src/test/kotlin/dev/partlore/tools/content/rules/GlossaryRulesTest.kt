@@ -1,0 +1,180 @@
+package dev.partlore.tools.content.rules
+
+import dev.partlore.tools.content.ship.Mode
+import dev.partlore.tools.content.testing.ContentFixture
+import dev.partlore.tools.content.testing.ContentFixture.Companion.BOARD_DIR
+import dev.partlore.tools.content.testing.ContentFixture.Companion.GLOSSARY_SOURCES
+import dev.partlore.tools.content.testing.ContentFixture.Companion.GLOSSARY_TERMS
+import dev.partlore.tools.content.testing.assertNoProblems
+import dev.partlore.tools.content.testing.assertProblem
+import dev.partlore.tools.content.testing.problems
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+
+class GlossaryRulesTest {
+    @get:Rule val tmp = TemporaryFolder()
+
+    private lateinit var fixture: ContentFixture
+    private val gotchas = "$BOARD_DIR/gotchas.yaml"
+    private val body = "Pulling it low at reset starts the bootloader."
+
+    @Before
+    fun setUp() {
+        fixture = ContentFixture(tmp.newFolder("content")).apply {
+            addBoard()
+            addGlossary()
+        }
+    }
+
+    private fun body(text: String) = fixture.edit(gotchas) { it.replace(body, text) }
+
+    private fun gotchaLine() = fixture.lineOf(gotchas, "- id: boot-pin")
+
+    private fun terms(change: (String) -> String) = fixture.edit(GLOSSARY_TERMS, change)
+
+    @Test
+    fun aGoodGlossaryHasNoProblems() {
+        body("Pulling [[GPIO pins]] low at reset starts the bootloader.")
+        assertNoProblems(fixture.problems())
+    }
+
+    @Test
+    fun linksMatchAliasesIgnoringCase() {
+        body("Pulling [[gpio]] low at reset starts the bootloader.")
+        assertNoProblems(fixture.problems())
+    }
+
+    @Test
+    fun aLinkToAnUnknownWordIsAProblem() {
+        body("Pulling [[strapping pin]] low starts the bootloader.")
+        assertProblem(
+            fixture.problems(),
+            gotchas,
+            gotchaLine(),
+            "gotcha boot-pin: [[strapping pin]] is not a term or alias in glossary/terms.yaml",
+        )
+    }
+
+    @Test
+    fun aLinkInATitleIsAProblem() {
+        fixture.edit(gotchas) {
+            it.replace("title: GPIO0 must be high at reset", "title: \"[[GPIO]]0 must be high at reset\"")
+        }
+        assertProblem(fixture.problems(), gotchas, gotchaLine(), "gotcha boot-pin: links go in the body, not the title")
+    }
+
+    @Test
+    fun unclosedBracketsAreAProblem() {
+        body("Pulling [[GPIO low at reset starts the bootloader.")
+        assertProblem(fixture.problems(), gotchas, gotchaLine(), "gotcha boot-pin: a \"[[\" or \"]]\" without its pair")
+    }
+
+    @Test
+    fun twoTermsCannotShareAWord() {
+        terms { it.replace("    term: ADC\n", "    term: ADC\n    aliases: [gpio pins]\n") }
+        assertProblem(
+            fixture.problems(),
+            GLOSSARY_TERMS,
+            fixture.lineOf(GLOSSARY_TERMS, "- id: adc"),
+            "\"gpio pins\" names both gpio and adc",
+        )
+    }
+
+    @Test
+    fun aDuplicateTermIdIsAProblem() {
+        terms { it.replace("- id: adc", "- id: gpio") }
+        assertProblem(
+            fixture.problems(),
+            GLOSSARY_TERMS,
+            fixture.lineOf(GLOSSARY_TERMS, "term: ADC") - 1,
+            "term \"gpio\" is listed twice",
+        )
+    }
+
+    @Test
+    fun aDefinitionCannotHoldLinks() {
+        terms { it.replace("turns a voltage", "turns a [[GPIO]] voltage") }
+        assertProblem(
+            fixture.problems(),
+            GLOSSARY_TERMS,
+            fixture.lineOf(GLOSSARY_TERMS, "- id: adc"),
+            "term adc: definitions can't hold [[links]] yet",
+        )
+    }
+
+    @Test
+    fun aCiteNeedsAKnownSourceAndTheRightPlace() {
+        terms { it.replace("{ source: s1, section: Analog }", "{ source: s9, section: Analog }") }
+        terms { it.replace("{ source: s1, section: Pins }", "{ source: s1 }") }
+        val problems = fixture.problems()
+        assertProblem(
+            problems,
+            GLOSSARY_TERMS,
+            fixture.lineOf(GLOSSARY_TERMS, "source: s9"),
+            "source \"s9\" is not in glossary/sources.yaml",
+        )
+        assertProblem(problems, GLOSSARY_TERMS, fixture.lineOf(GLOSSARY_TERMS, "{ source: s1 }"), "cite a section")
+    }
+
+    @Test
+    fun anImportedGlossaryIsRefused() {
+        terms { it.replace("level: checked", "level: imported") }
+        assertProblem(
+            fixture.problems(),
+            GLOSSARY_TERMS,
+            fixture.lineOf(GLOSSARY_TERMS, "level:"),
+            "the glossary is written by people, so terms.yaml can't be imported",
+        )
+    }
+
+    @Test
+    fun releaseNeedsACheckedGlossaryForLinkedGotchas() {
+        body("Pulling [[GPIO]] low at reset starts the bootloader.")
+        terms { it.replace("level: checked", "level: draft") }
+        assertProblem(
+            fixture.problems(Mode.RELEASE),
+            gotchas,
+            fixture.lineOf(gotchas, "level:"),
+            "gotchas link to the glossary, but glossary/terms.yaml isn't checked yet",
+        )
+        assertNoProblems(fixture.problems(Mode.PREVIEW))
+    }
+
+    @Test
+    fun linksWithoutAGlossaryAreAProblem() {
+        fixture.delete(GLOSSARY_TERMS)
+        fixture.delete(GLOSSARY_SOURCES)
+        fixture.delete("glossary")
+        body("Pulling [[GPIO]] low at reset starts the bootloader.")
+        assertProblem(
+            fixture.problems(),
+            gotchas,
+            gotchaLine(),
+            "gotcha boot-pin: [[GPIO]] is not a term or alias in glossary/terms.yaml",
+        )
+    }
+
+    @Test
+    fun aGlossarySourceNeedsAnAllowedLicence() {
+        fixture.edit(GLOSSARY_SOURCES) { it.replace("license: link-only", "license: CC-BY-NC-4.0") }
+        assertProblem(
+            fixture.problems(),
+            GLOSSARY_SOURCES,
+            fixture.lineOf(GLOSSARY_SOURCES, "- id: s1"),
+            "doesn't allow commercial use",
+        )
+    }
+
+    @Test
+    fun anUnexpectedGlossaryFileIsAProblem() {
+        fixture.write("glossary/notes.txt", "draft ideas\n")
+        assertProblem(
+            fixture.problems(),
+            "glossary/notes.txt",
+            1,
+            "unexpected file: glossary/ holds terms.yaml and sources.yaml",
+        )
+    }
+}

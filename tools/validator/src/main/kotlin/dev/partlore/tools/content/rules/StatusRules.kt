@@ -21,6 +21,12 @@ class StatusRules(private val today: LocalDate) {
                 d.error(it.pos, "gotchas are written by people, so gotchas.yaml can't be imported")
             }
         }
+        content.glossary?.status?.let { status ->
+            problems(status).forEach { d.error(status.pos, it) }
+            if (status.level == Level.IMPORTED) {
+                d.error(status.pos, "the glossary is written by people, so terms.yaml can't be imported")
+            }
+        }
         if (mode == Mode.RELEASE) {
             // One lookup table for all parts: building it per part would grow with the square of the count.
             val byId = content.parts.associateBy { it.id }

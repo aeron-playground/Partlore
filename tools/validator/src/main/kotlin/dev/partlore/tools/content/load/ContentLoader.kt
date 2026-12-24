@@ -3,6 +3,7 @@ package dev.partlore.tools.content.load
 import dev.partlore.tools.content.diag.Diagnostics
 import dev.partlore.tools.content.diag.Pos
 import dev.partlore.tools.content.model.Content
+import dev.partlore.tools.content.model.Glossary
 import dev.partlore.tools.content.model.Part
 import tools.jackson.databind.JsonNode
 import java.io.File
@@ -23,7 +24,25 @@ class ContentLoader(private val contentDir: File) {
             specKeys = shared("schema/spec-keys.yaml", "spec-keys.schema.json", diagnostics, ::mapSpecKeys),
             parts = parts.values.filterNotNull().sortedBy { it.id },
             unreadable = parts.filterValues { it == null }.keys,
+            glossary = glossary(diagnostics),
         )
+    }
+
+    // The glossary is optional; once its folder exists, both files must be there.
+    private fun glossary(d: Diagnostics): Glossary? {
+        val dir = File(contentDir, GLOSSARY)
+        if (!dir.isDirectory) return null
+        dir.listFiles().orEmpty().sortedBy { it.name }.filterNot { it.name in GLOSSARY_FILES }
+            .forEach {
+                unexpected("$GLOSSARY/${it.name}", "glossary/ holds ${GLOSSARY_FILES.joinToString(" and ")}", d)
+            }
+        val terms = read("$GLOSSARY/terms.yaml", "glossary.schema.json", d, required = true)
+        val sources = read("$GLOSSARY/sources.yaml", "sources.schema.json", d, required = true)
+        return if (terms is Read.Ok && sources is Read.Ok) {
+            mapGlossary(terms.tree, "$GLOSSARY/terms.yaml", sources.tree, "$GLOSSARY/sources.yaml")
+        } else {
+            null
+        }
     }
 
     private fun version(d: Diagnostics): String {
@@ -102,6 +121,8 @@ class ContentLoader(private val contentDir: File) {
 
     private companion object {
         val VERSION = Regex("^[0-9]+\\.[0-9]+\\.[0-9]+$")
+        const val GLOSSARY = "glossary"
+        val GLOSSARY_FILES = listOf("terms.yaml", "sources.yaml")
         val PART_FILES = listOf("part.yaml", "sources.yaml", "pins.yaml", "gotchas.yaml", "article.md")
     }
 }

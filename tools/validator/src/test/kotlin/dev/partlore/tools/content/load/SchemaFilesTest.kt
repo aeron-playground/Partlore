@@ -18,8 +18,8 @@ class SchemaFilesTest {
             .orEmpty().sortedBy { it.name }
 
     @Test
-    fun thereAreNineSchemaFiles() {
-        assertEquals(9, schemaFiles.size)
+    fun thereAreTenSchemaFiles() {
+        assertEquals(10, schemaFiles.size)
     }
 
     @Test

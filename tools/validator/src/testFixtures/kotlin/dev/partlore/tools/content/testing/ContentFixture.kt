@@ -41,6 +41,12 @@ class ContentFixture(val root: File) {
         write("$dir/article.md", "A board that exists only in tests.\n")
     }
 
+    /** A checked glossary: gpio ("GPIO", alias "GPIO pins") and adc ("ADC"), both citing web page s1. */
+    fun addGlossary() {
+        write(GLOSSARY_TERMS, TERMS)
+        write(GLOSSARY_SOURCES, GLOSSARY_SOURCE_LIST)
+    }
+
     private fun pins(extra: Int): String = PINS.replace("__COUNT__", (STANDARD_PINS + extra).toString()) +
         (1..extra).joinToString("") { extraPin(STANDARD_PINS + it) }
 
@@ -66,6 +72,8 @@ class ContentFixture(val root: File) {
         const val SCHEMA_DIR_PROPERTY = "partlore.schemaDir"
         const val BOARD = "testmaker/test-board"
         const val BOARD_DIR = "parts/$BOARD"
+        const val GLOSSARY_TERMS = "glossary/terms.yaml"
+        const val GLOSSARY_SOURCES = "glossary/sources.yaml"
         private const val STANDARD_PINS = 3
 
         private val CATEGORIES =
@@ -206,6 +214,38 @@ class ContentFixture(val root: File) {
                 pins: [gpio0]
                 cites:
                   - { source: s1, page: 6 }
+            """.trimIndent() + "\n"
+
+        private val TERMS =
+            """
+            status:
+              level: checked
+              checked_on: 2026-01-01
+              against: [s1]
+            terms:
+              - id: gpio
+                term: GPIO
+                aliases: [GPIO pins]
+                definition: A pin the program can read or drive.
+                cites:
+                  - { source: s1, section: Pins }
+              - id: adc
+                term: ADC
+                definition: A converter that turns a voltage into a number.
+                cites:
+                  - { source: s1, section: Analog }
+            """.trimIndent() + "\n"
+
+        private val GLOSSARY_SOURCE_LIST =
+            """
+            sources:
+              - id: s1
+                type: web-doc
+                title: Test Glossary Guide
+                publisher: TestMaker
+                url: https://example.com/glossary
+                retrieved: 2026-01-01
+                license: link-only
             """.trimIndent() + "\n"
     }
 }

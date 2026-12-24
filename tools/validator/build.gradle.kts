@@ -5,6 +5,8 @@ plugins {
 }
 
 dependencies {
+    // TermLinks: the validator reads [[links]] exactly as the app does.
+    implementation(project(":core:model"))
     implementation(libs.networknt.jsonschema)
     implementation(libs.jackson.databind)
     implementation(libs.jackson.dataformat.yaml)
