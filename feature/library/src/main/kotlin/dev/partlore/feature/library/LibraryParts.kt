@@ -16,13 +16,3 @@ internal fun PartCard.line(): String = tags.joinToString(" · ") { it.label }
 
 /** Which placeholder drawing a category gets until categories have their own art. */
 internal fun artKindFor(categoryId: String): String = if ("board" in categoryId) "board" else "module"
-
-@Composable
-internal fun SectionTitle(text: String, modifier: Modifier = Modifier) {
-    Text(
-        text = text,
-        style = PartloreTheme.typography.title,
-        color = PartloreTheme.colors.textPrimary,
-        modifier = modifier.padding(top = PartloreTheme.spacing.space8).semantics { heading() },
-    )
-}

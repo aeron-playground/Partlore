@@ -24,6 +24,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.partlore.core.designsystem.components.PlErrorState
 import dev.partlore.core.designsystem.components.PlIcons
 import dev.partlore.core.designsystem.components.PlPartCard
+import dev.partlore.core.designsystem.components.PlSectionTitle
 import dev.partlore.core.designsystem.components.PlTopBar
 import dev.partlore.core.designsystem.theme.PartloreTheme
 import dev.partlore.core.model.ContentProblem
@@ -97,7 +98,7 @@ private fun LazyListScope.section(
     @StringRes empty: Int,
     onOpenPart: (String) -> Unit,
 ) {
-    item(key = "$key-title") { SectionTitle(stringResource(title)) }
+    item(key = "$key-title") { PlSectionTitle(stringResource(title)) }
     if (cards.isEmpty()) {
         item(key = "$key-empty") {
             Text(
@@ -111,16 +112,6 @@ private fun LazyListScope.section(
             PlPartCard(card.name, card.line(), card.kind, card.level, onClick = { onOpenPart(card.id) })
         }
     }
-}
-
-@Composable
-private fun SectionTitle(text: String, modifier: Modifier = Modifier) {
-    Text(
-        text = text,
-        style = PartloreTheme.typography.title,
-        color = PartloreTheme.colors.textPrimary,
-        modifier = modifier.padding(top = PartloreTheme.spacing.space8).semantics { heading() },
-    )
 }
 
 private fun PartCard.line(): String = tags.joinToString(" · ") { it.label }

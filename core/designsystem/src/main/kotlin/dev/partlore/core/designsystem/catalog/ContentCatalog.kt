@@ -2,6 +2,7 @@ package dev.partlore.core.designsystem.catalog
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -11,10 +12,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import dev.partlore.core.designsystem.components.PlCategoryTile
+import dev.partlore.core.designsystem.components.PlCompareHeader
+import dev.partlore.core.designsystem.components.PlCompareRow
+import dev.partlore.core.designsystem.components.PlCompareRowItem
 import dev.partlore.core.designsystem.components.PlDangerBanner
 import dev.partlore.core.designsystem.components.PlErrorState
 import dev.partlore.core.designsystem.components.PlGlanceGrid
@@ -25,9 +30,11 @@ import dev.partlore.core.designsystem.components.PlResultRow
 import dev.partlore.core.designsystem.components.PlSearchField
 import dev.partlore.core.designsystem.components.PlSearchInput
 import dev.partlore.core.designsystem.components.PlSectionChips
+import dev.partlore.core.designsystem.components.PlSectionTitle
 import dev.partlore.core.designsystem.components.PlSpecRow
 import dev.partlore.core.designsystem.components.PlSpecTable
 import dev.partlore.core.designsystem.components.PlStatusBadge
+import dev.partlore.core.designsystem.components.plCompareLayout
 import dev.partlore.core.designsystem.components.plMatchStyle
 import dev.partlore.core.designsystem.theme.PartloreTheme
 import dev.partlore.core.model.ContentProblem
@@ -45,6 +52,7 @@ fun ContentCatalog(modifier: Modifier = Modifier) {
     ) {
         ListSamples()
         PartPageSamples()
+        CompareSamples()
         PlErrorState(ContentResult.Failed(ContentProblem.Damaged, "sample"))
     }
 }
@@ -97,6 +105,22 @@ private fun ListSamples(modifier: Modifier = Modifier) {
         Row(horizontalArrangement = Arrangement.spacedBy(spacing.space12)) {
             PlCategoryTile("Modules", "1 part", "module", onClick = {}, modifier = Modifier.weight(1f))
             Spacer(Modifier.weight(1f))
+        }
+    }
+}
+
+/** What Compare shows: part names over rows that differ, match or aren't listed. */
+@Composable
+private fun CompareSamples(modifier: Modifier = Modifier) {
+    val names = listOf("Example DevBoard V1", "Example Classic Board")
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val layout = plCompareLayout(maxWidth, LocalDensity.current.fontScale)
+        Column {
+            PlSectionTitle("Specs")
+            PlCompareHeader(names, layout)
+            PlCompareRowItem(PlCompareRow("Logic level", listOf("3.3 V", "5 V"), differs = true), names, layout)
+            PlCompareRowItem(PlCompareRow("USB connector", listOf(null, "USB-B"), true), names, layout, zebra = true)
+            PlCompareRowItem(PlCompareRow("Input voltage", listOf("5 V (USB)", "5 V (USB)"), false), names, layout)
         }
     }
 }
