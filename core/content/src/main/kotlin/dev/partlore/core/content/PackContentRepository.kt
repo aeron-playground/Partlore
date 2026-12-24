@@ -3,6 +3,7 @@ package dev.partlore.core.content
 import dev.partlore.core.model.CategoryPage
 import dev.partlore.core.model.ContentProblem
 import dev.partlore.core.model.ContentResult
+import dev.partlore.core.model.GlossaryTerm
 import dev.partlore.core.model.LibraryHome
 import dev.partlore.core.model.PartCard
 import dev.partlore.core.model.PartPage
@@ -34,6 +35,8 @@ class PackContentRepository(
     override suspend fun pinout(partId: String): ContentResult<Pinout> = read { it.pinout(partId) }
 
     override suspend fun search(text: String): ContentResult<SearchResults> = read { it.search(text) }
+
+    override suspend fun glossary(): ContentResult<List<GlossaryTerm>> = read { it.glossary() }
 
     override suspend fun cards(ids: List<String>): ContentResult<List<PartCard>> = read { it.cards(ids) }
 

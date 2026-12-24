@@ -3,6 +3,7 @@ package dev.partlore.core.testing
 import dev.partlore.core.content.ContentRepository
 import dev.partlore.core.model.CategoryPage
 import dev.partlore.core.model.ContentResult
+import dev.partlore.core.model.GlossaryTerm
 import dev.partlore.core.model.LibraryHome
 import dev.partlore.core.model.PartCard
 import dev.partlore.core.model.PartPage
@@ -26,6 +27,7 @@ class FakeContentRepository(
         it.id
     },
     var cardsFailure: ContentResult.Failed? = null,
+    var glossary: ContentResult<List<GlossaryTerm>> = ContentResult.Ok(SampleContent.glossary),
 ) : ContentRepository {
     override suspend fun library(): ContentResult<LibraryHome> = library
 
@@ -37,6 +39,8 @@ class FakeContentRepository(
 
     override suspend fun search(text: String): ContentResult<SearchResults> =
         searches[text] ?: ContentResult.Ok(SearchResults())
+
+    override suspend fun glossary(): ContentResult<List<GlossaryTerm>> = glossary
 
     override suspend fun cards(ids: List<String>): ContentResult<List<PartCard>> =
         cardsFailure ?: ContentResult.Ok(ids.distinct().mapNotNull { cardsById[it] })

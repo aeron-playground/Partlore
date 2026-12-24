@@ -7,6 +7,7 @@ import dev.partlore.core.model.CategoryPage
 import dev.partlore.core.model.CategoryTile
 import dev.partlore.core.model.ContentProblem
 import dev.partlore.core.model.ContentResult
+import dev.partlore.core.model.GlossaryTerm
 import dev.partlore.core.model.LibraryHome
 import dev.partlore.core.model.PartCard
 import dev.partlore.core.model.PartPage
@@ -56,6 +57,8 @@ class PackReader private constructor(private val db: SQLiteConnection) : AutoClo
     fun pinout(partId: String): Pinout? = PartQueries(db).pinout(partId, meta("pack_version").orEmpty())
 
     fun search(text: String): SearchResults = SearchQueries(db).search(text)
+
+    fun glossary(): List<GlossaryTerm> = GlossaryQueries(db).all()
 
     /** Cards for [ids] in that order. IDs the pack doesn't have are skipped. */
     fun cards(ids: List<String>): List<PartCard> = CardQueries(db).byIds(ids)

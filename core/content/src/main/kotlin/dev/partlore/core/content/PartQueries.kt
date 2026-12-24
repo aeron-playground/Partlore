@@ -4,10 +4,13 @@ import androidx.sqlite.SQLiteConnection
 import dev.partlore.core.model.FileStatus
 import dev.partlore.core.model.FiveVoltTolerance
 import dev.partlore.core.model.Glance
+import dev.partlore.core.model.GlossaryTerm
+import dev.partlore.core.model.GotchaItem
 import dev.partlore.core.model.PartPage
 import dev.partlore.core.model.PartRef
 import dev.partlore.core.model.Pinout
 import dev.partlore.core.model.SourceItem
+import dev.partlore.core.model.TermLinks
 import dev.partlore.core.model.VerificationLevel
 
 /** Everything for one Part page. */
@@ -20,6 +23,7 @@ internal class PartQueries(private val db: SQLiteConnection) {
             }.firstOrNull() ?: return null
         val statuses = statuses(id)
         val sources = sources(id)
+        val gotchas = db.gotchas(id)
         return PartPage(
             id = id,
             name = head.name,
@@ -39,14 +43,27 @@ internal class PartQueries(private val db: SQLiteConnection) {
             specs = db.specs(id, absolute = false),
             absoluteMax = db.specs(id, absolute = true),
             i2c = db.i2c(id),
-            gotchas = db.gotchas(id),
+            gotchas = gotchas,
             sources = sources,
             partStatus = statuses["part"] ?: FileStatus(VerificationLevel.Draft, emptyList(), null, emptyList(), null),
             pinsStatus = statuses["pins"],
             gotchasStatus = statuses["gotchas"],
             packVersion = packVersion,
             pinout = db.pinout(id, head.name, sources, statuses["pins"], packVersion),
+            terms = linkedTerms(gotchas),
         )
+    }
+
+    // Only the terms this page links to: its definition sheet needs nothing else.
+    private fun linkedTerms(gotchas: List<GotchaItem>): List<GlossaryTerm> {
+        val links = gotchas.flatMap { TermLinks.linkTexts(it.body) }
+        return if (links.isEmpty()) {
+            emptyList()
+        } else {
+            GlossaryQueries(db).all().filter { term ->
+                links.any(term::matches)
+            }
+        }
     }
 
     fun pinout(id: String, packVersion: String): Pinout? {

@@ -7,6 +7,7 @@ import dev.partlore.core.model.Cite
 import dev.partlore.core.model.FileStatus
 import dev.partlore.core.model.FiveVoltTolerance
 import dev.partlore.core.model.Glance
+import dev.partlore.core.model.GlossaryTerm
 import dev.partlore.core.model.GotchaHit
 import dev.partlore.core.model.GotchaItem
 import dev.partlore.core.model.HeaderRun
@@ -100,6 +101,50 @@ object SampleContent {
     // Named arguments say what each made-up number is.
     private val datasheet = Cite(sourceId = "s1", page = 28, section = null, ref = null)
     private val guide = Cite("s2", null, "Power options", null)
+
+    private val glossarySource =
+        SourceItem(
+            "g1",
+            "web-doc",
+            "Example Glossary Guide",
+            "Example Labs",
+            "https://example.com/glossary",
+            null,
+            "2026-10-04",
+            "link-only",
+        )
+
+    private fun term(id: String, name: String, aliases: List<String>, definition: String, section: String) =
+        GlossaryTerm(id, name, aliases, definition, listOf(Cite("g1", null, section, null)), listOf(glossarySource))
+
+    val strappingPin =
+        term(
+            "strapping-pin",
+            "strapping pin",
+            listOf("strapping pins"),
+            "A pin the chip reads at reset to choose how it starts, such as running your program or waiting for new firmware.",
+            "Strapping pins",
+        )
+
+    /** Three made-up terms, A to Z, like the pack gives them. */
+    val glossary: List<GlossaryTerm> =
+        listOf(
+            term(
+                "adc",
+                "ADC",
+                emptyList(),
+                "A converter that measures the voltage on a pin and turns it into a number.",
+                "ADC",
+            ),
+            term(
+                "gpio",
+                "GPIO",
+                listOf("GPIO pins"),
+                "A pin your program can read as an input or drive as an output.",
+                "GPIO",
+            ),
+            strappingPin,
+        )
 
     private val devSources =
         listOf(
@@ -230,7 +275,7 @@ object SampleContent {
                     "boot-pin",
                     Severity.Caution,
                     "Keep IO0 high at reset",
-                    "Low at reset starts download mode.",
+                    "Low at reset starts download mode. IO0 is a [[strapping pin]].",
                     listOf("IO0"),
                     listOf(datasheet),
                 ),
@@ -249,6 +294,7 @@ object SampleContent {
             gotchasStatus = FileStatus(VerificationLevel.Draft, emptyList(), null, emptyList(), null),
             packVersion = "0.1.0",
             pinout = devBoardPinout,
+            terms = listOf(strappingPin),
         )
 
     private fun sampleHeader(id: String, label: String, edge: BoardEdge) = PinHeader(
