@@ -41,6 +41,10 @@ class LibraryScreenshotTest {
     @Config(qualifiers = TABLET)
     fun libraryTabletLight() = shot("library_tablet_light", Light) { Home(ready) }
 
+    @Test fun libraryContinueLight() = shot("library_continue_light", Light) {
+        LibraryHomeScreen(ready, {}, {}, {}, continueParts = listOf(SampleContent.classicCard, SampleContent.devCard))
+    }
+
     @Test fun libraryEmptyLight() = shot("library_empty_light", Light) {
         Home(ContentResult.Ok(SampleContent.emptyLibrary))
     }

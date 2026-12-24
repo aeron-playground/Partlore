@@ -52,7 +52,8 @@ fun LibraryHomeRoute(
     viewModel: LibraryHomeViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    LibraryHomeScreen(state, onOpenCategory, onOpenPart, onOpenSearch, modifier, appVersion)
+    val continueParts by viewModel.continueParts.collectAsStateWithLifecycle()
+    LibraryHomeScreen(state, onOpenCategory, onOpenPart, onOpenSearch, modifier, appVersion, continueParts)
 }
 
 @Composable
@@ -63,6 +64,7 @@ fun LibraryHomeScreen(
     onOpenSearch: () -> Unit,
     modifier: Modifier = Modifier,
     appVersion: String? = null,
+    continueParts: List<PartCard> = emptyList(),
 ) {
     Column(modifier.fillMaxSize().background(PartloreTheme.colors.bg)) {
         PlTopBar(title = stringResource(R.string.library_title), large = true)
@@ -74,7 +76,7 @@ fun LibraryHomeScreen(
                 if (state.value.partCount == 0) {
                     EmptyLibrary()
                 } else {
-                    LibraryBody(state.value, onOpenCategory, onOpenPart, onOpenSearch)
+                    LibraryBody(state.value, continueParts, onOpenCategory, onOpenPart, onOpenSearch)
                 }
 
             is ContentResult.Failed -> PlErrorState(state, appVersion = appVersion)
@@ -90,6 +92,7 @@ fun LibraryHomeScreen(
 @Composable
 private fun LibraryBody(
     home: LibraryHome,
+    continueParts: List<PartCard>,
     onOpenCategory: (String) -> Unit,
     onOpenPart: (String) -> Unit,
     onOpenSearch: () -> Unit,
@@ -107,9 +110,13 @@ private fun LibraryBody(
         ) {
             fullWidth("search") { PlSearchField(searchHint, onClick = onOpenSearch) }
             if (home.isPreview) fullWidth("preview") { PreviewNote() }
+            if (continueParts.isNotEmpty()) {
+                fullWidth("continue-title") { SectionTitle(stringResource(R.string.library_continue)) }
+                fullWidth("continue") { CardRow(continueParts, onOpenPart) }
+            }
             if (home.starterBoards.isNotEmpty()) {
                 fullWidth("starter-title") { SectionTitle(stringResource(R.string.library_starter_boards)) }
-                fullWidth("starter") { StarterBoards(home.starterBoards, onOpenPart) }
+                fullWidth("starter") { CardRow(home.starterBoards, onOpenPart) }
             }
             fullWidth("categories-title") { SectionTitle(stringResource(R.string.library_categories)) }
             items(home.categories, key = { "category:${it.id}" }) { tile ->
@@ -128,7 +135,7 @@ private fun LazyGridScope.fullWidth(key: String, content: @Composable () -> Unit
     item(key = key, span = { GridItemSpan(maxLineSpan) }) { content() }
 
 @Composable
-private fun StarterBoards(boards: List<PartCard>, onOpenPart: (String) -> Unit, modifier: Modifier = Modifier) {
+private fun CardRow(boards: List<PartCard>, onOpenPart: (String) -> Unit, modifier: Modifier = Modifier) {
     val spacing = PartloreTheme.spacing
     // Vertical padding leaves room for the cards' shadows.
     LazyRow(
