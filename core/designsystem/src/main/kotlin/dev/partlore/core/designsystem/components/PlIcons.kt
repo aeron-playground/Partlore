@@ -18,4 +18,8 @@ object PlIcons {
     @DrawableRes val Back: Int = R.drawable.pl_ic_back
 
     @DrawableRes val Close: Int = R.drawable.pl_ic_close
+
+    @DrawableRes val Star: Int = R.drawable.pl_ic_star
+
+    @DrawableRes val StarFilled: Int = R.drawable.pl_ic_star_filled
 }

@@ -21,6 +21,7 @@ import dev.partlore.core.designsystem.components.PlEmptyState
 import dev.partlore.core.designsystem.components.PlIcons
 import dev.partlore.core.designsystem.components.PlPrefillChip
 import dev.partlore.core.designsystem.components.PlResult
+import dev.partlore.core.designsystem.components.PlSaveButton
 import dev.partlore.core.designsystem.components.PlSegmented
 import dev.partlore.core.designsystem.components.PlSwitchRow
 import dev.partlore.core.designsystem.components.PlTextButton
@@ -33,6 +34,10 @@ fun ComponentsCatalog(modifier: Modifier = Modifier) {
     Column(modifier.fillMaxWidth().background(PartloreTheme.colors.bg)) {
         PlTopBar(title = "Library", large = true)
         PlTopBar(title = "Settings", onBack = {})
+        PlTopBar(title = "ESP32 DevKitC", onBack = {}) {
+            PlSaveButton(saved = false, onToggle = {})
+            PlSaveButton(saved = true, onToggle = {})
+        }
         Column(Modifier.padding(spacing.space16), verticalArrangement = Arrangement.spacedBy(spacing.space12)) {
             PlCard(Modifier.fillMaxWidth()) {
                 Text("ESP32 DevKitC", style = PartloreTheme.typography.title, color = PartloreTheme.colors.textPrimary)
@@ -65,6 +70,8 @@ fun ComponentsCatalog(modifier: Modifier = Modifier) {
                         PlIcons.Settings,
                         PlIcons.Back,
                         PlIcons.Close,
+                        PlIcons.Star,
+                        PlIcons.StarFilled,
                     )
                 icons.forEach {
                     Icon(painterResource(it), contentDescription = null, tint = PartloreTheme.colors.textPrimary)
