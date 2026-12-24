@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bench_title">My Bench</string>
+    <string name="bench_open_settings">Settings</string>
+    <string name="bench_saved">Saved</string>
+    <string name="bench_empty">Nothing saved yet. Tap ★ on any part.</string>
+    <string name="bench_recent">Recently opened</string>
+    <string name="bench_recent_empty">Parts you open show up here.</string>
+</resources>

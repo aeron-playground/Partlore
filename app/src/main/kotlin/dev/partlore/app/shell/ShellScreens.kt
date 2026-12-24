@@ -6,6 +6,7 @@ import dev.partlore.app.navigation.DividerKey
 import dev.partlore.app.navigation.LedResistorKey
 import dev.partlore.app.navigation.PartKey
 import dev.partlore.app.navigation.PinoutKey
+import dev.partlore.app.navigation.SettingsKey
 import dev.partlore.app.navigation.Tab
 import dev.partlore.app.navigation.TabsState
 
@@ -30,6 +31,8 @@ class ShellNav(private val tabs: TabsState) {
     fun openLedResistor(partId: String?) = tabs.navigate(LedResistorKey(partId))
 
     fun openDivider() = tabs.navigate(DividerKey)
+
+    fun openSettings() = tabs.navigate(SettingsKey)
 }
 
 /** The pages the shell shows. The app passes the real routes; tests pass stand-ins. */
@@ -39,6 +42,7 @@ class ShellScreens(
     val pinout: @Composable (partId: String, pinId: String?, nav: ShellNav) -> Unit,
     val search: @Composable (nav: ShellNav) -> Unit,
     val settings: @Composable (nav: ShellNav) -> Unit,
+    val bench: @Composable (nav: ShellNav) -> Unit,
     val tools: ToolsScreens,
 )
 

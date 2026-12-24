@@ -3,6 +3,7 @@ package dev.partlore.app
 import dev.partlore.app.shell.LibraryScreens
 import dev.partlore.app.shell.ShellScreens
 import dev.partlore.app.shell.ToolsScreens
+import dev.partlore.feature.bench.BenchHomeRoute
 import dev.partlore.feature.calculators.DividerRoute
 import dev.partlore.feature.calculators.LedResistorRoute
 import dev.partlore.feature.calculators.ToolsHomeRoute
@@ -37,6 +38,7 @@ internal fun appScreens(versionName: String): ShellScreens = ShellScreens(
         SearchRoute(SearchActions(nav::openPart, nav::openPinout, nav::openGotchas), appVersion = versionName)
     },
     settings = { nav -> SettingsRoute(versionName = versionName, onBack = nav::back) },
+    bench = { nav -> BenchHomeRoute(nav::openPart, nav::openSettings, appVersion = versionName) },
     tools =
     ToolsScreens(
         home = { nav -> ToolsHomeRoute(onOpenLedResistor = { nav.openLedResistor(null) }, nav::openDivider) },

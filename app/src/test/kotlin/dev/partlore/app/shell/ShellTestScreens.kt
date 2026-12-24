@@ -6,6 +6,8 @@ import androidx.compose.runtime.Composable
 import dev.partlore.core.designsystem.components.PlButton
 import dev.partlore.core.model.ContentResult
 import dev.partlore.core.testing.SampleContent
+import dev.partlore.feature.bench.BenchHomeScreen
+import dev.partlore.feature.bench.BenchState
 import dev.partlore.feature.library.CategoryScreen
 import dev.partlore.feature.library.CategoryState
 import dev.partlore.feature.library.LibraryHomeScreen
@@ -44,6 +46,9 @@ internal fun fakeScreens(settings: @Composable (ShellNav) -> Unit = { Text("Sett
         }
     },
     settings = settings,
+    bench = { nav ->
+        BenchHomeScreen(ContentResult.Ok(BenchState(emptyList(), emptyList())), nav::openPart, nav::openSettings)
+    },
     tools = ToolsScreens(
         home = { nav ->
             Column {
@@ -91,5 +96,9 @@ internal fun sampleScreens() = ShellScreens(
     pinout = { _, _, nav -> PinoutScreen(ContentResult.NotFound, onBack = nav::back, onAction = {}) },
     search = {},
     settings = {},
+    bench = { nav ->
+        val bench = BenchState(saved = listOf(SampleContent.devCard), recent = listOf(SampleContent.classicCard))
+        BenchHomeScreen(ContentResult.Ok(bench), nav::openPart, nav::openSettings)
+    },
     tools = ToolsScreens(home = {}, ledResistor = { _, _ -> }, divider = {}),
 )
