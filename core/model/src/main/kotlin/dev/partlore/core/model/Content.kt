@@ -160,6 +160,8 @@ data class PartPage(
     val gotchasStatus: FileStatus?,
     val packVersion: String,
     val pinout: Pinout? = null,
+    /** The glossary terms its gotcha bodies link to. */
+    val terms: List<GlossaryTerm> = emptyList(),
 ) {
     val dangerCount: Int get() = gotchas.count { it.severity == Severity.Danger }
 }
