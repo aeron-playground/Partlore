@@ -28,6 +28,7 @@ import dev.partlore.core.model.PartRef
 import dev.partlore.core.model.PinoutLayout
 import dev.partlore.core.model.SourceItem
 import dev.partlore.core.model.SpecRow
+import dev.partlore.core.model.formatSpec
 import dev.partlore.core.model.labelMode
 
 @Composable

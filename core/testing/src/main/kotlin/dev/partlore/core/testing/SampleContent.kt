@@ -209,12 +209,12 @@ object SampleContent {
             ),
             specs =
             listOf(
-                spec("Input voltage", typ = 5.0, condition = "USB or the 5V pin", cite = guide),
-                spec("Supply voltage", min = 3.0, typ = 3.3, max = 3.6),
-                spec("Logic level", number = 3.3),
-                spec("Wi-Fi", unit = null, text = "802.11 b/g/n, 2.4 GHz"),
+                spec("input.voltage", "Input voltage", typ = 5.0, condition = "USB or the 5V pin", cite = guide),
+                spec("supply.voltage", "Supply voltage", min = 3.0, typ = 3.3, max = 3.6),
+                spec("io.logic_level", "Logic level", number = 3.3),
+                spec("radio.wifi", "Wi-Fi", unit = null, text = "802.11 b/g/n, 2.4 GHz"),
             ),
-            absoluteMax = listOf(spec("Supply voltage", min = -0.3, max = 3.6)),
+            absoluteMax = listOf(spec("supply.voltage", "Supply voltage", min = -0.3, max = 3.6)),
             i2c = emptyList(),
             gotchas =
             listOf(
@@ -295,6 +295,28 @@ object SampleContent {
     )
 
     /** A search with one of everything: an exact pin, a part, another pin and a gotcha. */
+    // A second full page, so Compare can show two parts side by side.
+    val classicBoard =
+        devBoard.copy(
+            id = classicCard.id,
+            name = classicCard.name,
+            aliases = emptyList(),
+            summary = "A made-up classic board used in tests.",
+            uses = null,
+            related = listOf(PartRef(devCard.id, devCard.name)),
+            glance = devBoard.glance.copy(logicLevelV = 5.0, fiveVoltTolerant = null, wifi = null, bluetooth = null),
+            specs =
+            listOf(
+                spec("input.voltage", "Input voltage", typ = 5.0, condition = "USB or the barrel jack"),
+                spec("io.logic_level", "Logic level", number = 5.0),
+                spec("usb.connector", "USB connector", unit = null, text = "USB-B"),
+            ),
+            absoluteMax = emptyList(),
+            gotchas = emptyList(),
+            partStatus = devBoard.partStatus.copy(level = classicCard.level),
+            pinout = null,
+        )
+
     val searchResults =
         SearchResults(
             parts =
@@ -311,6 +333,7 @@ object SampleContent {
         )
 
     private fun spec(
+        key: String,
         label: String,
         unit: String? = "V",
         min: Double? = null,
@@ -320,5 +343,5 @@ object SampleContent {
         text: String? = null,
         condition: String? = null,
         cite: Cite = datasheet,
-    ) = SpecRow(label, unit, min, typ, max, number, text, condition, cite)
+    ) = SpecRow(key, label, unit, min, typ, max, number, text, condition, cite)
 }

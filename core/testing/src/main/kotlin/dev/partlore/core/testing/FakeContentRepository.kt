@@ -15,7 +15,10 @@ class FakeContentRepository(
     val categories: MutableMap<String, ContentResult<CategoryPage>> =
         mutableMapOf(SampleContent.boards.id to ContentResult.Ok(SampleContent.boards)),
     val parts: MutableMap<String, ContentResult<PartPage>> =
-        mutableMapOf(SampleContent.devBoard.id to ContentResult.Ok(SampleContent.devBoard)),
+        mutableMapOf(
+            SampleContent.devBoard.id to ContentResult.Ok(SampleContent.devBoard),
+            SampleContent.classicBoard.id to ContentResult.Ok(SampleContent.classicBoard),
+        ),
     val pinouts: MutableMap<String, ContentResult<Pinout>> =
         mutableMapOf(SampleContent.devBoard.id to ContentResult.Ok(SampleContent.devBoardPinout)),
     val searches: MutableMap<String, ContentResult<SearchResults>> = mutableMapOf(),

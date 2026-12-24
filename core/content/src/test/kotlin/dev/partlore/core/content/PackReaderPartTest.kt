@@ -48,6 +48,13 @@ class PackReaderPartTest {
     }
 
     @Test
+    fun specsCarryTheirKey() {
+        val part = page()
+        assertEquals(listOf("supply.voltage", "io.logic_level", "radio.wifi"), part.specs.map { it.key })
+        assertEquals("supply.voltage", part.absoluteMax.single().key)
+    }
+
+    @Test
     fun i2cGlanceAndGotchasComeThrough() {
         val part = page()
         assertEquals(listOf(I2cRow(0x3c, true, "ADDR to GND", Cite("s1", 4, null, null))), part.i2c)

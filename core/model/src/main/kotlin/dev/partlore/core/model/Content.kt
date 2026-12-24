@@ -87,6 +87,7 @@ data class Cite(val sourceId: String, val page: Int?, val section: String?, val 
 
 /** One spec value. Ranges use [min]/[typ]/[max], single numbers [number], words [text]. */
 data class SpecRow(
+    val key: String, // Same key, same meaning on every part: Compare lines rows up by it.
     val label: String,
     val unit: String?,
     val min: Double?,

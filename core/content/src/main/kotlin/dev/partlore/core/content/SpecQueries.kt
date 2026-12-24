@@ -11,12 +11,13 @@ import dev.partlore.core.model.SpecRow
 internal fun Columns.cite(): Cite = Cite(text(), intOrNull(), textOrNull(), textOrNull())
 
 internal fun SQLiteConnection.specs(partId: String, absolute: Boolean): List<SpecRow> = query(
-    "SELECT label, unit, min, typ, max, value_number, value_text, condition, source_id, page, section, ref " +
+    "SELECT key, label, unit, min, typ, max, value_number, value_text, condition, source_id, page, section, ref " +
         "FROM spec WHERE part_id = ? AND is_absolute_max = ${if (absolute) 1 else 0} ORDER BY seq",
     listOf(partId),
 ) {
     // Named arguments are evaluated in the order written, which is the SELECT order.
     SpecRow(
+        key = it.text(),
         label = it.text(),
         unit = it.textOrNull(),
         min = it.doubleOrNull(),
