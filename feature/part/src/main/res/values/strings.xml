@@ -50,9 +50,6 @@
     <string name="part_licence">Licence: %s</string>
     <string name="part_retrieved">Retrieved %s</string>
     <string name="part_source_for">Source: %1$s, %2$s</string>
-    <string name="part_place_page">page %d</string>
-    <string name="part_place_section">section %s</string>
-    <string name="part_place_ref">entry %s</string>
     <string name="part_open_source">Open the source</string>
     <string name="part_status_title">What this status means</string>
     <string name="part_help_draft">Written from the sources, but nobody has checked it against them yet. Check the datasheet before you wire anything.</string>

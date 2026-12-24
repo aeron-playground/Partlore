@@ -21,6 +21,7 @@ import dev.partlore.core.designsystem.components.PlGotchaCard
 import dev.partlore.core.designsystem.components.PlPinoutPreview
 import dev.partlore.core.designsystem.components.PlSpecRow
 import dev.partlore.core.designsystem.components.PlSpecTable
+import dev.partlore.core.designsystem.components.citeChip
 import dev.partlore.core.designsystem.components.rememberBoardPins
 import dev.partlore.core.designsystem.theme.PartloreLayout
 import dev.partlore.core.designsystem.theme.PartloreTheme

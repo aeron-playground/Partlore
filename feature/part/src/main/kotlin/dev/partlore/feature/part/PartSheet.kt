@@ -11,6 +11,7 @@ import androidx.compose.ui.semantics.semantics
 import dev.partlore.core.designsystem.components.PlButton
 import dev.partlore.core.designsystem.components.PlSheet
 import dev.partlore.core.designsystem.components.PlStatusBadge
+import dev.partlore.core.designsystem.components.citePlace
 import dev.partlore.core.designsystem.components.rememberLinkOpener
 import dev.partlore.core.designsystem.theme.PartloreTheme
 import dev.partlore.core.model.Cite
