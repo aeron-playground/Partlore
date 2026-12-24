@@ -22,3 +22,5 @@ import kotlinx.serialization.Serializable
 @Serializable data class LedResistorKey(val partId: String? = null) : NavKey
 
 @Serializable data object DividerKey : NavKey
+
+@Serializable data class CompareKey(val partId: String? = null) : NavKey

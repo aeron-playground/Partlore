@@ -8,6 +8,7 @@ import dev.partlore.feature.bench.BenchHomeRoute
 import dev.partlore.feature.calculators.DividerRoute
 import dev.partlore.feature.calculators.LedResistorRoute
 import dev.partlore.feature.calculators.ToolsHomeRoute
+import dev.partlore.feature.compare.CompareRoute
 import dev.partlore.feature.library.CategoryRoute
 import dev.partlore.feature.library.LibraryHomeRoute
 import dev.partlore.feature.part.PartRoute
@@ -32,6 +33,7 @@ internal fun appScreens(versionName: String): ShellScreens = ShellScreens(
             onOpenPinout = { nav.openPinout(it, null) },
             openGotchas = openGotchas,
             onOpenLedResistor = nav::openLedResistor,
+            onOpenCompare = nav::openCompare,
         )
     },
     pinout = { id, pin, nav -> PinoutRoute(id, nav::back, appVersion = versionName, pinId = pin) },
@@ -45,8 +47,15 @@ internal fun appScreens(versionName: String): ShellScreens = ShellScreens(
     ),
     tools =
     ToolsScreens(
-        home = { nav -> ToolsHomeRoute(onOpenLedResistor = { nav.openLedResistor(null) }, nav::openDivider) },
+        home = { nav ->
+            ToolsHomeRoute(
+                onOpenLedResistor = { nav.openLedResistor(null) },
+                onOpenDivider = nav::openDivider,
+                onOpenCompare = { nav.openCompare(null) },
+            )
+        },
         ledResistor = { partId, nav -> LedResistorRoute(partId, nav::back) },
         divider = { nav -> DividerRoute(nav::back) },
+        compare = { partId, nav -> CompareRoute(partId, onBack = nav::back, onOpenPart = nav::openPart) },
     ),
 )

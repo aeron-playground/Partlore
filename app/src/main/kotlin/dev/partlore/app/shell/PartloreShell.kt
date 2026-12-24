@@ -23,6 +23,7 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import dev.partlore.app.navigation.BenchHomeKey
 import dev.partlore.app.navigation.CategoryKey
+import dev.partlore.app.navigation.CompareKey
 import dev.partlore.app.navigation.DividerKey
 import dev.partlore.app.navigation.LedResistorKey
 import dev.partlore.app.navigation.LibraryHomeKey
@@ -58,6 +59,7 @@ fun PartloreShell(screens: ShellScreens, modifier: Modifier = Modifier, tabs: Ta
             entry<ToolsHomeKey> { screens.tools.home(nav) }
             entry<LedResistorKey> { key -> screens.tools.ledResistor(key.partId, nav) }
             entry<DividerKey> { screens.tools.divider(nav) }
+            entry<CompareKey> { key -> screens.tools.compare(key.partId, nav) }
             entry<BenchHomeKey> { screens.bench.home(nav) }
             entry<SettingsKey> { screens.bench.settings(nav) }
         }

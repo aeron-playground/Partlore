@@ -53,21 +53,23 @@ internal enum class PartSection(@StringRes val chip: Int, @StringRes val title: 
     Sources(R.string.part_section_sources, R.string.part_sources_title),
 }
 
-/** The sections this part has data for. Tools needs a logic level for the LED calculator. */
+/** The sections this part has data for. Tools needs a logic level (LED) or specs (Compare). */
 internal fun PartPage.sections(): List<PartSection> = PartSection.entries.filter { section ->
     when (section) {
-        PartSection.Specs -> specs.isNotEmpty() || absoluteMax.isNotEmpty()
+        PartSection.Specs -> hasSpecs
         PartSection.Pinout -> pinout != null
         PartSection.I2c -> i2c.isNotEmpty()
         PartSection.Gotchas -> gotchas.isNotEmpty()
-        PartSection.Tools -> glance.logicLevelV != null
+        PartSection.Tools -> glance.logicLevelV != null || hasSpecs
         PartSection.Related -> uses != null || related.isNotEmpty() || usedBy.isNotEmpty()
         PartSection.Sources -> true
     }
 }
 
+internal val PartPage.hasSpecs: Boolean get() = specs.isNotEmpty() || absoluteMax.isNotEmpty()
+
 /** Pages this part links out to. */
-internal enum class PartLink { Pinout, LedResistor }
+internal enum class PartLink { Pinout, LedResistor, Compare }
 
 /** What the blocks of the page may ask for. */
 internal class PartActions(
@@ -89,6 +91,7 @@ fun PartRoute(
     onOpenPinout: (String) -> Unit = {},
     openGotchas: Boolean = false,
     onOpenLedResistor: (String) -> Unit = {},
+    onOpenCompare: (String) -> Unit = {},
     viewModel: PartViewModel = koinViewModel(parameters = { parametersOf(id) }),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -104,6 +107,7 @@ fun PartRoute(
         onOpenLedResistor,
         saved,
         viewModel::toggleSaved,
+        onOpenCompare,
     )
 }
 
@@ -119,16 +123,18 @@ fun PartScreen(
     onOpenLedResistor: (String) -> Unit = {},
     saved: Boolean = false,
     onToggleSave: () -> Unit = {},
+    onOpenCompare: (String) -> Unit = {},
 ) {
     Column(modifier.fillMaxSize().background(PartloreTheme.colors.bg)) {
         if (state is ContentResult.Ok) {
             val id = state.value.id
             val open =
-                remember(id, onOpenPinout, onOpenLedResistor) {
+                remember(id, onOpenPinout, onOpenLedResistor, onOpenCompare) {
                     { link: PartLink ->
                         when (link) {
                             PartLink.Pinout -> onOpenPinout(id)
                             PartLink.LedResistor -> onOpenLedResistor(id)
+                            PartLink.Compare -> onOpenCompare(id)
                         }
                     }
                 }
