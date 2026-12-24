@@ -59,6 +59,22 @@ class RankBoardsTest {
     }
 
     @Test
+    fun onlyThreeVoltBoardsFitThreeVoltParts() {
+        val lowVolt = dev.copy(glance = dev.glance.copy(logicLevelV = 1.8))
+        val matches = rank(PickerAnswers(logic = LogicNeed.ThreeVolt), lowVolt, classic)
+        assertEquals(listOf(LogicMismatch(1.8, 3.3)), matches.of(lowVolt).watchOuts)
+        assertEquals(listOf(LogicMismatch(5.0, 3.3)), matches.of(classic).watchOuts)
+    }
+
+    @Test
+    fun bothRadiosAreChecked() {
+        val matches = rank(PickerAnswers(wireless = Wireless.Both))
+        assertEquals(listOf(HasWifi("802.11 b/g/n"), HasBluetooth("5.0")), matches.of(dev).fits)
+        assertEquals(listOf(NoWifi, NoBluetooth), matches.of(classic).watchOuts)
+        assertEquals(2, matches.of(classic).misses)
+    }
+
+    @Test
     fun tooFewPinsIsAMiss() {
         assertEquals(
             listOf(listOf(FewGpio(26)), listOf(FewGpio(26))),

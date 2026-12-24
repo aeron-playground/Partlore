@@ -96,10 +96,16 @@ private fun logic(board: PickerBoard, need: LogicNeed): List<Reason> {
     val volts = logicVolts(board)
     return when {
         need == LogicNeed.NotSure -> emptyList()
+
         volts == null -> listOf(LogicNotListed)
+
         need == LogicNeed.FiveVolt && volts >= FIVE_VOLTS -> listOf(LogicLevel(volts))
+
         need == LogicNeed.FiveVolt -> listOfNotNull(LogicMismatch(volts, FIVE_VOLTS), notTolerant(board))
-        volts <= THREE_VOLTS -> listOf(LogicLevel(volts))
+
+        // Lower is not safer: 3.3 V signals can damage a 1.8 V board.
+        volts == THREE_VOLTS -> listOf(LogicLevel(volts))
+
         else -> listOf(LogicMismatch(volts, THREE_VOLTS))
     }
 }
