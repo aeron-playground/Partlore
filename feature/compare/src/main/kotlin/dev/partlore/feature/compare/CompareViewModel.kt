@@ -45,11 +45,11 @@ class CompareViewModel(firstId: String?, private val content: ContentRepository,
         combine(pages, onlyDifferences) { result, only -> result.toState(only) }
             .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
-    val picks: StateFlow<List<ComparePick>> =
+    val picks: StateFlow<ContentResult<List<ComparePick>>> =
         combine(pickerQuery, bench.recent, ::Pair)
             .mapLatest { (text, recent) -> find(text, recent) }
-            .combine(chosen) { found, ids -> found.filterNot { it.id in ids } }
-            .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+            .combine(chosen) { found, ids -> found.mapOk { picks -> picks.filterNot { it.id in ids } } }
+            .stateIn(viewModelScope, SharingStarted.Eagerly, ContentResult.Ok(emptyList()))
 
     /** Adds [id] unless it is already in or the table is full. */
     fun add(id: String) = chosen.update { if (id in it || it.size >= COMPARE_LIMIT) it else it + id }
@@ -80,23 +80,27 @@ class CompareViewModel(firstId: String?, private val content: ContentRepository,
     }
 
     // Blank text shows the parts opened lately, so the usual next pick is one tap away.
-    private suspend fun find(text: String, recent: List<String>): List<ComparePick> = if (text.isBlank()) {
-        (content.cards(recent) as? ContentResult.Ok)?.value.orEmpty().map { ComparePick(it.id, it.name, it.level) }
-    } else {
-        (content.search(text) as? ContentResult.Ok)?.value?.parts.orEmpty().map {
-            ComparePick(it.id, it.name, it.level)
+    private suspend fun find(text: String, recent: List<String>): ContentResult<List<ComparePick>> =
+        if (text.isBlank()) {
+            content.cards(recent).mapOk { cards -> cards.map { ComparePick(it.id, it.name, it.level) } }
+        } else {
+            content.search(text).mapOk { found -> found.parts.map { ComparePick(it.id, it.name, it.level) } }
         }
-    }
 }
 
-private fun ContentResult<List<PartPage>>.toState(onlyDifferences: Boolean): ContentResult<CompareState> = when (this) {
-    is ContentResult.Ok -> ContentResult.Ok(compareState(value, onlyDifferences))
-    is ContentResult.Failed -> ContentResult.Failed(problem, detail)
-    ContentResult.NotFound -> ContentResult.NotFound
-}
+private fun ContentResult<List<PartPage>>.toState(onlyDifferences: Boolean): ContentResult<CompareState> =
+    mapOk { compareState(it, onlyDifferences) }
 
 private fun compareState(pages: List<PartPage>, onlyDifferences: Boolean): CompareState {
-    fun rows(pick: (PartPage) -> List<SpecRow>) = compareRows(pages.map(pick)).filter { !onlyDifferences || it.differs }
+    // One part never differs from itself, so the filter waits for a second part.
+    val only = onlyDifferences && pages.size > 1
+    fun rows(pick: (PartPage) -> List<SpecRow>) = compareRows(pages.map(pick)).filter { !only || it.differs }
     val columns = pages.map { CompareColumn(it.id, it.name, it.partStatus.level) }
-    return CompareState(columns, rows(PartPage::specs), rows(PartPage::absoluteMax), onlyDifferences)
+    return CompareState(columns, rows(PartPage::specs), rows(PartPage::absoluteMax), only)
+}
+
+private inline fun <T, R> ContentResult<T>.mapOk(transform: (T) -> R): ContentResult<R> = when (this) {
+    is ContentResult.Ok -> ContentResult.Ok(transform(value))
+    is ContentResult.Failed -> ContentResult.Failed(problem, detail)
+    ContentResult.NotFound -> ContentResult.NotFound
 }

@@ -50,7 +50,8 @@ class CompareScreenshotTest {
     @Test fun compareEmptyLight() = shot("compare_empty_light", Light) { Compare(empty) }
 
     @Composable
-    private fun Compare(state: CompareState) = CompareScreen(ContentResult.Ok(state), emptyList(), CompareActions())
+    private fun Compare(state: CompareState) =
+        CompareScreen(ContentResult.Ok(state), ContentResult.Ok(emptyList()), CompareActions())
 
     private fun shot(name: String, mode: PartloreThemeMode, fontScale: Float = 1f, content: @Composable () -> Unit) =
         captureRoboImage("src/test/screenshots/$name.png") {

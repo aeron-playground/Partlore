@@ -8,6 +8,7 @@
     <string name="compare_only_differences">Show only differences</string>
     <string name="compare_specs">Specs</string>
     <string name="compare_absolute_max">Absolute maximum ratings</string>
+    <string name="compare_absolute_max_note">Going past these values can damage the part.</string>
     <string name="compare_no_differences">These parts match on every listed spec.</string>
     <string name="compare_search_hint">Search parts</string>
     <string name="compare_recent">Recently opened</string>

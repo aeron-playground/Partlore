@@ -79,7 +79,7 @@ fun CompareRoute(
 @Composable
 fun CompareScreen(
     state: ContentResult<CompareState>?,
-    picks: List<ComparePick>,
+    picks: ContentResult<List<ComparePick>>,
     actions: CompareActions,
     modifier: Modifier = Modifier,
 ) {
@@ -146,7 +146,7 @@ private fun CompareBody(
             }
             stickyHeader(key = "names") { PlCompareHeader(names, layout) }
             section("specs", R.string.compare_specs, compare.specs, names, layout)
-            section("max", R.string.compare_absolute_max, compare.absoluteMax, names, layout)
+            section("max", R.string.compare_absolute_max, compare.absoluteMax, names, layout, danger = true)
             if (compare.onlyDifferences && compare.specs.isEmpty() && compare.absoluteMax.isEmpty()) {
                 item(key = "same") {
                     Note(
@@ -165,13 +165,23 @@ private fun LazyListScope.section(
     rows: List<CompareRow>,
     names: List<String>,
     layout: PlCompareLayout,
+    danger: Boolean = false,
 ) {
     if (rows.isEmpty()) return
     item(key = "$key-title") {
-        PlSectionTitle(stringResource(title), Modifier.padding(horizontal = PartloreTheme.spacing.space16))
+        PlSectionTitle(stringResource(title), Modifier.padding(horizontal = PartloreTheme.spacing.space16), danger)
+    }
+    if (danger) {
+        item(key = "$key-note") {
+            Note(
+                stringResource(R.string.compare_absolute_max_note),
+                Modifier.padding(horizontal = PartloreTheme.spacing.space16),
+            )
+        }
     }
     itemsIndexed(rows, key = { _, row -> "$key-${row.key}" }) { index, row ->
-        PlCompareRowItem(PlCompareRow(row.label, row.values, row.differs), names, layout, zebra = index % 2 == 1)
+        val item = PlCompareRow(row.label, row.values, row.differs)
+        PlCompareRowItem(item, names, layout, zebra = index % 2 == 1, absoluteMax = danger)
     }
 }
 

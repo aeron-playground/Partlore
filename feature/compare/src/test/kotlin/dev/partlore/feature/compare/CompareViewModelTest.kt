@@ -9,6 +9,7 @@ import dev.partlore.core.testing.FakeContentRepository
 import dev.partlore.core.testing.MainDispatcherRule
 import dev.partlore.core.testing.SampleContent
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -98,9 +99,28 @@ class CompareViewModelTest {
     }
 
     @Test
+    fun onePartLeftShowsEveryRow() {
+        val vm = vm()
+        vm.add(classic.id)
+        vm.showOnlyDifferences(true)
+        vm.remove(classic.id)
+        assertEquals(dev.specs.map { it.key }.distinct().size, vm.ok().specs.size)
+        assertFalse(vm.ok().onlyDifferences)
+    }
+
+    @Test
+    fun aPickerFailureIsShown() {
+        val failed = ContentResult.Failed(ContentProblem.Damaged, "bad pack")
+        assertEquals(failed, vm(first = null, content = FakeContentRepository(cardsFailure = failed)).picks.value)
+    }
+
+    @Test
     fun blankPickerShowsRecentPartsNotChosen() {
         val vm = vm(bench = FakeBenchRepository(recent = listOf(dev.id, classic.id)))
-        assertEquals(listOf(ComparePick(classic.id, classic.name, SampleContent.classicCard.level)), vm.picks.value)
+        assertEquals(
+            ContentResult.Ok(listOf(ComparePick(classic.id, classic.name, SampleContent.classicCard.level))),
+            vm.picks.value,
+        )
     }
 
     @Test
@@ -113,6 +133,9 @@ class CompareViewModelTest {
         }
         val vm = vm(content = content)
         vm.onPickerQuery("classic")
-        assertEquals(listOf(ComparePick(classic.id, classic.name, SampleContent.classicCard.level)), vm.picks.value)
+        assertEquals(
+            ContentResult.Ok(listOf(ComparePick(classic.id, classic.name, SampleContent.classicCard.level))),
+            vm.picks.value,
+        )
     }
 }

@@ -1,11 +1,14 @@
 package dev.partlore.feature.compare
 
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import dev.partlore.core.designsystem.theme.PartloreTheme
 import dev.partlore.core.model.ContentProblem
 import dev.partlore.core.model.ContentResult
@@ -35,7 +38,7 @@ class CompareScreenTest {
 
     private fun show(
         state: ContentResult<CompareState>?,
-        picks: List<ComparePick> = emptyList(),
+        picks: ContentResult<List<ComparePick>> = ContentResult.Ok(emptyList()),
         actions: CompareActions = CompareActions(),
     ) = compose.setContent { PartloreTheme { CompareScreen(state, picks, actions) } }
 
@@ -66,7 +69,7 @@ class CompareScreenTest {
     fun pickingAPartAddsIt() {
         var added: String? = null
         val pick = ComparePick(classic.id, classic.name, VerificationLevel.Checked)
-        show(chosen(devColumn), listOf(pick), CompareActions(onAdd = { added = it }))
+        show(chosen(devColumn), ContentResult.Ok(listOf(pick)), CompareActions(onAdd = { added = it }))
         compose.onNodeWithText("Add a part").performClick()
         compose.onNode(hasText(classic.name) and hasClickAction()).performClick()
         assertEquals(classic.id, added)
@@ -85,6 +88,22 @@ class CompareScreenTest {
         show(ContentResult.Failed(ContentProblem.Damaged, "bad pack"))
         compose.onNodeWithText("Copy details").assertExists()
         compose.onNodeWithText("Add a part").assertDoesNotExist()
+    }
+
+    @Test
+    fun aPickerFailureShowsTheErrorState() {
+        show(chosen(), ContentResult.Failed(ContentProblem.Damaged, "bad pack"))
+        compose.onNodeWithText("Add a part").performClick()
+        compose.onNodeWithText("Copy details").assertExists()
+    }
+
+    @Test
+    fun absoluteMaxRowsCarryTheWarning() {
+        val max = CompareRow("supply.voltage", "Supply voltage", listOf("3.6 V", null), differs = true)
+        show(ContentResult.Ok(CompareState(listOf(devColumn, classicColumn), emptyList(), listOf(max), false)))
+        val list = compose.onNode(hasScrollToNodeAction())
+        list.performScrollToNode(hasText("Going past these values can damage the part."))
+        list.performScrollToNode(hasContentDescription("Supply voltage, absolute maximum. Differs.", substring = true))
     }
 
     @Test
