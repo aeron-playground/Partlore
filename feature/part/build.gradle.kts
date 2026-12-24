@@ -8,4 +8,5 @@ android {
 
 dependencies {
     implementation(project(":core:content"))
+    implementation(project(":core:userdata"))
 }

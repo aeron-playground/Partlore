@@ -19,6 +19,9 @@ class FakeBenchRepository(saved: List<String> = emptyList(), recent: List<String
         }
     }
 
+    override suspend fun toggleSaved(partId: String) =
+        saved.update { ids -> if (partId in ids) ids - partId else listOf(partId) + ids }
+
     override suspend fun markOpened(partId: String) =
         recent.update { ids -> (listOf(partId) + (ids - partId)).take(RECENT_LIMIT) }
 }

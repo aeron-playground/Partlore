@@ -15,5 +15,8 @@ interface BenchRepository {
 
     suspend fun setSaved(partId: String, saved: Boolean)
 
+    /** Saves the part if it isn't saved, else unsaves it. Each call flips once, in call order. */
+    suspend fun toggleSaved(partId: String)
+
     suspend fun markOpened(partId: String)
 }

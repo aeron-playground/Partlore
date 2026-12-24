@@ -30,6 +30,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.partlore.core.designsystem.components.PlEmptyState
 import dev.partlore.core.designsystem.components.PlErrorState
+import dev.partlore.core.designsystem.components.PlSaveButton
 import dev.partlore.core.designsystem.components.PlSectionChips
 import dev.partlore.core.designsystem.components.PlTopBar
 import dev.partlore.core.designsystem.theme.PartloreSprings
@@ -91,7 +92,19 @@ fun PartRoute(
     viewModel: PartViewModel = koinViewModel(parameters = { parametersOf(id) }),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    PartScreen(state, onBack, onOpenPart, modifier, appVersion, onOpenPinout, openGotchas, onOpenLedResistor)
+    val saved by viewModel.saved.collectAsStateWithLifecycle()
+    PartScreen(
+        state,
+        onBack,
+        onOpenPart,
+        modifier,
+        appVersion,
+        onOpenPinout,
+        openGotchas,
+        onOpenLedResistor,
+        saved,
+        viewModel::toggleSaved,
+    )
 }
 
 @Composable
@@ -104,6 +117,8 @@ fun PartScreen(
     onOpenPinout: (String) -> Unit = {},
     openGotchas: Boolean = false,
     onOpenLedResistor: (String) -> Unit = {},
+    saved: Boolean = false,
+    onToggleSave: () -> Unit = {},
 ) {
     Column(modifier.fillMaxSize().background(PartloreTheme.colors.bg)) {
         if (state is ContentResult.Ok) {
@@ -117,7 +132,7 @@ fun PartScreen(
                         }
                     }
                 }
-            PartContent(state.value, onBack, onOpenPart, open, openGotchas)
+            PartContent(state.value, PartChrome(onBack, saved, onToggleSave), onOpenPart, open, openGotchas)
         } else {
             PlTopBar(title = "", onBack = onBack)
             when (state) {
@@ -132,7 +147,7 @@ fun PartScreen(
 @Composable
 private fun PartContent(
     page: PartPage,
-    onBack: () -> Unit,
+    chrome: PartChrome,
     onOpenPart: (String) -> Unit,
     onOpen: (PartLink) -> Unit,
     openGotchas: Boolean,
@@ -148,7 +163,9 @@ private fun PartContent(
     var sheet by remember { mutableStateOf<PartSheet?>(null) }
     val actions = rememberPartActions(list, sections, onOpenPart, onOpen, onSheet = { sheet = it })
     Column(modifier) {
-        PlTopBar(title = if (scrolled) page.name else "", onBack = onBack)
+        PlTopBar(title = if (scrolled) page.name else "", onBack = chrome.onBack) {
+            PlSaveButton(saved = chrome.saved, onToggle = chrome.onToggleSave)
+        }
         SectionChipsBar(scrolled, sections, current, onSelect = actions.goTo)
         LazyColumn(
             state = list,
@@ -215,3 +232,6 @@ private fun SectionChipsBar(
         PlSectionChips(sections.map { stringResource(it.chip) }, current, onSelect = { onSelect(sections[it]) })
     }
 }
+
+/** What the part page's top bar needs. */
+private class PartChrome(val onBack: () -> Unit, val saved: Boolean, val onToggleSave: () -> Unit)

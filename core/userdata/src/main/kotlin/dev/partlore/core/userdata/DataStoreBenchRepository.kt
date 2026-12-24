@@ -30,6 +30,13 @@ class DataStoreBenchRepository(private val store: DataStore<Preferences>) : Benc
         }
     }
 
+    override suspend fun toggleSaved(partId: String) {
+        store.edit {
+            val ids = it.ids(SAVED)
+            it[SAVED] = (if (partId in ids) ids - partId else listOf(partId) + ids).joined()
+        }
+    }
+
     override suspend fun markOpened(partId: String) {
         store.edit { it[RECENT] = (listOf(partId) + (it.ids(RECENT) - partId)).take(RECENT_LIMIT).joined() }
     }

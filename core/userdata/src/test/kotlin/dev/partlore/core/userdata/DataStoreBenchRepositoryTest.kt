@@ -61,6 +61,15 @@ class DataStoreBenchRepositoryTest {
     }
 
     @Test
+    fun eachToggleFlipsOnce() = runTest(UnconfinedTestDispatcher()) {
+        val repo = DataStoreBenchRepository(newStore(backgroundScope))
+        repeat(3) { repo.toggleSaved("a/one") }
+        assertEquals(listOf("a/one"), repo.saved.first())
+        repo.toggleSaved("a/one")
+        assertEquals(emptyList<String>(), repo.saved.first())
+    }
+
+    @Test
     fun openingAPartAgainMovesItToTheFront() = runTest(UnconfinedTestDispatcher()) {
         val repo = DataStoreBenchRepository(newStore(backgroundScope))
         repo.markOpened("a/one")
