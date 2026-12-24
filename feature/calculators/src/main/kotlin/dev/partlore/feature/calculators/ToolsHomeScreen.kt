@@ -24,6 +24,7 @@ fun ToolsHomeRoute(
     onOpenLedResistor: () -> Unit,
     onOpenDivider: () -> Unit,
     onOpenCompare: () -> Unit,
+    onOpenPicker: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier.fillMaxSize().background(PartloreTheme.colors.bg)) {
@@ -31,6 +32,7 @@ fun ToolsHomeRoute(
         Column(Modifier.verticalScroll(rememberScrollState())) {
             SectionTitle(R.string.calc_tools_parts)
             ToolRow(R.string.calc_compare_title, R.string.calc_tools_compare_detail, onOpenCompare)
+            ToolRow(R.string.calc_picker_title, R.string.calc_tools_picker_detail, onOpenPicker)
             SectionTitle(R.string.calc_tools_calculators)
             ToolRow(R.string.calc_led_title, R.string.calc_tools_led_detail, onOpenLedResistor)
             ToolRow(R.string.calc_divider_title, R.string.calc_tools_divider_detail, onOpenDivider)

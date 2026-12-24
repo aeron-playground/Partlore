@@ -65,7 +65,8 @@ class CalculatorsScreenshotTest {
     fun toolsHomeTablet() = shot("tools_home_tablet", Light) { Tools() }
 
     @Composable
-    private fun Tools() = ToolsHomeRoute(onOpenLedResistor = {}, onOpenDivider = {}, onOpenCompare = {})
+    private fun Tools() = ToolsHomeRoute(onOpenLedResistor = {
+    }, onOpenDivider = {}, onOpenCompare = {}, onOpenPicker = {})
 
     @Composable
     private fun Divider(state: DividerState) = DividerScreen(state, DividerActions({}, {}, {}, {}, {}), onBack = {})

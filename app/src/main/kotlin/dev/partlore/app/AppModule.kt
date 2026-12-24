@@ -10,6 +10,7 @@ import dev.partlore.feature.compare.compareModule
 import dev.partlore.feature.library.libraryModule
 import dev.partlore.feature.onboarding.onboardingModule
 import dev.partlore.feature.part.partModule
+import dev.partlore.feature.picker.pickerModule
 import dev.partlore.feature.pinout.pinoutModule
 import dev.partlore.feature.search.searchModule
 import dev.partlore.feature.settings.settingsModule
@@ -46,5 +47,6 @@ val appModules =
         searchModule,
         calculatorsModule,
         compareModule,
+        pickerModule,
         appModule,
     )

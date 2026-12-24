@@ -5,6 +5,7 @@ import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import dev.partlore.core.designsystem.theme.PartloreTheme
 import dev.partlore.core.testing.registerComponentActivity
 import org.junit.Assert.assertEquals
@@ -30,21 +31,35 @@ class ToolsHomeScreenTest {
                     onOpenLedResistor = { opened += "led" },
                     onOpenDivider = { opened += "divider" },
                     onOpenCompare = {},
+                    onOpenPicker = {},
                 )
             }
         }
         compose.onNodeWithText("Calculators").assert(isHeading())
-        compose.onNodeWithText("LED resistor").performClick()
-        compose.onNodeWithText("Voltage divider").performClick()
+        // The Parts rows push the calculators below a small screen: scroll before each tap.
+        compose.onNodeWithText("LED resistor").performScrollTo().performClick()
+        compose.onNodeWithText("Voltage divider").performScrollTo().performClick()
         assertEquals(listOf("led", "divider"), opened)
     }
 
     @Test
     fun compareRowOpensCompare() {
         var opened = false
-        compose.setContent { PartloreTheme { ToolsHomeRoute({}, {}, onOpenCompare = { opened = true }) } }
+        compose.setContent {
+            PartloreTheme { ToolsHomeRoute({}, {}, onOpenCompare = { opened = true }, onOpenPicker = {}) }
+        }
         compose.onNodeWithText("Parts").assert(isHeading())
         compose.onNodeWithText("Compare parts").performClick()
+        assertTrue(opened)
+    }
+
+    @Test
+    fun pickerRowOpensThePicker() {
+        var opened = false
+        compose.setContent {
+            PartloreTheme { ToolsHomeRoute({}, {}, onOpenCompare = {}, onOpenPicker = { opened = true }) }
+        }
+        compose.onNodeWithText("Pick a board").performClick()
         assertTrue(opened)
     }
 }

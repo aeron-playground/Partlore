@@ -1,9 +1,9 @@
 package dev.partlore.app.shell
 
 import androidx.compose.runtime.Composable
+import androidx.navigation3.runtime.NavKey
 import dev.partlore.app.navigation.CategoryKey
 import dev.partlore.app.navigation.CompareKey
-import dev.partlore.app.navigation.DividerKey
 import dev.partlore.app.navigation.LedResistorKey
 import dev.partlore.app.navigation.PartKey
 import dev.partlore.app.navigation.PinoutKey
@@ -33,7 +33,8 @@ class ShellNav(private val tabs: TabsState) {
     /** Opens the LED calculator, with the supply from [partId] when given. */
     fun openLedResistor(partId: String?) = tabs.navigate(LedResistorKey(partId))
 
-    fun openDivider() = tabs.navigate(DividerKey)
+    /** Opens a Tools page that takes no arguments, like the divider or the picker. */
+    fun openTool(key: NavKey) = tabs.navigate(key)
 
     /** Opens Compare, with [partId] already in when given. */
     fun openCompare(partId: String?) = tabs.navigate(CompareKey(partId))
@@ -63,6 +64,7 @@ class ToolsScreens(
     val ledResistor: @Composable (partId: String?, nav: ShellNav) -> Unit,
     val divider: @Composable (nav: ShellNav) -> Unit,
     val compare: @Composable (partId: String?, nav: ShellNav) -> Unit,
+    val picker: @Composable (nav: ShellNav) -> Unit,
 )
 
 /** The Bench tab's pages. Settings opens from the Bench tab. */

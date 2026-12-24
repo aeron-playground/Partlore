@@ -14,6 +14,7 @@ import dev.partlore.feature.library.CategoryViewModel
 import dev.partlore.feature.library.LibraryHomeViewModel
 import dev.partlore.feature.onboarding.OnboardingViewModel
 import dev.partlore.feature.part.PartViewModel
+import dev.partlore.feature.picker.PickerViewModel
 import dev.partlore.feature.pinout.PinoutViewModel
 import dev.partlore.feature.search.SearchViewModel
 import dev.partlore.feature.settings.SettingsViewModel
@@ -68,6 +69,7 @@ class KoinGraphTest {
         assertNotNull(koin.get<BenchViewModel>())
         assertNotNull(koin.get<CompareViewModel> { parametersOf(null) })
         assertNotNull(koin.get<CompareViewModel> { parametersOf("example/devboard-v1") })
+        assertNotNull(koin.get<PickerViewModel>())
     }
 
     @Test
