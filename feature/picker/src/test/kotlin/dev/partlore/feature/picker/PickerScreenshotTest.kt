@@ -57,6 +57,10 @@ class PickerScreenshotTest {
     @Config(qualifiers = PHONE_TALL)
     fun resultsLightFont200() = shot("picker_results_light_font200", Light, fontScale = 2f) { Picker(results) }
 
+    @Test
+    @Config(qualifiers = TABLET)
+    fun resultsTabletLight() = shot("picker_results_tablet_light", Light) { Picker(results) }
+
     private fun board(card: PartCard, page: PartPage) = PickerBoard(card, page.glance, page.dangerCount)
 
     @Composable
