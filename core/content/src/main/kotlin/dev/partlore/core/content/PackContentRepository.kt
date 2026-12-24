@@ -69,7 +69,7 @@ class PackContentRepository(
     private fun openReader(force: Boolean): ContentResult<PackReader> {
         reader?.let { return ContentResult.Ok(it) }
         val result =
-            when (val installed = installSafely(force)) {
+            when (val installed = installSafely(install, force)) {
                 is InstallResult.Ready -> PackReader.open(installed.file)
                 is InstallResult.KeptPrevious -> PackReader.open(installed.file)
                 is InstallResult.Failed -> ContentResult.Failed(installed.problem, installed.detail)
@@ -77,15 +77,15 @@ class PackContentRepository(
         if (result is ContentResult.Ok) reader = result.value
         return result
     }
-
-    // Copying can fail on a full disk or a storage error; that shows the error screen, never a crash.
-    private fun installSafely(force: Boolean): InstallResult = try {
-        install(force)
-    } catch (e: IOException) {
-        InstallResult.Failed(ContentProblem.Damaged, "The content pack can't be installed: ${e.message}")
-    } catch (e: SecurityException) {
-        InstallResult.Failed(ContentProblem.Damaged, "The content pack can't be installed: ${e.message}")
-    }
 }
 
 private fun ContentResult<*>.isDamaged() = this is ContentResult.Failed && problem == ContentProblem.Damaged
+
+// Copying can fail on a full disk or a storage error. That shows the error screen, never a crash.
+private fun installSafely(install: (force: Boolean) -> InstallResult, force: Boolean): InstallResult = try {
+    install(force)
+} catch (e: IOException) {
+    InstallResult.Failed(ContentProblem.Damaged, "The content pack can't be installed: ${e.message}")
+} catch (e: SecurityException) {
+    InstallResult.Failed(ContentProblem.Damaged, "The content pack can't be installed: ${e.message}")
+}

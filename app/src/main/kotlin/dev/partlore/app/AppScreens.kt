@@ -1,5 +1,6 @@
 package dev.partlore.app
 
+import dev.partlore.app.shell.BenchScreens
 import dev.partlore.app.shell.LibraryScreens
 import dev.partlore.app.shell.ShellScreens
 import dev.partlore.app.shell.ToolsScreens
@@ -37,8 +38,11 @@ internal fun appScreens(versionName: String): ShellScreens = ShellScreens(
     search = { nav ->
         SearchRoute(SearchActions(nav::openPart, nav::openPinout, nav::openGotchas), appVersion = versionName)
     },
-    settings = { nav -> SettingsRoute(versionName = versionName, onBack = nav::back) },
-    bench = { nav -> BenchHomeRoute(nav::openPart, nav::openSettings, appVersion = versionName) },
+    bench =
+    BenchScreens(
+        home = { nav -> BenchHomeRoute(nav::openPart, nav::openSettings, appVersion = versionName) },
+        settings = { nav -> SettingsRoute(versionName = versionName, onBack = nav::back) },
+    ),
     tools =
     ToolsScreens(
         home = { nav -> ToolsHomeRoute(onOpenLedResistor = { nav.openLedResistor(null) }, nav::openDivider) },

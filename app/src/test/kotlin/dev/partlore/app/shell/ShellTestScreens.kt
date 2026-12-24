@@ -45,10 +45,12 @@ internal fun fakeScreens(settings: @Composable (ShellNav) -> Unit = { Text("Sett
             PlButton("Open a found gotcha", onClick = { nav.openGotchas("example/devboard-v1") })
         }
     },
-    settings = settings,
-    bench = { nav ->
-        BenchHomeScreen(ContentResult.Ok(BenchState(emptyList(), emptyList())), nav::openPart, nav::openSettings)
-    },
+    bench = BenchScreens(
+        home = { nav ->
+            BenchHomeScreen(ContentResult.Ok(BenchState(emptyList(), emptyList())), nav::openPart, nav::openSettings)
+        },
+        settings = settings,
+    ),
     tools = ToolsScreens(
         home = { nav ->
             Column {
@@ -95,10 +97,12 @@ internal fun sampleScreens() = ShellScreens(
     },
     pinout = { _, _, nav -> PinoutScreen(ContentResult.NotFound, onBack = nav::back, onAction = {}) },
     search = {},
-    settings = {},
-    bench = { nav ->
-        val bench = BenchState(saved = listOf(SampleContent.devCard), recent = listOf(SampleContent.classicCard))
-        BenchHomeScreen(ContentResult.Ok(bench), nav::openPart, nav::openSettings)
-    },
+    bench = BenchScreens(
+        home = { nav ->
+            val bench = BenchState(saved = listOf(SampleContent.devCard), recent = listOf(SampleContent.classicCard))
+            BenchHomeScreen(ContentResult.Ok(bench), nav::openPart, nav::openSettings)
+        },
+        settings = {},
+    ),
     tools = ToolsScreens(home = {}, ledResistor = { _, _ -> }, divider = {}),
 )

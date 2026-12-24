@@ -22,10 +22,12 @@ class BenchViewModel(bench: BenchRepository, private val content: ContentReposit
 
     private suspend fun read(saved: List<String>, recent: List<String>): ContentResult<BenchState> {
         val savedCards = content.cards(saved)
-        if (savedCards is ContentResult.Failed) return savedCards
         val recentCards = content.cards(recent)
-        if (recentCards is ContentResult.Failed) return recentCards
-        return ContentResult.Ok(BenchState(savedCards.orEmpty(), recentCards.orEmpty()))
+        return when {
+            savedCards is ContentResult.Failed -> savedCards
+            recentCards is ContentResult.Failed -> recentCards
+            else -> ContentResult.Ok(BenchState(savedCards.orEmpty(), recentCards.orEmpty()))
+        }
     }
 
     private fun ContentResult<List<PartCard>>.orEmpty(): List<PartCard> = (this as? ContentResult.Ok)?.value.orEmpty()

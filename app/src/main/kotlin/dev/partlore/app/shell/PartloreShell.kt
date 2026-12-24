@@ -58,8 +58,8 @@ fun PartloreShell(screens: ShellScreens, modifier: Modifier = Modifier, tabs: Ta
             entry<ToolsHomeKey> { screens.tools.home(nav) }
             entry<LedResistorKey> { key -> screens.tools.ledResistor(key.partId, nav) }
             entry<DividerKey> { screens.tools.divider(nav) }
-            entry<BenchHomeKey> { screens.bench(nav) }
-            entry<SettingsKey> { screens.settings(nav) }
+            entry<BenchHomeKey> { screens.bench.home(nav) }
+            entry<SettingsKey> { screens.bench.settings(nav) }
         }
     // Each tab's pages get their own decorators, so a hidden tab keeps its saved state and ViewModels.
     val entriesByTab: Map<Tab, List<NavEntry<NavKey>>> =

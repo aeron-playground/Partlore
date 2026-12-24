@@ -41,8 +41,7 @@ class ShellScreens(
     val part: @Composable (id: String, openGotchas: Boolean, nav: ShellNav) -> Unit,
     val pinout: @Composable (partId: String, pinId: String?, nav: ShellNav) -> Unit,
     val search: @Composable (nav: ShellNav) -> Unit,
-    val settings: @Composable (nav: ShellNav) -> Unit,
-    val bench: @Composable (nav: ShellNav) -> Unit,
+    val bench: BenchScreens,
     val tools: ToolsScreens,
 )
 
@@ -58,3 +57,6 @@ class ToolsScreens(
     val ledResistor: @Composable (partId: String?, nav: ShellNav) -> Unit,
     val divider: @Composable (nav: ShellNav) -> Unit,
 )
+
+/** The Bench tab's pages. Settings opens from the Bench tab. */
+class BenchScreens(val home: @Composable (nav: ShellNav) -> Unit, val settings: @Composable (nav: ShellNav) -> Unit)
