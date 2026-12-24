@@ -30,6 +30,7 @@ internal fun fakeScreens(settings: @Composable (ShellNav) -> Unit = { Text("Sett
             Text("Part $id" + if (openGotchas) " at its gotchas" else "")
             PlButton("Go back", onClick = nav::back)
             PlButton("Open pinout", onClick = { nav.openPinout(id, null) })
+            PlButton("Compare this part", onClick = { nav.openCompare(id) })
         }
     },
     pinout = { id, pin, nav ->
@@ -51,27 +52,7 @@ internal fun fakeScreens(settings: @Composable (ShellNav) -> Unit = { Text("Sett
         },
         settings = settings,
     ),
-    tools = ToolsScreens(
-        home = { nav ->
-            Column {
-                Text("Tools page")
-                PlButton("Open LED resistor", onClick = { nav.openLedResistor(null) })
-                PlButton("Open divider", onClick = nav::openDivider)
-            }
-        },
-        ledResistor = { partId, nav ->
-            Column {
-                Text("LED resistor" + partId?.let { " for $it" }.orEmpty())
-                PlButton("Close calculator", onClick = nav::back)
-            }
-        },
-        divider = { nav ->
-            Column {
-                Text("Divider page")
-                PlButton("Close calculator", onClick = nav::back)
-            }
-        },
-    ),
+    tools = fakeTools(),
 )
 
 /** The real screens with sample content, for screenshots. */
@@ -104,5 +85,35 @@ internal fun sampleScreens() = ShellScreens(
         },
         settings = {},
     ),
-    tools = ToolsScreens(home = {}, ledResistor = { _, _ -> }, divider = {}),
+    tools = ToolsScreens(home = {}, ledResistor = { _, _ -> }, divider = {}, compare = { _, _ -> }),
+)
+
+private fun fakeTools() = ToolsScreens(
+    home = { nav ->
+        Column {
+            Text("Tools page")
+            PlButton("Open LED resistor", onClick = { nav.openLedResistor(null) })
+            PlButton("Open divider", onClick = nav::openDivider)
+            PlButton("Open compare", onClick = { nav.openCompare(null) })
+        }
+    },
+    ledResistor = { partId, nav ->
+        Column {
+            Text("LED resistor" + partId?.let { " for $it" }.orEmpty())
+            PlButton("Close calculator", onClick = nav::back)
+        }
+    },
+    divider = { nav ->
+        Column {
+            Text("Divider page")
+            PlButton("Close calculator", onClick = nav::back)
+        }
+    },
+    compare = { partId, nav ->
+        Column {
+            Text("Compare page" + partId?.let { " with $it" }.orEmpty())
+            partId?.let { PlButton("Open $it from compare", onClick = { nav.openPart(it, onTop = true) }) }
+            PlButton("Close compare", onClick = nav::back)
+        }
+    },
 )

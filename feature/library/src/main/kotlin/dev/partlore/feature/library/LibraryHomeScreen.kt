@@ -29,6 +29,7 @@ import dev.partlore.core.designsystem.components.PlErrorState
 import dev.partlore.core.designsystem.components.PlIcons
 import dev.partlore.core.designsystem.components.PlPartCard
 import dev.partlore.core.designsystem.components.PlSearchField
+import dev.partlore.core.designsystem.components.PlSectionTitle
 import dev.partlore.core.designsystem.components.PlTopBar
 import dev.partlore.core.designsystem.components.rememberLinkOpener
 import dev.partlore.core.designsystem.theme.PartloreLayout
@@ -111,14 +112,14 @@ private fun LibraryBody(
             fullWidth("search") { PlSearchField(searchHint, onClick = onOpenSearch) }
             if (home.isPreview) fullWidth("preview") { PreviewNote() }
             if (continueParts.isNotEmpty()) {
-                fullWidth("continue-title") { SectionTitle(stringResource(R.string.library_continue)) }
+                fullWidth("continue-title") { PlSectionTitle(stringResource(R.string.library_continue)) }
                 fullWidth("continue") { CardRow(continueParts, onOpenPart) }
             }
             if (home.starterBoards.isNotEmpty()) {
-                fullWidth("starter-title") { SectionTitle(stringResource(R.string.library_starter_boards)) }
+                fullWidth("starter-title") { PlSectionTitle(stringResource(R.string.library_starter_boards)) }
                 fullWidth("starter") { CardRow(home.starterBoards, onOpenPart) }
             }
-            fullWidth("categories-title") { SectionTitle(stringResource(R.string.library_categories)) }
+            fullWidth("categories-title") { PlSectionTitle(stringResource(R.string.library_categories)) }
             items(home.categories, key = { "category:${it.id}" }) { tile ->
                 PlCategoryTile(
                     name = tile.name,

@@ -20,10 +20,17 @@ import dev.partlore.core.designsystem.theme.PartloreTheme
 
 /** The Tools tab's start page: a list of the calculators. */
 @Composable
-fun ToolsHomeRoute(onOpenLedResistor: () -> Unit, onOpenDivider: () -> Unit, modifier: Modifier = Modifier) {
+fun ToolsHomeRoute(
+    onOpenLedResistor: () -> Unit,
+    onOpenDivider: () -> Unit,
+    onOpenCompare: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Column(modifier.fillMaxSize().background(PartloreTheme.colors.bg)) {
         PlTopBar(title = stringResource(R.string.calc_tools_title), large = true)
         Column(Modifier.verticalScroll(rememberScrollState())) {
+            SectionTitle(R.string.calc_tools_parts)
+            ToolRow(R.string.calc_compare_title, R.string.calc_tools_compare_detail, onOpenCompare)
             SectionTitle(R.string.calc_tools_calculators)
             ToolRow(R.string.calc_led_title, R.string.calc_tools_led_detail, onOpenLedResistor)
             ToolRow(R.string.calc_divider_title, R.string.calc_tools_divider_detail, onOpenDivider)

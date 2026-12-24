@@ -75,6 +75,7 @@ class PartScreenTest {
                         onOpenPart = { opened += it },
                         onOpenPinout = { opened += "pinout:$it" },
                         onOpenLedResistor = { opened += "led:$it" },
+                        onOpenCompare = { opened += "compare:$it" },
                     )
                 }
             }
@@ -210,11 +211,31 @@ class PartScreenTest {
 
     // Checked on sections(): the page builds only visible rows, so a missing row proves nothing.
     @Test
-    fun noLogicLevelNoToolsSection() {
+    fun noLogicLevelAndNoSpecsNoToolsSection() {
         val board = SampleContent.devBoard
         assertTrue(PartSection.Tools in board.sections())
-        val noLevel = board.copy(glance = board.glance.copy(logicLevelV = null))
-        assertFalse(PartSection.Tools in noLevel.sections())
+        val bare = board.copy(
+            glance = board.glance.copy(logicLevelV = null),
+            specs = emptyList(),
+            absoluteMax = emptyList(),
+        )
+        assertFalse(PartSection.Tools in bare.sections())
+    }
+
+    @Test
+    fun theCompareChipOpensCompare() {
+        show()
+        scrollTo(hasText("Compare with other parts"))
+        compose.onNodeWithText("Compare with other parts").performClick()
+        assertEquals(listOf("compare:example/devboard-v1"), opened)
+    }
+
+    @Test
+    fun noLogicLevelStillOffersCompare() {
+        val board = SampleContent.devBoard
+        show(ContentResult.Ok(board.copy(glance = board.glance.copy(logicLevelV = null))))
+        scrollTo(hasText("Compare with other parts"))
+        compose.onNodeWithText("LED resistor").assertDoesNotExist()
     }
 
     @Test

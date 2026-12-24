@@ -27,6 +27,7 @@
     <string name="part_section_tools">Tools</string>
     <string name="part_tools_title">Tools for this part</string>
     <string name="part_tool_led">LED resistor</string>
+    <string name="part_tool_compare">Compare with other parts</string>
     <string name="part_section_related">Related</string>
     <string name="part_section_sources">Sources</string>
     <string name="part_key_specs">Key specs</string>

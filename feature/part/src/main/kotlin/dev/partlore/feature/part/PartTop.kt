@@ -20,6 +20,7 @@ import dev.partlore.core.designsystem.theme.PartloreLayout
 import dev.partlore.core.designsystem.theme.PartloreTheme
 import dev.partlore.core.model.PartPage
 import dev.partlore.core.model.Severity
+import dev.partlore.core.model.plainNumber
 
 /** Hero, at a glance and the danger banners. */
 @Composable

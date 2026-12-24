@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compare_title">Compare</string>
+    <string name="compare_empty">Pick 2 to 4 parts to see their specs side by side.</string>
+    <string name="compare_add">Add a part</string>
+    <string name="compare_add_another">Add another part to see what differs.</string>
+    <string name="compare_remove">Remove %1$s</string>
+    <string name="compare_only_differences">Show only differences</string>
+    <string name="compare_specs">Specs</string>
+    <string name="compare_absolute_max">Absolute maximum ratings</string>
+    <string name="compare_absolute_max_note">Going past these values can damage the part.</string>
+    <string name="compare_no_differences">These parts match on every listed spec.</string>
+    <string name="compare_search_hint">Search parts</string>
+    <string name="compare_recent">Recently opened</string>
+    <string name="compare_type_a_name">Type a part name.</string>
+    <string name="compare_no_match">No parts match.</string>
+</resources>

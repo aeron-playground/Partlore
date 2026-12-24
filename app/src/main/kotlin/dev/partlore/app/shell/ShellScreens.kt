@@ -2,6 +2,7 @@ package dev.partlore.app.shell
 
 import androidx.compose.runtime.Composable
 import dev.partlore.app.navigation.CategoryKey
+import dev.partlore.app.navigation.CompareKey
 import dev.partlore.app.navigation.DividerKey
 import dev.partlore.app.navigation.LedResistorKey
 import dev.partlore.app.navigation.PartKey
@@ -18,7 +19,9 @@ class ShellNav(private val tabs: TabsState) {
 
     fun openCategory(id: String) = tabs.navigate(CategoryKey(id))
 
-    fun openPart(id: String) = tabs.navigate(PartKey(id))
+    /** Opens a part. onTop keeps every page below, even one with the same part: Compare stays under it. */
+    fun openPart(id: String, onTop: Boolean = false) =
+        tabs.navigate(PartKey(id, depth = if (onTop) tabs.currentStack.size else null))
 
     fun openSearch() = tabs.select(Tab.Search)
 
@@ -31,6 +34,9 @@ class ShellNav(private val tabs: TabsState) {
     fun openLedResistor(partId: String?) = tabs.navigate(LedResistorKey(partId))
 
     fun openDivider() = tabs.navigate(DividerKey)
+
+    /** Opens Compare, with [partId] already in when given. */
+    fun openCompare(partId: String?) = tabs.navigate(CompareKey(partId))
 
     fun openSettings() = tabs.navigate(SettingsKey)
 }
@@ -56,6 +62,7 @@ class ToolsScreens(
     val home: @Composable (nav: ShellNav) -> Unit,
     val ledResistor: @Composable (partId: String?, nav: ShellNav) -> Unit,
     val divider: @Composable (nav: ShellNav) -> Unit,
+    val compare: @Composable (partId: String?, nav: ShellNav) -> Unit,
 )
 
 /** The Bench tab's pages. Settings opens from the Bench tab. */

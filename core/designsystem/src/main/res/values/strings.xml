@@ -19,6 +19,9 @@
     <string name="pl_severity_info">Good to know</string>
     <string name="pl_show_source">Show source</string>
     <string name="pl_copy_value">Copy value</string>
+    <string name="pl_compare_not_listed">Not listed</string>
+    <string name="pl_compare_differs">Differs</string>
+    <string name="pl_compare_absolute_max">absolute maximum</string>
     <string name="pl_pin_power">Power</string>
     <string name="pl_pin_ground">Ground</string>
     <string name="pl_pin_i2c">I²C</string>

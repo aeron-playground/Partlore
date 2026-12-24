@@ -2,6 +2,7 @@ package dev.partlore.feature.part
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -28,6 +29,7 @@ import dev.partlore.core.model.PartRef
 import dev.partlore.core.model.PinoutLayout
 import dev.partlore.core.model.SourceItem
 import dev.partlore.core.model.SpecRow
+import dev.partlore.core.model.formatSpec
 import dev.partlore.core.model.labelMode
 
 @Composable
@@ -49,7 +51,7 @@ internal fun PartSectionBlock(
             PartSection.Pinout -> PinoutBlock(page, actions)
             PartSection.I2c -> I2cBlock(page, actions)
             PartSection.Gotchas -> GotchasBlock(page, actions)
-            PartSection.Tools -> ToolsBlock(actions)
+            PartSection.Tools -> ToolsBlock(page, actions)
             PartSection.Related -> RelatedBlock(page, actions)
             PartSection.Sources -> SourcesBlock(page, actions)
         }
@@ -167,8 +169,18 @@ private fun PinoutBlock(page: PartPage, actions: PartActions, modifier: Modifier
     }
 }
 
-// Calculators that start from this part's values. Only the LED one so far.
+// Tools that start from this part: the LED calculator needs its logic level, Compare its specs.
 @Composable
-private fun ToolsBlock(actions: PartActions) {
-    PlActionChip(stringResource(R.string.part_tool_led), onClick = { actions.open(PartLink.LedResistor) })
+private fun ToolsBlock(page: PartPage, actions: PartActions) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(PartloreTheme.spacing.space8),
+        verticalArrangement = Arrangement.spacedBy(PartloreTheme.spacing.space8),
+    ) {
+        if (page.glance.logicLevelV != null) {
+            PlActionChip(stringResource(R.string.part_tool_led), onClick = { actions.open(PartLink.LedResistor) })
+        }
+        if (page.hasSpecs) {
+            PlActionChip(stringResource(R.string.part_tool_compare), onClick = { actions.open(PartLink.Compare) })
+        }
+    }
 }

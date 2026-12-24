@@ -8,6 +8,7 @@ import androidx.compose.ui.test.performClick
 import dev.partlore.core.designsystem.theme.PartloreTheme
 import dev.partlore.core.testing.registerComponentActivity
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
@@ -25,12 +26,25 @@ class ToolsHomeScreenTest {
         val opened = mutableListOf<String>()
         compose.setContent {
             PartloreTheme {
-                ToolsHomeRoute(onOpenLedResistor = { opened += "led" }, onOpenDivider = { opened += "divider" })
+                ToolsHomeRoute(
+                    onOpenLedResistor = { opened += "led" },
+                    onOpenDivider = { opened += "divider" },
+                    onOpenCompare = {},
+                )
             }
         }
         compose.onNodeWithText("Calculators").assert(isHeading())
         compose.onNodeWithText("LED resistor").performClick()
         compose.onNodeWithText("Voltage divider").performClick()
         assertEquals(listOf("led", "divider"), opened)
+    }
+
+    @Test
+    fun compareRowOpensCompare() {
+        var opened = false
+        compose.setContent { PartloreTheme { ToolsHomeRoute({}, {}, onOpenCompare = { opened = true }) } }
+        compose.onNodeWithText("Parts").assert(isHeading())
+        compose.onNodeWithText("Compare parts").performClick()
+        assertTrue(opened)
     }
 }
