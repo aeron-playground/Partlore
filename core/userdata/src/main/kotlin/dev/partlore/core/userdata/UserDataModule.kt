@@ -28,4 +28,5 @@ val userDataModule =
             }
         }
         single<UserSettingsRepository> { DataStoreUserSettingsRepository(get()) }
+        single<BenchRepository> { DataStoreBenchRepository(get()) }
     }
