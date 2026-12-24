@@ -4,6 +4,7 @@ import dev.partlore.core.model.CategoryPage
 import dev.partlore.core.model.ContentProblem
 import dev.partlore.core.model.ContentResult
 import dev.partlore.core.model.LibraryHome
+import dev.partlore.core.model.PartCard
 import dev.partlore.core.model.PartPage
 import dev.partlore.core.model.Pinout
 import dev.partlore.core.model.SearchResults
@@ -33,6 +34,8 @@ class PackContentRepository(
     override suspend fun pinout(partId: String): ContentResult<Pinout> = read { it.pinout(partId) }
 
     override suspend fun search(text: String): ContentResult<SearchResults> = read { it.search(text) }
+
+    override suspend fun cards(ids: List<String>): ContentResult<List<PartCard>> = read { it.cards(ids) }
 
     private suspend fun <T : Any> read(query: (PackReader) -> T?): ContentResult<T> = withContext(dispatcher) {
         val first = readOnce(query, force = false)

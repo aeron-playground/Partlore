@@ -4,6 +4,7 @@ import dev.partlore.core.content.ContentRepository
 import dev.partlore.core.model.CategoryPage
 import dev.partlore.core.model.ContentResult
 import dev.partlore.core.model.LibraryHome
+import dev.partlore.core.model.PartCard
 import dev.partlore.core.model.PartPage
 import dev.partlore.core.model.Pinout
 import dev.partlore.core.model.SearchResults
@@ -18,6 +19,10 @@ class FakeContentRepository(
     val pinouts: MutableMap<String, ContentResult<Pinout>> =
         mutableMapOf(SampleContent.devBoard.id to ContentResult.Ok(SampleContent.devBoardPinout)),
     val searches: MutableMap<String, ContentResult<SearchResults>> = mutableMapOf(),
+    val cardsById: MutableMap<String, PartCard> = SampleContent.library.starterBoards.associateByTo(mutableMapOf()) {
+        it.id
+    },
+    var cardsFailure: ContentResult.Failed? = null,
 ) : ContentRepository {
     override suspend fun library(): ContentResult<LibraryHome> = library
 
@@ -29,4 +34,7 @@ class FakeContentRepository(
 
     override suspend fun search(text: String): ContentResult<SearchResults> =
         searches[text] ?: ContentResult.Ok(SearchResults())
+
+    override suspend fun cards(ids: List<String>): ContentResult<List<PartCard>> =
+        cardsFailure ?: ContentResult.Ok(ids.distinct().mapNotNull { cardsById[it] })
 }

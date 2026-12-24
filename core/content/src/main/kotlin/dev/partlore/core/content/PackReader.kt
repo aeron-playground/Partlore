@@ -59,6 +59,13 @@ class PackReader private constructor(private val db: SQLiteConnection) : AutoClo
 
     fun search(text: String): SearchResults = SearchQueries(db).search(text)
 
+    /** Cards for [ids] in that order. IDs the pack doesn't have are skipped. */
+    fun cards(ids: List<String>): List<PartCard> {
+        if (ids.isEmpty()) return emptyList()
+        val byId = cards("id IN (${ids.joinToString { "?" }})", ids).associateBy { it.id }
+        return ids.distinct().mapNotNull { byId[it] }
+    }
+
     override fun close() = db.close()
 
     private fun meta(key: String): String? = db.query("SELECT value FROM meta WHERE key = ?", listOf(key)) {
