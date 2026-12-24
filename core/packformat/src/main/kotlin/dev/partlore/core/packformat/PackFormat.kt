@@ -137,7 +137,9 @@ object PackFormat {
             ) WITHOUT ROWID
             """.trimIndent(),
             "CREATE TABLE article (part_id TEXT PRIMARY KEY NOT NULL, markdown TEXT NOT NULL) WITHOUT ROWID",
-            "CREATE TABLE term (id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL, definition TEXT NOT NULL) WITHOUT ROWID",
+            """
+            CREATE TABLE term (id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL, definition TEXT NOT NULL) WITHOUT ROWID
+            """.trimIndent(),
             """
             CREATE TABLE term_alias (
                 term_id TEXT NOT NULL, seq INTEGER NOT NULL, alias TEXT NOT NULL, PRIMARY KEY (term_id, seq)

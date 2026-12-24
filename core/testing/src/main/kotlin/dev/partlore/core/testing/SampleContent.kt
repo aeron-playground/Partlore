@@ -122,7 +122,8 @@ object SampleContent {
             "strapping-pin",
             "strapping pin",
             listOf("strapping pins"),
-            "A pin the chip reads at reset to choose how it starts, such as running your program or waiting for new firmware.",
+            "A pin the chip reads at reset to choose how it starts, " +
+                "such as running your program or waiting for new firmware.",
             "Strapping pins",
         )
 
