@@ -12,8 +12,6 @@ import dev.partlore.core.model.PartCard
 import dev.partlore.core.model.PartPage
 import dev.partlore.core.model.Pinout
 import dev.partlore.core.model.SearchResults
-import dev.partlore.core.model.Tag
-import dev.partlore.core.model.VerificationLevel
 import dev.partlore.core.packformat.PackFormat
 import java.io.File
 
@@ -25,7 +23,7 @@ class PackReader private constructor(private val db: SQLiteConnection) : AutoClo
         return LibraryHome(
             isPreview = meta("preview") == "1",
             partCount = counts.values.sum(),
-            starterBoards = cards("kind = 'board'", limit = STARTER_BOARDS),
+            starterBoards = CardQueries(db).where("kind = 'board'", limit = STARTER_BOARDS),
             categories = categories.filter {
                 it.parentId == null
             }.sortedWith(CATEGORY_ORDER).map { tile(it, categories, counts) },
@@ -38,7 +36,7 @@ class PackReader private constructor(private val db: SQLiteConnection) : AutoClo
         val counts = directCounts()
         val children = categories.filter { it.parentId == id }.sortedWith(CATEGORY_ORDER)
         val ids = subtree(id, categories)
-        val parts = cards("category_id IN (${ids.joinToString { "?" }})", ids)
+        val parts = CardQueries(db).where("category_id IN (${ids.joinToString { "?" }})", ids)
         return CategoryPage(
             id = category.id,
             name = category.name,
@@ -59,6 +57,9 @@ class PackReader private constructor(private val db: SQLiteConnection) : AutoClo
 
     fun search(text: String): SearchResults = SearchQueries(db).search(text)
 
+    /** Cards for [ids] in that order. IDs the pack doesn't have are skipped. */
+    fun cards(ids: List<String>): List<PartCard> = CardQueries(db).byIds(ids)
+
     override fun close() = db.close()
 
     private fun meta(key: String): String? = db.query("SELECT value FROM meta WHERE key = ?", listOf(key)) {
@@ -75,47 +76,7 @@ class PackReader private constructor(private val db: SQLiteConnection) : AutoClo
         }
             .toMap()
 
-    /**
-     * Part cards matching [where] (SQL over the `part` table), A–Z, with tags and the level of their
-     * least checked file.
-     * The parts are picked and sorted first; status and tags are then looked up for those parts only,
-     * so a screen that shows 12 cards never reads the statuses or tags of the whole pack.
-     */
-    private fun cards(where: String, args: List<String> = emptyList(), limit: Int = Int.MAX_VALUE): List<PartCard> {
-        val rows =
-            db.query(
-                "SELECT id, name, kind, category_id FROM part WHERE $where " +
-                    "ORDER BY name COLLATE NOCASE, id LIMIT $limit",
-                args,
-            ) { CardRow(it.text(), it.text(), it.text(), it.text()) }
-        val ids = rows.map { it.id }
-        // Every file's level (part, pins, gotchas): a card shows the least checked one, as the Part page does.
-        val levels =
-            db.query("SELECT part_id, level FROM status WHERE part_id IN (${ids.joinToString { "?" }})", ids) {
-                it.text() to VerificationLevel.fromPack(it.text())
-            }.groupBy({ it.first }, { it.second })
-        val tags =
-            db.query(
-                "SELECT pt.part_id, t.id, t.label FROM part_tag pt JOIN tag t ON t.id = pt.tag_id " +
-                    "WHERE pt.part_id IN (${ids.joinToString { "?" }}) ORDER BY t.label COLLATE NOCASE",
-                ids,
-            ) { it.text() to Tag(it.text(), it.text()) }
-                .groupBy({ it.first }, { it.second })
-        return rows.map { row ->
-            PartCard(
-                row.id,
-                row.name,
-                row.kind,
-                row.categoryId,
-                VerificationLevel.weakestOf(levels[row.id].orEmpty()),
-                tags[row.id].orEmpty(),
-            )
-        }
-    }
-
     private data class CategoryRow(val id: String, val parentId: String?, val name: String, val sort: Int?)
-
-    private data class CardRow(val id: String, val name: String, val kind: String, val categoryId: String)
 
     companion object {
         private const val STARTER_BOARDS = 12

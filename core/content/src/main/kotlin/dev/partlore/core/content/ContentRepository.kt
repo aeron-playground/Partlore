@@ -3,6 +3,7 @@ package dev.partlore.core.content
 import dev.partlore.core.model.CategoryPage
 import dev.partlore.core.model.ContentResult
 import dev.partlore.core.model.LibraryHome
+import dev.partlore.core.model.PartCard
 import dev.partlore.core.model.PartPage
 import dev.partlore.core.model.Pinout
 import dev.partlore.core.model.SearchResults
@@ -19,4 +20,7 @@ interface ContentRepository {
 
     /** What the pack holds for [text], as typed. Blank text finds nothing. */
     suspend fun search(text: String): ContentResult<SearchResults>
+
+    /** Cards for [ids] in that order. IDs the pack doesn't have are skipped. */
+    suspend fun cards(ids: List<String>): ContentResult<List<PartCard>>
 }

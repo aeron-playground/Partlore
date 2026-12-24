@@ -13,6 +13,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
@@ -254,5 +255,29 @@ class PartScreenTest {
     fun anUnknownPartSaysSo() {
         show(ContentResult.NotFound)
         compose.onNodeWithText("This part isn't in your content pack.").assertExists()
+    }
+
+    @Test
+    fun theStarIsInTheTopBar() {
+        var toggles = 0
+        compose.setContent {
+            PartloreTheme {
+                PartScreen(
+                    ContentResult.Ok(SampleContent.devBoard),
+                    onBack = {},
+                    onOpenPart = {},
+                    saved = true,
+                    onToggleSave = { toggles++ },
+                )
+            }
+        }
+        compose.onNodeWithContentDescription("Save part").assertIsOn().performClick()
+        assertEquals(1, toggles)
+    }
+
+    @Test
+    fun aMissingPartHasNoStar() {
+        show(ContentResult.NotFound)
+        compose.onNodeWithContentDescription("Save part").assertDoesNotExist()
     }
 }

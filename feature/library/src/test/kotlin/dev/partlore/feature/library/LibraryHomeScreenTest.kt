@@ -10,6 +10,7 @@ import dev.partlore.core.designsystem.theme.PartloreTheme
 import dev.partlore.core.model.ContentProblem
 import dev.partlore.core.model.ContentResult
 import dev.partlore.core.model.LibraryHome
+import dev.partlore.core.model.PartCard
 import dev.partlore.core.testing.SampleContent
 import dev.partlore.core.testing.registerComponentActivity
 import org.junit.Assert.assertEquals
@@ -31,7 +32,7 @@ class LibraryHomeScreenTest {
     private val links = mutableListOf<String>()
     private var searches = 0
 
-    private fun show(state: ContentResult<LibraryHome>) {
+    private fun show(state: ContentResult<LibraryHome>, continueParts: List<PartCard> = emptyList()) {
         val uri = object : UriHandler {
             override fun openUri(uri: String) {
                 links += uri
@@ -45,6 +46,7 @@ class LibraryHomeScreenTest {
                         onOpenCategory = { opened += "category:$it" },
                         onOpenPart = { opened += "part:$it" },
                         onOpenSearch = { searches++ },
+                        continueParts = continueParts,
                     )
                 }
             }
@@ -89,5 +91,20 @@ class LibraryHomeScreenTest {
         show(ContentResult.Failed(ContentProblem.Missing, "no pack"))
         compose.onNodeWithText("Content couldn't be loaded.").assertExists()
         compose.onNodeWithText("Copy details").assertExists()
+    }
+
+    @Test
+    fun continueIsHiddenWithNothingRecent() {
+        show(ContentResult.Ok(SampleContent.library))
+        compose.onNodeWithText("Continue").assertDoesNotExist()
+    }
+
+    @Test
+    fun continueOpensThePart() {
+        val recent = SampleContent.devCard.copy(id = "example/recent-board", name = "Recent Board")
+        show(ContentResult.Ok(SampleContent.library), continueParts = listOf(recent))
+        compose.onNodeWithText("Continue").assertExists()
+        compose.onNodeWithText("Recent Board").performClick()
+        assertEquals(listOf("part:example/recent-board"), opened)
     }
 }

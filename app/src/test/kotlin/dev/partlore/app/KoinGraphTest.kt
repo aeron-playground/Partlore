@@ -4,7 +4,9 @@ import androidx.test.core.app.ApplicationProvider
 import dev.partlore.core.content.ContentRepository
 import dev.partlore.core.content.PackContentRepository
 import dev.partlore.core.testing.FakeContentRepository
+import dev.partlore.core.userdata.BenchRepository
 import dev.partlore.core.userdata.UserSettingsRepository
+import dev.partlore.feature.bench.BenchViewModel
 import dev.partlore.feature.calculators.DividerViewModel
 import dev.partlore.feature.calculators.LedResistorViewModel
 import dev.partlore.feature.library.CategoryViewModel
@@ -61,6 +63,8 @@ class KoinGraphTest {
         assertNotNull(koin.get<LedResistorViewModel> { parametersOf(null) })
         assertNotNull(koin.get<LedResistorViewModel> { parametersOf("example/devboard-v1") })
         assertNotNull(koin.get<DividerViewModel>())
+        assertNotNull(koin.get<BenchRepository>())
+        assertNotNull(koin.get<BenchViewModel>())
     }
 
     @Test
