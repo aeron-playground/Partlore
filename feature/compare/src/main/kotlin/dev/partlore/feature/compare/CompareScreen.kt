@@ -148,7 +148,12 @@ private fun CompareBody(
             section("specs", R.string.compare_specs, compare.specs, names, layout)
             section("max", R.string.compare_absolute_max, compare.absoluteMax, names, layout)
             if (compare.onlyDifferences && compare.specs.isEmpty() && compare.absoluteMax.isEmpty()) {
-                item(key = "same") { Note(stringResource(R.string.compare_no_differences)) }
+                item(key = "same") {
+                    Note(
+                        stringResource(R.string.compare_no_differences),
+                        Modifier.padding(horizontal = spacing.space16),
+                    )
+                }
             }
         }
     }
@@ -206,11 +211,11 @@ private fun AddPart(count: Int, onAdd: () -> Unit, modifier: Modifier = Modifier
         modifier.padding(horizontal = spacing.space16, vertical = spacing.space8),
         verticalArrangement = Arrangement.spacedBy(spacing.space8),
     ) {
-        if (count == 1) Note(stringResource(R.string.compare_add_another), Modifier)
+        if (count == 1) Note(stringResource(R.string.compare_add_another))
         PlButton(stringResource(R.string.compare_add), onClick = onAdd)
     }
 }
 
 @Composable
-private fun Note(text: String, modifier: Modifier = Modifier.padding(horizontal = PartloreTheme.spacing.space16)) =
+private fun Note(text: String, modifier: Modifier = Modifier) =
     Text(text, style = PartloreTheme.typography.bodyM, color = PartloreTheme.colors.textSecondary, modifier = modifier)
