@@ -53,12 +53,7 @@ fun ComponentsCatalog(modifier: Modifier = Modifier) {
             PlSegmented(listOf("System", "Light", "Dark", "Bench"), selectedIndex = 1, onSelect = {})
             PlSwitchRow(title = "Haptics", checked = true, onCheckedChange = {})
             PlSwitchRow(title = "Sounds", subtitle = "Off by default", checked = false, onCheckedChange = {})
-            PlProgressDots(count = 4, current = 1)
-            Column(Modifier.selectableGroup()) {
-                PlChoiceRow("No", selected = false, onClick = {})
-                PlChoiceRow("Wi-Fi", selected = true, onClick = {})
-                PlChoiceRow("Bluetooth", selected = false, onClick = {})
-            }
+            ChoiceSamples()
             FlowRow(horizontalArrangement = Arrangement.spacedBy(spacing.space8)) {
                 PlChip("ESP32", selected = true, onClick = {})
                 PlChip("Arduino", selected = false, onClick = {})
@@ -94,6 +89,17 @@ fun ComponentsCatalog(modifier: Modifier = Modifier) {
                 onAction = {},
             )
         }
+    }
+}
+
+// Progress dots and radio rows, as the board picker shows them.
+@Composable
+private fun ChoiceSamples() {
+    PlProgressDots(count = 4, current = 1)
+    Column(Modifier.selectableGroup()) {
+        PlChoiceRow("No", selected = false, onClick = {})
+        PlChoiceRow("Wi-Fi", selected = true, onClick = {})
+        PlChoiceRow("Bluetooth", selected = false, onClick = {})
     }
 }
 
