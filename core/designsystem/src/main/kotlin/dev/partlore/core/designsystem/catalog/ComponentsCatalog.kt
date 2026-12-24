@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -17,9 +18,11 @@ import dev.partlore.core.designsystem.components.PlButton
 import dev.partlore.core.designsystem.components.PlCalculatorField
 import dev.partlore.core.designsystem.components.PlCard
 import dev.partlore.core.designsystem.components.PlChip
+import dev.partlore.core.designsystem.components.PlChoiceRow
 import dev.partlore.core.designsystem.components.PlEmptyState
 import dev.partlore.core.designsystem.components.PlIcons
 import dev.partlore.core.designsystem.components.PlPrefillChip
+import dev.partlore.core.designsystem.components.PlProgressDots
 import dev.partlore.core.designsystem.components.PlResult
 import dev.partlore.core.designsystem.components.PlSaveButton
 import dev.partlore.core.designsystem.components.PlSegmented
@@ -50,6 +53,12 @@ fun ComponentsCatalog(modifier: Modifier = Modifier) {
             PlSegmented(listOf("System", "Light", "Dark", "Bench"), selectedIndex = 1, onSelect = {})
             PlSwitchRow(title = "Haptics", checked = true, onCheckedChange = {})
             PlSwitchRow(title = "Sounds", subtitle = "Off by default", checked = false, onCheckedChange = {})
+            PlProgressDots(count = 4, current = 1)
+            Column(Modifier.selectableGroup()) {
+                PlChoiceRow("No", selected = false, onClick = {})
+                PlChoiceRow("Wi-Fi", selected = true, onClick = {})
+                PlChoiceRow("Bluetooth", selected = false, onClick = {})
+            }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(spacing.space8)) {
                 PlChip("ESP32", selected = true, onClick = {})
                 PlChip("Arduino", selected = false, onClick = {})

@@ -22,6 +22,7 @@
     <string name="pl_compare_not_listed">Not listed</string>
     <string name="pl_compare_differs">Differs</string>
     <string name="pl_compare_absolute_max">absolute maximum</string>
+    <string name="pl_progress_step">Step %1$d of %2$d</string>
     <string name="pl_pin_power">Power</string>
     <string name="pl_pin_ground">Ground</string>
     <string name="pl_pin_i2c">I²C</string>

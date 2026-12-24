@@ -12,6 +12,7 @@ object PartloreLayout {
     // Wide enough for a one-line "Not checked yet" badge; two cards and a peek of the third fit a phone.
     val starterCardWidth = 176.dp
     val sourceDot = 8.dp
+    val stepDot = 8.dp
     val glyph = 14.dp
     val accentBar = 4.dp
     val touchTarget = 48.dp
