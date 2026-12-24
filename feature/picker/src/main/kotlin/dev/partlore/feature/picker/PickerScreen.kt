@@ -129,7 +129,7 @@ private fun QuestionPage(state: PickerState, actions: PickerActions, modifier: M
     }
 }
 
-/** One question: its title, its options (a string array in answer order) and how a choice changes the answers. */
+/** One question: its title, its options in answer order and the answers each pick makes. */
 private class Question(
     @StringRes val title: Int,
     @ArrayRes val options: Int,

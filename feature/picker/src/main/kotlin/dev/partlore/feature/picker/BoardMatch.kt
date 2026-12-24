@@ -11,7 +11,7 @@ private const val BLUETOOTH_TAG = "bluetooth"
 private const val FIVE_VOLT_TAG = "5v-logic"
 private const val THREE_VOLT_TAG = "3v3-logic"
 
-/** A board as the picker sees it: its card (for the tags), its at-a-glance facts and its danger notes. */
+/** A board as the picker sees it: card (for the tags), glance facts and danger note count. */
 data class PickerBoard(val card: PartCard, val glance: Glance, val dangerCount: Int)
 
 /** Why a board fits an answer, or what to watch out for. The page turns each one into a line. */

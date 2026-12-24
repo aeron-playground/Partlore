@@ -38,7 +38,7 @@ internal fun reasonText(reason: Reason): String = when (reason) {
     NoWifi, NoBluetooth, LogicNotListed, GpioNotListed, AnalogNotListed -> stringResource(FIXED_TEXT.getValue(reason))
 }
 
-// Reasons with no value in them. One shared branch keeps reasonText under detekt's complexity limit.
+// Reasons with no value share one branch, keeping reasonText under detekt's complexity limit.
 private val FIXED_TEXT =
     mapOf(
         NoWifi to R.string.picker_no_wifi,
@@ -48,7 +48,7 @@ private val FIXED_TEXT =
         AnalogNotListed to R.string.picker_analog_not_listed,
     )
 
-// Content often names the radio already, like "Bluetooth LE (Bluetooth 5.0)": then the detail stands alone.
+// A detail that already names the radio, like "Bluetooth LE (Bluetooth 5.0)", stands alone.
 @Composable
 private fun radioText(detail: String?, @StringRes name: Int, @StringRes withDetail: Int): String {
     val label = stringResource(name)

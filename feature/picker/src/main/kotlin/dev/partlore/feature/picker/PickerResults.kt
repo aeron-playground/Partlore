@@ -41,7 +41,7 @@ internal fun PickerResults(matches: List<BoardMatch>, actions: PickerActions, mo
 @Composable
 private fun MatchCard(match: BoardMatch, onOpen: () -> Unit) {
     PlCard(Modifier.fillMaxWidth(), onClick = onOpen) {
-        // Badge under the name, as on library cards: side by side, a long name broke mid-word at 200 % font.
+        // Badge under the name, as on library cards, so a long name wraps whole at 200 % font.
         Text(match.board.card.name, style = PartloreTheme.typography.title, color = PartloreTheme.colors.textPrimary)
         PlStatusBadge(match.board.card.level, Modifier.padding(top = PartloreTheme.spacing.space4))
         Reasons(R.string.picker_fits, match.fits)

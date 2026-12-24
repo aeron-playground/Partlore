@@ -1,6 +1,6 @@
 package dev.partlore.feature.picker
 
-/** What the picker page can ask for. Every default does nothing, so a test passes only what it checks. */
+/** The picker page's callbacks, each a no-op by default so tests pass only what they check. */
 class PickerActions(
     val onBack: () -> Unit = {},
     val onOpenPart: (String) -> Unit = {},

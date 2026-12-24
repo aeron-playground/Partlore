@@ -15,10 +15,11 @@ import dev.partlore.core.designsystem.R
 import dev.partlore.core.designsystem.theme.PartloreLayout
 import dev.partlore.core.designsystem.theme.PartloreTheme
 
-/** Where a step-by-step flow is: dots up to [current] (0-based) are filled. TalkBack hears "Step 2 of 4". */
+/** Where a step-by-step flow is: dots up to [current] (0-based) are filled. */
 @Composable
 fun PlProgressDots(count: Int, current: Int, modifier: Modifier = Modifier) {
     val colors = PartloreTheme.colors
+    // TalkBack hears "Step 2 of 4" instead of the dots.
     val description = stringResource(R.string.pl_progress_step, current + 1, count)
     Row(
         modifier.clearAndSetSemantics { contentDescription = description },
