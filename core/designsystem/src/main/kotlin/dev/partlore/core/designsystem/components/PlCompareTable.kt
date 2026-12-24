@@ -69,6 +69,7 @@ fun PlCompareHeader(names: List<String>, layout: PlCompareLayout, modifier: Modi
 }
 
 /** One spec row. A row that differs gets a bar on its start edge, so it isn't shown by colour alone. */
+// absoluteMax adds "absolute maximum" to what TalkBack reads, so a limit never sounds like a normal value.
 @Composable
 fun PlCompareRowItem(
     row: PlCompareRow,
@@ -76,11 +77,13 @@ fun PlCompareRowItem(
     layout: PlCompareLayout,
     modifier: Modifier = Modifier,
     zebra: Boolean = false,
+    absoluteMax: Boolean = false,
 ) {
     val colors = PartloreTheme.colors
     val spacing = PartloreTheme.spacing
     val notListed = stringResource(R.string.pl_compare_not_listed)
-    val description = describe(row, names, notListed, stringResource(R.string.pl_compare_differs))
+    val label = if (absoluteMax) "${row.label}, ${stringResource(R.string.pl_compare_absolute_max)}" else row.label
+    val description = describe(row.copy(label = label), names, notListed, stringResource(R.string.pl_compare_differs))
     Row(
         modifier
             .fillMaxWidth()

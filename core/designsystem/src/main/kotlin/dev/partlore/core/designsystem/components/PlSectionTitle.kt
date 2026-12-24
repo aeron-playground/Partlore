@@ -8,13 +8,13 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import dev.partlore.core.designsystem.theme.PartloreTheme
 
-/** A section heading in a list page. TalkBack can jump between them. */
+/** A section heading in a list page. TalkBack can jump between them. Danger is for absolute maximums. */
 @Composable
-fun PlSectionTitle(text: String, modifier: Modifier = Modifier) {
+fun PlSectionTitle(text: String, modifier: Modifier = Modifier, danger: Boolean = false) {
     Text(
         text = text,
         style = PartloreTheme.typography.title,
-        color = PartloreTheme.colors.textPrimary,
+        color = if (danger) PartloreTheme.colors.danger else PartloreTheme.colors.textPrimary,
         modifier = modifier.padding(top = PartloreTheme.spacing.space8).semantics { heading() },
     )
 }

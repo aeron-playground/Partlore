@@ -121,6 +121,9 @@ private fun CompareSamples(modifier: Modifier = Modifier) {
             PlCompareRowItem(PlCompareRow("Logic level", listOf("3.3 V", "5 V"), differs = true), names, layout)
             PlCompareRowItem(PlCompareRow("USB connector", listOf(null, "USB-B"), true), names, layout, zebra = true)
             PlCompareRowItem(PlCompareRow("Input voltage", listOf("5 V (USB)", "5 V (USB)"), false), names, layout)
+            PlSectionTitle("Absolute maximum ratings", danger = true)
+            val max = PlCompareRow("Supply voltage", listOf("3.6 V", null), differs = true)
+            PlCompareRowItem(max, names, layout, absoluteMax = true)
         }
     }
 }

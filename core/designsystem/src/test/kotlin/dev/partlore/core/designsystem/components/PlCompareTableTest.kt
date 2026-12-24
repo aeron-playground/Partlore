@@ -41,6 +41,16 @@ class PlCompareTableTest {
     }
 
     @Test
+    fun anAbsoluteMaxRowSaysSoToTalkBack() {
+        compose.setContent {
+            PartloreTheme { PlCompareRowItem(logic, names, PlCompareLayout.Columns, absoluteMax = true) }
+        }
+        compose.onNode(
+            hasContentDescription("Logic level, absolute maximum. Differs.", substring = true),
+        ).assertExists()
+    }
+
+    @Test
     fun aSameRowDoesNotSayDiffers() {
         show(PlCompareRow("Wi-Fi", listOf("802.11 b/g/n", "802.11 b/g/n"), differs = false))
         compose.onNode(hasContentDescription("Wi-Fi", substring = true)).assertExists()
