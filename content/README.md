@@ -46,7 +46,8 @@ and underline mistakes while you type.
 
 Write `[[word]]` in a gotcha's `body` to link it to `glossary/terms.yaml`. The word must match a
 term's `term` or one of its `aliases`; upper and lower case don't matter. Links only work
-in a gotcha's body. Link a word once per gotcha, and only where the definition fits that board.
+in a gotcha's body, on a whole word: `USB-to-[[UART]]` would hide the gotcha from search. Link a word
+once per gotcha, and only where the definition fits that board.
 
 ## Where headers sit (`edges`)
 

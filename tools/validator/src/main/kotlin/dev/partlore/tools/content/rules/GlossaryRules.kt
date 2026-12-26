@@ -17,6 +17,9 @@ object GlossaryRules {
     private const val TERMS = "glossary/terms.yaml"
     private const val SOURCES = "glossary/sources.yaml"
 
+    // Search reads the body as it is, so marks inside a word would hide the gotcha.
+    private val INSIDE_A_WORD = Regex("""[\p{L}\p{N}/_+-]\[\[|]][\p{L}\p{N}/_+-]""")
+
     fun check(content: Content, mode: Mode, d: Diagnostics) {
         val glossary = content.glossary
         glossary?.let { terms(it, d) }
@@ -87,6 +90,9 @@ object GlossaryRules {
         val rest = TermLinks.PATTERN.replace(gotcha.body, "")
         if (hasMarks(rest)) {
             d.error(gotcha.pos, "gotcha ${gotcha.id}: a \"[[\" or \"]]\" without its pair")
+        }
+        if (INSIDE_A_WORD.containsMatchIn(gotcha.body)) {
+            d.error(gotcha.pos, "gotcha ${gotcha.id}: a link must be a whole word, or search can't find it")
         }
         TermLinks.linkTexts(gotcha.body).filter { text -> terms.none { it.matches(text) } }.forEach {
             d.error(gotcha.pos, "gotcha ${gotcha.id}: [[$it]] is not a term or alias in $TERMS")

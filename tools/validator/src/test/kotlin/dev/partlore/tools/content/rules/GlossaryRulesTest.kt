@@ -100,6 +100,19 @@ class GlossaryRulesTest {
     }
 
     @Test
+    fun aLinkMustBeAWholeWord() {
+        val whole = "gotcha boot-pin: a link must be a whole word, or search can't find it"
+        listOf("The USB-to-[[ADC]] chip pulls it low.", "Two [[ADC]]s pull it low.").forEach { text ->
+            fixture.addBoard()
+            body(text)
+            assertProblem(fixture.problems(), gotchas, gotchaLine(), whole)
+        }
+        fixture.addBoard()
+        body("The ([[ADC]]) and [[GPIO]], then [[ADC]].")
+        assertNoProblems(fixture.problems())
+    }
+
+    @Test
     fun twoTermsCannotShareAWord() {
         terms { it.replace("    term: ADC\n", "    term: ADC\n    aliases: [gpio pins]\n") }
         assertProblem(
