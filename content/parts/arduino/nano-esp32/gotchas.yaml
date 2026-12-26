@@ -28,7 +28,7 @@ gotchas:
     severity: caution
     title: B0 and B1 are boot pins
     body: >-
-      B0 (GPIO46) and B1 (GPIO0) are strapping pins that the chip reads at reset. Your sketch runs only if B1
+      B0 (GPIO46) and B1 (GPIO0) are [[strapping pins]] that the chip reads at reset. Your sketch runs only if B1
       is high at reset. With B1 and B0 both low, the chip starts in download mode instead. The board pulls
       both pins up to 3.3 V, so keep any circuit on them from pulling them low at reset.
     pins: [b0, b1]
@@ -41,8 +41,8 @@ gotchas:
     severity: caution
     title: No 5V pin, and VBUS works only on USB power
     body: >-
-      The board has no 5V pin. VBUS carries 5 V straight from the USB-C port, and only while USB powers the
-      board. When the board runs from VIN, VBUS is off.
+      The board has no 5V pin. [[VBUS]] carries 5 V straight from the USB-C port, and only while USB powers the
+      board. When the board runs from [[VIN]], VBUS is off.
     pins: [vbus]
     cites:
       - { source: s1, page: 12 }
@@ -51,7 +51,7 @@ gotchas:
     severity: caution
     title: VIN takes 6 to 21 V
     body: >-
-      VIN feeds the MP2322GQH step-down converter that makes the board's 3.3 V rail. The manual's range is 6
+      [[VIN]] feeds the MP2322GQH step-down converter that makes the board's 3.3 V rail. The manual's range is 6
       to 21 V. Do not go above 21 V.
     pins: [vin]
     cites:
@@ -63,7 +63,7 @@ gotchas:
     severity: caution
     title: Each pin sources up to 40 mA and sinks up to 28 mA
     body: >-
-      The manual allows each GPIO to source up to 40 mA and sink up to 28 mA. D1 (TX) has a 499 Ω resistor in
+      The manual allows each [[GPIO]] to source up to 40 mA and sink up to 28 mA. D1 (TX) has a 499 Ω resistor in
       series, so it can supply much less.
     cites:
       - { source: s1, page: 14 }
@@ -97,7 +97,7 @@ gotchas:
     severity: caution
     title: Nano-sized, but not a drop-in for 5 V Nano circuits
     body: >-
-      The board has the Nano form factor, but its pins work at 3.3 V and it has no 5V pin. VBUS gives 5 V only
+      The board has the Nano form factor, but its pins work at 3.3 V and it has no 5V pin. [[VBUS]] gives 5 V only
       on USB power, and the header pins B0 and B1 are boot pins. Check a shield or circuit made for a 5 V
       board before connecting it.
     pins: [b0, b1, vbus]
@@ -124,7 +124,7 @@ gotchas:
     title: Wi-Fi also uses the ADC2 pins' converter
     body: >-
       A4 to A7, D8 and D9 read through the ESP32-S3's ADC2 unit, which the Wi-Fi driver also uses.
-      While another driver is using the ADC, a read can fail, and analogRead() then returns 0.
+      While another driver is using the [[ADC]], a read can fail, and analogRead() then returns 0.
     pins: [a4, a5, a6, a7, d8, d9]
     cites:
       - { source: s8, section: Hardware Limitations }

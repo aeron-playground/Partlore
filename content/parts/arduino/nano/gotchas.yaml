@@ -28,7 +28,7 @@ gotchas:
     severity: info
     title: I²C uses A4 and A5
     body: >-
-      The Arduino core puts SDA on A4 and SCL on A5. The Nano has no separate SDA and SCL pins, so I²C takes
+      The Arduino core puts SDA on A4 and SCL on A5. The Nano has no separate SDA and SCL pins, so [[I²C]] takes
       both of these analog inputs.
     pins: [a4, a5]
     cites:
@@ -38,7 +38,7 @@ gotchas:
     severity: caution
     title: VIN takes 7 to 12 V
     body: >-
-      VIN feeds the board's LM1117 5 V regulator. Arduino's pinout gives 7 to 12 V for VIN, and the user
+      [[VIN]] feeds the board's LM1117 5 V regulator. Arduino's pinout gives 7 to 12 V for VIN, and the user
       manual lists a 7 to 15 V supply. Staying within 7 to 12 V meets both.
     pins: [vin]
     cites:
@@ -60,7 +60,7 @@ gotchas:
     severity: info
     title: The ICSP header repeats D11, D12, D13 and RESET
     body: >-
-      The six-pin ICSP header at the end of the board carries the same SPI signals as D11, D12 and D13, plus
+      The six-pin ICSP header at the end of the board carries the same [[SPI]] signals as D11, D12 and D13, plus
       RESET, 5 V and GND.
     pins: [icsp-cipo, icsp-sck, icsp-copi, icsp-reset]
     cites:
@@ -81,7 +81,7 @@ gotchas:
     severity: caution
     title: With a voltage on AREF, use only the external reference
     body: >-
-      If a voltage source feeds AREF, set the analog reference to external in code and keep it there. The
+      If a voltage source feeds [[AREF]], set the analog reference to external in code and keep it there. The
       chip's other references, AVCC and 1.1 V, would be shorted to that source. With nothing on AREF, the code
       may switch between AVCC and 1.1 V.
     pins: [aref]
@@ -94,7 +94,7 @@ gotchas:
     body: >-
       A6 and A7 are the ATmega328P's ADC6 and ADC7 inputs, which have no digital port. The Arduino core lists
       only 20 digital pins, D0 to D19, so these two work with analogRead only. The user manual's pin table
-      calls them GPIO, which they are not.
+      calls them [[GPIO]], which they are not.
     pins: [a6, a7]
     cites:
       - { source: s4, page: 12 }

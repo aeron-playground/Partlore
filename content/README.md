@@ -17,6 +17,9 @@ parts/<maker>/<part>/    one folder per part; the folder path is the part's id
   pins.yaml              every pin, by header (optional)
   gotchas.yaml           traps the datasheet doesn't make obvious (optional)
   article.md             a longer text in our own words (optional)
+glossary/                words the gotchas link to
+  terms.yaml             each word with a short definition, status
+  sources.yaml           the pages the definitions come from
 import/<importer>/       hints a person writes for an importer, one file per board
 ```
 
@@ -38,6 +41,12 @@ and underline mistakes while you type.
    - Open datasets: `ref`, the path inside the dataset.
 4. Leave out anything a document doesn't state clearly. Missing is better than wrong.
 5. Start with `status: { level: draft }` and run the checks below.
+
+## Glossary links
+
+Write `[[word]]` in a gotcha's `body` to link it to `glossary/terms.yaml`. The word must match a
+term's `term` or one of its `aliases`; upper and lower case don't matter. Links don't work in titles
+or definitions. Link a word once per gotcha, and only where the definition fits that board.
 
 ## Where headers sit (`edges`)
 

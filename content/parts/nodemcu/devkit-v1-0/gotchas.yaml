@@ -34,7 +34,7 @@ gotchas:
     severity: caution
     title: The RSV pin under A0 reads only 0 to 1.0 V
     body: >-
-      The pin printed RSV right under A0 is wired straight to the chip's ADC input, after the A0 divider. It
+      The pin printed RSV right under A0 is wired straight to the chip's [[ADC]] input, after the A0 divider. It
       measures only 0 to 1.0 V, so 3.3 V there is far out of range. Use A0 and leave this pin free.
     pins: [rsv-j1-2]
     cites:
@@ -46,7 +46,7 @@ gotchas:
     severity: info
     title: A0 reads 0 to 3.2 V
     body: >-
-      A0 goes through a 220k and 100k divider to the chip's ADC, which reads 0 to 1.0 V. So A0 reads full
+      A0 goes through a 220k and 100k divider to the chip's [[ADC]], which reads 0 to 1.0 V. So A0 reads full
       scale at 3.2 V.
     pins: [a0]
     cites:
@@ -69,7 +69,7 @@ gotchas:
     title: D0 is a limited pin
     body: >-
       D0 is GPIO16, which sits in the chip's real-time clock part. It cannot raise an interrupt, and the
-      NodeMCU makers give it no PWM, I2C or One-Wire.
+      NodeMCU makers give it no [[PWM]], [[I2C]] or One-Wire.
     pins: [d0]
     cites:
       - { source: s3, page: 10 }
@@ -152,7 +152,7 @@ gotchas:
     severity: info
     title: PWM and I2C work on more pins than listed
     body: >-
-      The NodeMCU makers name only D0 as lacking PWM and I2C, and the datasheet says its four PWM outputs can
+      The NodeMCU makers name only D0 as lacking [[PWM]] and [[I2C]], and the datasheet says its four PWM outputs can
       be extended. So the PWM and I2C pins listed here are the defaults, not the only choices.
     pins: [d1, d2, d3, d4, d5, d6, d7, d8, rx, tx]
     cites:

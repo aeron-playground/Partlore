@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=../schema/glossary.schema.json
+status:
+  level: checked
+  checked_on: 2026-12-26
+  against: [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10]
+terms:
+  - id: adc
+    term: ADC
+    definition: >-
+      Short for analog-to-digital converter: the part of a chip that measures the voltage on an input
+      pin and turns it into a number for your program. The range of that number depends on the chip. On
+      the ESP32, with its default of 12 bits, it runs from 0 to 4095.
+    cites:
+      - { source: s2, section: "Overview" }
+      - { source: s2, section: "ADC Conversion" }
+  - id: aref
+    term: AREF
+    definition: >-
+      The analog reference pin on many Arduino boards. A voltage you feed in here becomes the top of the
+      range that analogRead() measures. On a 5 V board, keep it between 0 and 5 V. Select the external
+      reference in code before the first reading. Otherwise the chip's own reference is shorted to your
+      voltage, which can damage the chip.
+    cites:
+      - { source: s4, section: "Description" }
+      - { source: s4, section: "Notes and Warnings" }
+  - id: bootsel
+    term: BOOTSEL
+    definition: >-
+      The button on Raspberry Pi Pico boards for loading new firmware. Hold it while you connect the
+      board to a computer, and the board shows up as a USB drive that takes a program file. This mode
+      sits in the chip's read-only memory, so loading a program can't erase it.
+    cites:
+      - { source: s6, section: "Debug using a Pico-series device" }
+      - { source: s6, section: "Reset flash memory" }
+  - id: gpio
+    term: GPIO
+    aliases: [GPIO pin, GPIO pins]
+    definition: >-
+      Short for general-purpose input/output: a pin your program can set up to read a signal or to drive
+      one. It can also be connected to a hardware block inside the chip instead. Some chips have pins
+      that work as inputs only, such as GPIO34 to GPIO39 on the original ESP32.
+    cites:
+      - { source: s1, section: "GPIO Summary" }
+      - { source: s1, section: "IO Configuration" }
+  - id: i2c
+    term: I²C
+    aliases: [I2C]
+    definition: >-
+      Short for Inter-Integrated Circuit: a way to connect one controller to several devices over the
+      same two wires. SCL carries the clock and SDA carries the data. Each device has its own address,
+      so only the one being called answers.
+    cites:
+      - { source: s7, section: "Introduction" }
+      - { source: s7, section: "What Is I2C?" }
+  - id: pwm
+    term: PWM
+    definition: >-
+      Short for pulse-width modulation: switching a pin on and off so fast that the result acts like a
+      voltage in between. The larger the share of time the pin is on, called the duty cycle, the
+      stronger the effect, for example a brighter LED. The pin itself still switches between 0 V and its
+      full voltage.
+    cites:
+      - { source: s10, section: "Basics of PWM (Pulse Width Modulation)" }
+  - id: spi
+    term: SPI
+    definition: >-
+      Short for Serial Peripheral Interface: a link between one controller and one or more devices. The
+      devices normally share a clock wire (SCK) and one data wire for each direction (COPI and CIPO).
+      Each device also has its own chip select wire (CS, once called SS), which tells it when to
+      listen.
+    cites:
+      - { source: s8, section: "Serial Peripheral Interface (SPI)" }
+  - id: strapping-pin
+    term: strapping pin
+    aliases: [strapping pins]
+    definition: >-
+      A pin the chip reads at power-up or reset to choose how it starts, for example whether to run your
+      program or wait for new firmware. Afterwards it works like any other pin. A circuit that pulls it
+      the wrong way at that moment can keep your program from starting.
+    cites:
+      - { source: s3, section: "Strapping Pins" }
+  - id: uart
+    term: UART
+    aliases: [serial port, serial ports]
+    definition: >-
+      Short for universal asynchronous receiver-transmitter: a serial link that sends data one bit at a
+      time, out on TX and in on RX. The two sides share no clock, so both must be set to the same speed,
+      called the baud rate. They also need a common ground.
+    cites:
+      - { source: s9, section: "Universal Asynchronous Receiver-Transmitter (UART)" }
+      - { source: s9, section: "How UART Works" }
+      - { source: s9, section: "Timing and Synchronization" }
+  - id: vbus
+    term: VBUS
+    definition: >-
+      The 5 V that a USB port supplies to a board. Some boards bring it out on a pin, such as pin 40 of
+      a Raspberry Pi Pico.
+    cites:
+      - { source: s6, section: "Pin functions" }
+  - id: vin
+    term: VIN
+    definition: >-
+      Short for voltage in. On Arduino boards this pin leads straight to the input of the board's
+      voltage regulator, so you can power the board from a regulated external supply here. The allowed
+      voltage differs from board to board. The pin has no protection against a supply connected the
+      wrong way round. If a barrel jack powers the board, VIN carries that voltage out.
+    cites:
+      - { source: s5, section: "Powering Alternatives" }
+      - { source: s5, section: "VIN Pin" }
+  - id: vsys
+    term: VSYS
+    definition: >-
+      The system supply input of a Raspberry Pi Pico board, on pin 39. You can power the board here
+      instead of over USB. Raspberry Pi's guide gives 2 to 5 V for it.
+    cites:
+      - { source: s6, section: "Pin functions" }
+      - { source: s6, section: "Debug connector (SWD)" }

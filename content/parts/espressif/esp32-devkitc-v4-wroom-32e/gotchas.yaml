@@ -78,7 +78,7 @@ gotchas:
     severity: caution
     title: TX and RX are shared with the USB serial port
     body: >-
-      TX and RX connect to the board's CP2102N USB-to-UART chip, which uploads firmware and shows
+      TX and RX connect to the board's CP2102N USB-to-[[UART]] chip, which uploads firmware and shows
       logs over USB.
     pins: [gpio1, gpio3]
     cites:
@@ -107,7 +107,7 @@ gotchas:
     title: Wi-Fi also uses the ADC2 pins' converter
     body: >-
       These pins read through the ESP32's ADC2 unit, which the Wi-Fi driver also uses. While
-      another driver is using the ADC, a read can fail with ESP_ERR_TIMEOUT, and its value is not
+      another driver is using the [[ADC]], a read can fail with ESP_ERR_TIMEOUT, and its value is not
       valid. On this board, ESP-IDF's one-shot ADC mode can't use GPIO0 at all, because the board
       uses it for automatic flashing.
     pins: [gpio0, gpio2, gpio4, gpio12, gpio13, gpio14, gpio15, gpio25, gpio26, gpio27]

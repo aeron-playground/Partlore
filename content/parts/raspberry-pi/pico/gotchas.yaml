@@ -8,7 +8,7 @@ gotchas:
     severity: danger
     title: The GPIO pins are 3.3 V only
     body: >-
-      The board's GPIO runs at a fixed 3.3 V. On the RP2040, more than 0.5 V above that supply can damage
+      The board's [[GPIO]] runs at a fixed 3.3 V. On the RP2040, more than 0.5 V above that supply can damage
       a pin, and a high input should be no more than 0.3 V above it. Use a level shifter or a divider for
       5 V signals.
     pins: [gp0, gp1, gp2, gp3, gp4, gp5, gp6, gp7, gp8, gp9, gp10, gp11, gp12, gp13, gp14, gp15, gp16, gp17, gp18, gp19, gp20, gp21, gp22, gp26, gp27, gp28]
@@ -20,7 +20,7 @@ gotchas:
     severity: danger
     title: A lithium cell on VSYS needs a protection circuit
     body: >-
-      A lithium-ion cell on VSYS needs a protection circuit, built in or added. It has to stop
+      A lithium-ion cell on [[VSYS]] needs a protection circuit, built in or added. It has to stop
       over-charge, deep discharge and too much current, and block charging when the cell is too hot or too
       cold. Without one, the cell can burn or explode.
     pins: [vsys]
@@ -30,7 +30,7 @@ gotchas:
     severity: caution
     title: GP26 to GP28 have a diode to 3.3 V
     body: >-
-      Keep these ADC pins within about 0.3 V above 3.3 V. If the RP2040 has no power, for example with
+      Keep these [[ADC]] pins within about 0.3 V above 3.3 V. If the RP2040 has no power, for example with
       3V3_EN grounded, a voltage on them pushes current through that diode and feeds the 3.3 V rail. GP0
       to GP22 and the debug pins don't have this restriction while the RP2040 is unpowered, up to 3.63 V.
     pins: [gp26, gp27, gp28]
@@ -43,7 +43,7 @@ gotchas:
     severity: caution
     title: All GPIO pins together may source only 50 mA
     body: >-
-      Each GPIO drives 4 mA by default, and software can pick 2, 8 or 12 mA instead. That setting is the
+      Each [[GPIO]] drives 4 mA by default, and software can pick 2, 8 or 12 mA instead. That setting is the
       current at which the output voltage stays within spec, not a hard limit. All GPIO and QSPI pins
       together may source at most 50 mA and sink at most 50 mA.
     cites:
@@ -62,7 +62,7 @@ gotchas:
     severity: info
     title: Grounding 3V3_EN switches off the 3.3 V supply and the RP2040
     body: >-
-      3V3_EN is the regulator's enable input, pulled up to VSYS. Shorting it to ground turns off the 3.3 V
+      3V3_EN is the regulator's enable input, pulled up to [[VSYS]]. Shorting it to ground turns off the 3.3 V
       output and with it the RP2040.
     pins: [3v3-en, 3v3-out]
     cites:
@@ -76,7 +76,7 @@ gotchas:
       of about 30 mV. For better readings, add a 3.0 V shunt reference such as an LM4040 from ADC_VREF to
       ground: the range becomes 0 to 3.0 V and the reference draws about 1.5 mA all the time. Driving
       GPIO23 high during measurements also makes the regulator quieter, at the cost of efficiency. To
-      power the ADC from its own voltage instead, remove R7 first and stay at or below 3.63 V. The ADC is
+      power the [[ADC]] from its own voltage instead, remove R7 first and stay at or below 3.63 V. The ADC is
       only qualified at 3.0 V and 3.3 V, though it should work down to about 2 V.
     pins: [adc-vref, gp26, gp27, gp28]
     cites:
@@ -86,7 +86,7 @@ gotchas:
     severity: info
     title: USB powers VSYS through a diode, so add other supplies the same way
     body: >-
-      VBUS reaches VSYS through a Schottky diode. A second supply of about 2.3 to 5.5 V should also reach
+      [[VBUS]] reaches [[VSYS]] through a Schottky diode. A second supply of about 2.3 to 5.5 V should also reach
       VSYS through a Schottky diode, so neither supply can feed the other. A P-channel MOSFET with its
       gate on VBUS also works, and cuts the second supply off while USB is present. Pick one with low
       on-resistance, so it drops less than a diode, and a threshold voltage well below the second supply's
@@ -100,8 +100,8 @@ gotchas:
     severity: info
     title: GPIO23, 24, 25 and 29 stay on the board
     body: >-
-      GPIO25 drives the on-board LED, GPIO24 reads whether VBUS is present, GPIO23 sets the regulator's
-      power-save mode, and GPIO29 measures VSYS divided by 3 on ADC3. Only 26 of the RP2040's 30 GPIOs
+      GPIO25 drives the on-board LED, GPIO24 reads whether [[VBUS]] is present, GPIO23 sets the regulator's
+      power-save mode, and GPIO29 measures [[VSYS]] divided by 3 on ADC3. Only 26 of the RP2040's 30 GPIOs
       reach the edge pads. GPIO23 and GPIO25 also reach test points.
     cites:
       - { source: s1, page: 8 }
@@ -122,7 +122,7 @@ gotchas:
     severity: info
     title: Hold BOOTSEL while plugging in USB to load a .uf2 file
     body: >-
-      To load new firmware over USB, keep BOOTSEL pressed while the board powers up, for example while you
+      To load new firmware over USB, keep [[BOOTSEL]] pressed while the board powers up, for example while you
       plug in the cable. A USB drive appears. Drop a .uf2 file on it, and the board writes it to flash and
       restarts. The USB loader sits in the chip's ROM, so nothing you flash can wipe it out.
     cites:
