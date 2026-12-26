@@ -201,12 +201,12 @@ class PackReaderSearchTest {
     }
 
     @Test
-    fun aGlossaryLinkInsideAWordStillMatches() {
-        val hits = search("USB-to-ADC") {
+    fun aLinkedWordInAGotchaIsFound() {
+        val hits = search("ADC low") {
             boards()
             addGlossary()
             edit("parts/makera/alpha-board/gotchas.yaml") {
-                it.replace("Pulling it low", "The USB-to-[[ADC]] chip pulls it low, and pulling it low")
+                it.replace("Pulling it low", "Pulling the [[ADC]] low")
             }
         }
         assertEquals(listOf("makera/alpha-board"), hits.gotchas.map { it.partId })

@@ -29,9 +29,7 @@ private const val PART_WORD =
         "OR p.id IN (SELECT part_id FROM part_alias WHERE alias LIKE ? ESCAPE '\\'))"
 
 private const val GOTCHA_WORD_ARGS = 2
-private const val GOTCHA_WORD =
-    // Without the glossary link marks, so a link inside a word still matches.
-    "(g.title LIKE ? ESCAPE '\\' OR REPLACE(REPLACE(g.body, '[[', ''), ']]', '') LIKE ? ESCAPE '\\')"
+private const val GOTCHA_WORD = "(g.title LIKE ? ESCAPE '\\' OR g.body LIKE ? ESCAPE '\\')"
 
 /** Answers one search by the rules in ADR 0014: "esp32 gpio 34" is GPIO34 on parts called esp32. */
 internal class SearchQueries(private val db: SQLiteConnection) {
