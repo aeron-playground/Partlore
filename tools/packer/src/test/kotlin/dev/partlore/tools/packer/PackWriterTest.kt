@@ -75,6 +75,13 @@ class PackWriterTest {
     }
 
     @Test
+    fun aDisputedGlossaryStaysOutOfReleasePacks() {
+        fixture.addGlossary()
+        fixture.edit(GLOSSARY_TERMS) { it.replace("level: checked", "level: disputed\n  note: Two guides disagree.") }
+        assertEquals("0", single(pack(Mode.RELEASE), "SELECT count(*) FROM term"))
+    }
+
+    @Test
     fun previewPacksCarryADraftGlossary() {
         fixture.addGlossary()
         fixture.edit(GLOSSARY_TERMS) { it.replace("level: checked", "level: draft") }

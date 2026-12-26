@@ -45,8 +45,8 @@ and underline mistakes while you type.
 ## Glossary links
 
 Write `[[word]]` in a gotcha's `body` to link it to `glossary/terms.yaml`. The word must match a
-term's `term` or one of its `aliases`; upper and lower case don't matter. Links don't work in titles
-or definitions. Link a word once per gotcha, and only where the definition fits that board.
+term's `term` or one of its `aliases`; upper and lower case don't matter. Links only work
+in a gotcha's body. Link a word once per gotcha, and only where the definition fits that board.
 
 ## Where headers sit (`edges`)
 
@@ -110,6 +110,9 @@ with local changes. See [ADR 0013](../docs/adr/0013-importers-write-facts-people
 
 `part.yaml`, `pins.yaml` and `gotchas.yaml` each have their own status. Gotchas are written by
 people, so `gotchas.yaml` is never `imported`.
+
+`glossary/terms.yaml` has one status for all terms and is never `imported` either. The app can't mark a
+term as disputed yet, so a release pack needs the glossary to be `checked` or `verified`.
 
 ## Commands
 

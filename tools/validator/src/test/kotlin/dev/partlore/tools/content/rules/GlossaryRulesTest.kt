@@ -66,6 +66,34 @@ class GlossaryRulesTest {
     }
 
     @Test
+    fun aLinkInPartTextIsAProblem() {
+        val part = "$BOARD_DIR/part.yaml"
+        fixture.edit(part) {
+            it.replace("exists only in tests", "exists only in [[ADC]] tests")
+                .replace("select: \"ADDR to GND\"", "select: \"[[ADC]] to GND\"")
+                .replace("max: 3.9,", "max: 3.9, condition: \"[[ADC]] on\",")
+                .replace("  level: checked", "  level: checked\n  note: See [[ADC]]")
+        }
+        val problems = fixture.problems()
+        listOf("summary:", "address:", "max: 3.9", "level:").forEach {
+            assertProblem(problems, part, fixture.lineOf(part, it), ONLY_IN_BODIES)
+        }
+    }
+
+    @Test
+    fun aLinkInAPinNoteIsAProblem() {
+        val pins = "$BOARD_DIR/pins.yaml"
+        fixture.edit(pins) { it.replace("    safe: caution", "    safe: caution\n    note: Shared with [[ADC]]") }
+        assertProblem(fixture.problems(), pins, fixture.lineOf(pins, "- id: gpio0"), ONLY_IN_BODIES)
+    }
+
+    @Test
+    fun aLinkInATermNameIsAProblem() {
+        terms { it.replace("aliases: [GPIO pins]", "aliases: [\"[[GPIO pins]]\"]") }
+        assertProblem(fixture.problems(), GLOSSARY_TERMS, fixture.lineOf(GLOSSARY_TERMS, "- id: gpio"), ONLY_IN_BODIES)
+    }
+
+    @Test
     fun unclosedBracketsAreAProblem() {
         body("Pulling [[GPIO low at reset starts the bootloader.")
         assertProblem(fixture.problems(), gotchas, gotchaLine(), "gotcha boot-pin: a \"[[\" or \"]]\" without its pair")
@@ -137,8 +165,16 @@ class GlossaryRulesTest {
             fixture.problems(Mode.RELEASE),
             gotchas,
             fixture.lineOf(gotchas, "level:"),
-            "gotchas link to the glossary, but glossary/terms.yaml isn't checked yet",
+            NOT_CHECKED,
         )
+        assertNoProblems(fixture.problems(Mode.PREVIEW))
+    }
+
+    @Test
+    fun releaseRefusesADisputedGlossaryForLinkedGotchas() {
+        body("Pulling [[GPIO]] low at reset starts the bootloader.")
+        terms { it.replace("level: checked", "level: disputed\n  note: Two guides disagree.") }
+        assertProblem(fixture.problems(Mode.RELEASE), gotchas, fixture.lineOf(gotchas, "level:"), NOT_CHECKED)
         assertNoProblems(fixture.problems(Mode.PREVIEW))
     }
 
@@ -176,5 +212,10 @@ class GlossaryRulesTest {
             1,
             "unexpected file: glossary/ holds terms.yaml and sources.yaml",
         )
+    }
+
+    private companion object {
+        const val ONLY_IN_BODIES = "[[links]] only work in a gotcha's body"
+        const val NOT_CHECKED = "gotchas link to the glossary, but glossary/terms.yaml isn't checked"
     }
 }

@@ -2,9 +2,12 @@ package dev.partlore.tools.content.rules
 
 import dev.partlore.core.model.TermLinks
 import dev.partlore.tools.content.diag.Diagnostics
+import dev.partlore.tools.content.diag.Pos
 import dev.partlore.tools.content.model.Content
 import dev.partlore.tools.content.model.Glossary
 import dev.partlore.tools.content.model.Gotcha
+import dev.partlore.tools.content.model.Part
+import dev.partlore.tools.content.model.Scalar
 import dev.partlore.tools.content.model.Term
 import dev.partlore.tools.content.ship.Mode
 import dev.partlore.tools.content.ship.Shipping
@@ -19,11 +22,12 @@ object GlossaryRules {
         glossary?.let { terms(it, d) }
         val linked = glossary?.terms.orEmpty()
         content.parts.forEach { part -> part.gotchas?.gotchas?.forEach { links(it, linked, d) } }
+        content.parts.flatMap(::plainTexts).forEach { (pos, text) -> noLinks(pos, text, d) }
         // A draft glossary must not hide behind gotchas that already ship with links.
         if (mode == Mode.RELEASE && glossary != null && !Shipping.glossaryShips(glossary, mode)) {
             content.parts.filter { Shipping.gotchasShip(it, mode) }.mapNotNull { it.gotchas }
                 .filter { file -> file.gotchas.any { TermLinks.linkTexts(it.body).isNotEmpty() } }
-                .forEach { d.error(it.status.pos, "gotchas link to the glossary, but $TERMS isn't checked yet") }
+                .forEach { d.error(it.status.pos, "gotchas link to the glossary, but $TERMS isn't checked") }
         }
     }
 
@@ -31,7 +35,9 @@ object GlossaryRules {
         reportDuplicates(glossary.terms, { it.id }, { it.pos }, "term", d)
         reportDuplicates(glossary.sources, { it.id }, { it.pos }, "source", d)
         sharedWords(glossary.terms, d)
-        glossary.terms.filter { "[[" in it.definition || "]]" in it.definition }.forEach {
+        noLinks(glossary.status.pos, glossary.status.note, d)
+        glossary.terms.forEach { term -> noLinks(term.pos, (listOf(term.term) + term.aliases).joinToString(), d) }
+        glossary.terms.filter { hasMarks(it.definition) }.forEach {
             d.error(it.pos, "term ${it.id}: definitions can't hold [[links]] yet")
         }
         val sources = glossary.sources.associateBy { it.id }
@@ -48,6 +54,22 @@ object GlossaryRules {
         }
     }
 
+    // The app shows these as they are, so a link would appear as raw brackets.
+    private fun plainTexts(part: Part): List<Pair<Pos, String?>> =
+        listOf(part.at("name") to part.name, part.at("summary") to part.summary) +
+            listOfNotNull(part.status, part.pins?.status, part.gotchas?.status).map { it.pos to it.note } +
+            (part.specs + part.absoluteMax).flatMap { spec ->
+                listOf(spec.condition, (spec.value as? Scalar.Text)?.value).map { spec.pos to it }
+            } +
+            part.i2c.map { it.pos to it.select } +
+            part.pins?.pins.orEmpty().map { it.pos to it.note }
+
+    private fun noLinks(pos: Pos, text: String?, d: Diagnostics) {
+        if (text != null && hasMarks(text)) d.error(pos, "[[links]] only work in a gotcha's body")
+    }
+
+    private fun hasMarks(text: String): Boolean = "[[" in text || "]]" in text
+
     // A link must point to one term only, so no word may belong to two terms.
     private fun sharedWords(terms: List<Term>, d: Diagnostics) {
         terms.flatMap { term -> (listOf(term.term) + term.aliases).map { it.lowercase() to term } }
@@ -59,13 +81,11 @@ object GlossaryRules {
     }
 
     private fun links(gotcha: Gotcha, terms: List<Term>, d: Diagnostics) {
-        if ("[[" in gotcha.title || "]]" in gotcha.title) {
+        if (hasMarks(gotcha.title)) {
             d.error(gotcha.pos, "gotcha ${gotcha.id}: links go in the body, not the title")
         }
         val rest = TermLinks.PATTERN.replace(gotcha.body, "")
-        if ("[[" in rest ||
-            "]]" in rest
-        ) {
+        if (hasMarks(rest)) {
             d.error(gotcha.pos, "gotcha ${gotcha.id}: a \"[[\" or \"]]\" without its pair")
         }
         TermLinks.linkTexts(gotcha.body).filter { text -> terms.none { it.matches(text) } }.forEach {

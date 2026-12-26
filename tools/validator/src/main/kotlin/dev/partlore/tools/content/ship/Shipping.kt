@@ -11,6 +11,7 @@ enum class Mode { RELEASE, PREVIEW }
 object Shipping {
     private val PART_LEVELS = setOf(Level.IMPORTED, Level.CHECKED, Level.VERIFIED, Level.NEEDS_REVIEW, Level.DISPUTED)
     private val CHECKED_LEVELS = setOf(Level.CHECKED, Level.VERIFIED, Level.NEEDS_REVIEW, Level.DISPUTED)
+    private val GLOSSARY_LEVELS = setOf(Level.CHECKED, Level.VERIFIED)
 
     fun partShips(part: Part, mode: Mode): Boolean = mode == Mode.PREVIEW || part.status.level in PART_LEVELS
 
@@ -24,9 +25,9 @@ object Shipping {
         return level != null && partShips(part, mode) && (mode == Mode.PREVIEW || level in CHECKED_LEVELS)
     }
 
-    /** Like gotchas: release packs carry the glossary once it is checked. */
+    /** Stricter than gotchas: the app can't mark a term as disputed or needing review yet. */
     fun glossaryShips(glossary: Glossary?, mode: Mode): Boolean =
-        glossary != null && (mode == Mode.PREVIEW || glossary.status.level in CHECKED_LEVELS)
+        glossary != null && (mode == Mode.PREVIEW || glossary.status.level in GLOSSARY_LEVELS)
 
     fun articleShips(part: Part, mode: Mode): Boolean =
         part.article != null && partShips(part, mode) && (mode == Mode.PREVIEW || part.status.level in CHECKED_LEVELS)
