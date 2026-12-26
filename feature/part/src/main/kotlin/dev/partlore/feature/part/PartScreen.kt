@@ -79,6 +79,7 @@ internal class PartActions(
     val copy: (String) -> Unit,
     val goTo: (PartSection) -> Unit,
     val open: (PartLink) -> Unit,
+    val showTerm: (String) -> Unit = {},
 )
 
 @Composable
@@ -216,6 +217,7 @@ private fun rememberPartActions(
                 scope.launch { if (reduced) list.scrollToItem(index) else list.animateScrollToItem(index) }
             },
             open = open,
+            showTerm = { onSheet(PartSheet.Term(it)) },
         )
     }
 }

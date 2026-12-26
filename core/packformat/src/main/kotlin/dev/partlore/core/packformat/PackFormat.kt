@@ -5,7 +5,7 @@ package dev.partlore.core.packformat
  * Any change to [ddl] raises [SCHEMA_VERSION]. Citations are always source_id, page, section, ref.
  */
 object PackFormat {
-    const val SCHEMA_VERSION: Int = 2
+    const val SCHEMA_VERSION: Int = 3
     const val MANIFEST_FILE: String = "manifest.json"
     const val CONTENT_LICENSE: String = "CC-BY-SA-4.0"
 
@@ -137,6 +137,26 @@ object PackFormat {
             ) WITHOUT ROWID
             """.trimIndent(),
             "CREATE TABLE article (part_id TEXT PRIMARY KEY NOT NULL, markdown TEXT NOT NULL) WITHOUT ROWID",
+            """
+            CREATE TABLE term (id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL, definition TEXT NOT NULL) WITHOUT ROWID
+            """.trimIndent(),
+            """
+            CREATE TABLE term_alias (
+                term_id TEXT NOT NULL, seq INTEGER NOT NULL, alias TEXT NOT NULL, PRIMARY KEY (term_id, seq)
+            ) WITHOUT ROWID
+            """.trimIndent(),
+            """
+            CREATE TABLE term_cite (
+                term_id TEXT NOT NULL, seq INTEGER NOT NULL, source_id TEXT NOT NULL, page INTEGER, section TEXT,
+                ref TEXT, PRIMARY KEY (term_id, seq)
+            ) WITHOUT ROWID
+            """.trimIndent(),
+            """
+            CREATE TABLE term_source (
+                id TEXT PRIMARY KEY NOT NULL, type TEXT NOT NULL, title TEXT NOT NULL, publisher TEXT NOT NULL,
+                url TEXT NOT NULL, version TEXT, retrieved TEXT NOT NULL, sha256 TEXT, license TEXT NOT NULL
+            ) WITHOUT ROWID
+            """.trimIndent(),
             "CREATE VIRTUAL TABLE search USING fts5(part_id UNINDEXED, kind UNINDEXED, ref UNINDEXED, text, " +
                 "tokenize = 'trigram')",
         )

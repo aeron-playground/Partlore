@@ -34,7 +34,7 @@ gotchas:
     severity: info
     title: A0 reads 0 to 3.2 V
     body: >-
-      A0 goes through a 220k and 100k divider to the chip's ADC, which reads 0 to 1.0 V. LOLIN rates A0 for
+      A0 goes through a 220k and 100k divider to the chip's [[ADC]], which reads 0 to 1.0 V. LOLIN rates A0 for
       3.2 V at most.
     pins: [a0]
     cites:
@@ -47,7 +47,7 @@ gotchas:
     title: D0 is a limited pin
     body: >-
       D0 is GPIO16, which sits in the chip's real-time clock part. It cannot raise an interrupt, and LOLIN
-      lists no PWM, I2C or one-wire on it.
+      lists no [[PWM]], [[I2C]] or one-wire on it.
     pins: [d0]
     cites:
       - { source: s1, section: "Features" }
@@ -106,7 +106,7 @@ gotchas:
     severity: info
     title: V4.0.0 changed the plug and the print
     body: >-
-      V4.0.0 has USB-C instead of micro-USB and adds a 4-pin LOLIN I2C port on GPIO4 and GPIO5. It drops the D
+      V4.0.0 has USB-C instead of micro-USB and adds a 4-pin LOLIN [[I2C]] port on GPIO4 and GPIO5. It drops the D
       names from the top, so the pins are named only by the GPIO numbers on the back, and 5V is printed VBUS.
     cites:
       - { source: s1, section: "Features" }
@@ -127,7 +127,7 @@ gotchas:
     severity: info
     title: PWM and I2C work on more pins than listed
     body: >-
-      LOLIN lists PWM and I2C on every digital pin except D0, and the datasheet says its four PWM outputs can
+      LOLIN lists [[PWM]] and [[I2C]] on every digital pin except D0, and the datasheet says its four PWM outputs can
       be extended. So the PWM and I2C pins listed here are the defaults, not the only choices.
     pins: [d5, d6, d7, d8, tx, rx, d1, d2, d3, d4]
     cites:

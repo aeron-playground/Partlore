@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Glossary",
+  "description": "Words gotchas link to with [[word]], each with a short definition and its sources.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "terms"],
+  "properties": {
+    "status": { "description": "Check status of this file.", "$ref": "status.schema.json" },
+    "terms": {
+      "description": "One entry per word.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "term", "definition", "cites"],
+        "properties": {
+          "id": { "description": "Id, unique in the glossary.", "$ref": "common.schema.json#/$defs/slug" },
+          "term": { "description": "The word as written in a sentence.", "type": "string", "minLength": 1, "maxLength": 60 },
+          "aliases": {
+            "description": "Other ways a gotcha may write it, like a plural.",
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1, "maxLength": 60 }
+          },
+          "definition": { "description": "What it means, in our own words.", "type": "string", "minLength": 1, "maxLength": 400 },
+          "cites": { "description": "Where it is written down.", "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/cite" } }
+        }
+      }
+    }
+  }
+}

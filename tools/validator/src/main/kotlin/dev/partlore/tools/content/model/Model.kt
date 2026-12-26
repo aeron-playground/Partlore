@@ -191,6 +191,21 @@ data class SpecKey(
     val pos: Pos,
 )
 
+/** A glossary word; [term] is written as it appears in a sentence. */
+data class Term(
+    val id: String,
+    val term: String,
+    val aliases: List<String>,
+    val definition: String,
+    val cites: List<Citation>,
+    val pos: Pos,
+) {
+    /** True when a `[[text]]` link names this term or an alias, ignoring case. */
+    fun matches(text: String): Boolean = (listOf(term) + aliases).any { it.equals(text, ignoreCase = true) }
+}
+
+data class Glossary(val status: Status, val terms: List<Term>, val sources: List<Source>)
+
 data class Content(
     val version: String,
     val categories: List<Category>,
@@ -199,4 +214,6 @@ data class Content(
     val parts: List<Part>,
     /** Folders (maker/part) whose files could not be read; others may still point at them. */
     val unreadable: Set<String>,
+    /** null when content/glossary/ is missing or can't be read. */
+    val glossary: Glossary? = null,
 )

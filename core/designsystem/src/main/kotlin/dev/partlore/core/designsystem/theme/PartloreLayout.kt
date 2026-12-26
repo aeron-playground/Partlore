@@ -26,6 +26,12 @@ object PartloreLayout {
     val pinDotLarge = 36.dp
     val pinRing = 2.dp
     val pinDash = 4.dp
+
+    // The dotted underline under a glossary word.
+    val termDash = 2.dp
+    val termGap = 2.dp
+    val termStroke = 1.dp
+    val termOffset = 2.dp
     val pinBadge = 14.dp
     val pinDetailsWidth = 360.dp
     val pinoutPreviewHeight = 240.dp

@@ -27,3 +27,5 @@ import kotlinx.serialization.Serializable
 @Serializable data class CompareKey(val partId: String? = null) : NavKey
 
 @Serializable data object PickerKey : NavKey
+
+@Serializable data object GlossaryKey : NavKey

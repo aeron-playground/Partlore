@@ -39,4 +39,8 @@
     <string name="pl_pin_glyph_input">IN</string>
     <string name="pl_pin_glyph_uart">TX</string>
     <string name="pl_pin_glyph_touch">T</string>
+    <string name="pl_place_page">page %d</string>
+    <string name="pl_place_section">section %s</string>
+    <string name="pl_place_ref">entry %s</string>
+    <string name="pl_term_also_called">Also called %1$s</string>
 </resources>

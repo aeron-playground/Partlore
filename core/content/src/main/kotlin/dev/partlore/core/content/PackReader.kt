@@ -7,6 +7,7 @@ import dev.partlore.core.model.CategoryPage
 import dev.partlore.core.model.CategoryTile
 import dev.partlore.core.model.ContentProblem
 import dev.partlore.core.model.ContentResult
+import dev.partlore.core.model.GlossaryTerm
 import dev.partlore.core.model.LibraryHome
 import dev.partlore.core.model.PartCard
 import dev.partlore.core.model.PartPage
@@ -21,7 +22,7 @@ class PackReader private constructor(private val db: SQLiteConnection) : AutoClo
         val categories = categories()
         val counts = directCounts()
         return LibraryHome(
-            isPreview = meta("preview") == "1",
+            isPreview = db.meta("preview") == "1",
             partCount = counts.values.sum(),
             starterBoards = CardQueries(db).where("kind = 'board'", limit = STARTER_BOARDS),
             categories = categories.filter {
@@ -51,20 +52,18 @@ class PackReader private constructor(private val db: SQLiteConnection) : AutoClo
         )
     }
 
-    fun part(id: String): PartPage? = PartQueries(db).part(id, meta("pack_version").orEmpty())
+    fun part(id: String): PartPage? = PartQueries(db).part(id, db.meta("pack_version").orEmpty())
 
-    fun pinout(partId: String): Pinout? = PartQueries(db).pinout(partId, meta("pack_version").orEmpty())
+    fun pinout(partId: String): Pinout? = PartQueries(db).pinout(partId, db.meta("pack_version").orEmpty())
 
     fun search(text: String): SearchResults = SearchQueries(db).search(text)
+
+    fun glossary(): List<GlossaryTerm> = GlossaryQueries(db).all()
 
     /** Cards for [ids] in that order. IDs the pack doesn't have are skipped. */
     fun cards(ids: List<String>): List<PartCard> = CardQueries(db).byIds(ids)
 
     override fun close() = db.close()
-
-    private fun meta(key: String): String? = db.query("SELECT value FROM meta WHERE key = ?", listOf(key)) {
-        it.text()
-    }.firstOrNull()
 
     private fun categories(): List<CategoryRow> = db.query("SELECT id, parent_id, name, sort FROM category") {
         CategoryRow(it.text(), it.textOrNull(), it.text(), it.intOrNull())
@@ -137,3 +136,6 @@ class PackReader private constructor(private val db: SQLiteConnection) : AutoClo
         }
     }
 }
+
+private fun SQLiteConnection.meta(key: String): String? =
+    query("SELECT value FROM meta WHERE key = ?", listOf(key)) { it.text() }.firstOrNull()

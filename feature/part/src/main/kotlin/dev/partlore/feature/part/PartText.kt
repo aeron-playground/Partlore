@@ -3,19 +3,13 @@ package dev.partlore.feature.part
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
+import dev.partlore.core.designsystem.components.citePlace
 import dev.partlore.core.model.Cite
 import dev.partlore.core.model.FiveVoltTolerance
 import dev.partlore.core.model.SourceItem
 import dev.partlore.core.model.VerificationLevel
 
 private const val LINK_ONLY = "link-only"
-
-/** Where in its source a value is: "page 28", "section Power options" or "entry pins.p12". */
-@Composable
-internal fun citePlace(cite: Cite): String = cite.page?.let { stringResource(R.string.part_place_page, it) }
-    ?: cite.section?.let { stringResource(R.string.part_place_section, it) }
-    ?: cite.ref?.let { stringResource(R.string.part_place_ref, it) }
-    ?: ""
 
 internal fun sourceTitle(cite: Cite, sources: List<SourceItem>): String =
     sources.firstOrNull { it.id == cite.sourceId }?.title ?: cite.sourceId
@@ -24,13 +18,6 @@ internal fun sourceTitle(cite: Cite, sources: List<SourceItem>): String =
 @Composable
 internal fun sourceDescription(cite: Cite, sources: List<SourceItem>): String =
     stringResource(R.string.part_source_for, sourceTitle(cite, sources), citePlace(cite))
-
-/** A gotcha's source chip: "Datasheet · page 13". */
-@Composable
-internal fun citeChip(cite: Cite, sources: List<SourceItem>): String {
-    val type = sources.firstOrNull { it.id == cite.sourceId }?.type ?: cite.sourceId
-    return "${type.replace('-', ' ').replaceFirstChar { it.uppercase() }} · ${citePlace(cite)}"
-}
 
 @Composable
 internal fun licenceText(license: String): String = if (license ==

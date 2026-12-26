@@ -21,6 +21,7 @@ import dev.partlore.core.designsystem.components.PlGotchaCard
 import dev.partlore.core.designsystem.components.PlPinoutPreview
 import dev.partlore.core.designsystem.components.PlSpecRow
 import dev.partlore.core.designsystem.components.PlSpecTable
+import dev.partlore.core.designsystem.components.citeChip
 import dev.partlore.core.designsystem.components.rememberBoardPins
 import dev.partlore.core.designsystem.theme.PartloreLayout
 import dev.partlore.core.designsystem.theme.PartloreTheme
@@ -119,6 +120,7 @@ private fun GotchasBlock(page: PartPage, actions: PartActions, modifier: Modifie
                 pins = gotcha.pins,
                 sources = gotcha.cites.map { citeChip(it, page.sources) },
                 onSource = { actions.showSource(gotcha.cites[it]) },
+                onTerm = actions.showTerm,
             )
         }
     }

@@ -25,6 +25,7 @@ class PackWriter(private val driver: BundledSQLiteDriver = BundledSQLiteDriver()
             Rows(db).use { rows ->
                 rows.meta(content, mode, contentSha256, parts.size)
                 rows.shared(content)
+                content.glossary?.takeIf { Shipping.glossaryShips(it, mode) }?.let { rows.glossary(it) }
                 parts.forEach { rows.part(it, mode, keys) }
             }
             db.execSQL("COMMIT")

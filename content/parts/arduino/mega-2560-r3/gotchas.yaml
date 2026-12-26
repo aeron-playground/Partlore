@@ -28,7 +28,7 @@ gotchas:
     severity: caution
     title: I²C is on D20 and D21, not A4 and A5
     body: >-
-      I²C is on D20 (SDA) and D21 (SCL). The same two signals repeat on the SDA and SCL pins next to AREF. The
+      [[I²C]] is on D20 (SDA) and D21 (SCL). The same two signals repeat on the SDA and SCL pins next to AREF. The
       UNO has I²C on A4 and A5, but on the Mega those pins have none. The board pulls both lines up to 5 V
       with 10 kΩ resistors.
     pins: [d20, d21, sda, scl, a4, a5]
@@ -43,7 +43,7 @@ gotchas:
     severity: caution
     title: SPI is on D50 to D53, not D10 to D13
     body: >-
-      SPI is on D50 (CIPO), D51 (COPI), D52 (SCK) and D53 (SS), and on the ICSP header. The UNO has SPI on D10
+      [[SPI]] is on D50 (CIPO), D51 (COPI), D52 (SCK) and D53 (SS), and on the ICSP header. The UNO has SPI on D10
       to D13, but on the Mega those pins have none.
     pins: [d50, d51, d52, d53, icsp-cipo, icsp-copi, icsp-sck, d10, d11, d12, d13]
     cites:
@@ -55,7 +55,7 @@ gotchas:
     severity: caution
     title: VIN takes 7 to 12 V
     body: >-
-      VIN feeds the board's LD1117 5 V regulator. The user manual recommends 7 to 12 V on VIN or the DC jack,
+      [[VIN]] feeds the board's LD1117 5 V regulator. The user manual recommends 7 to 12 V on VIN or the DC jack,
       and Arduino's pinout gives a wider 6 to 20 V. Staying within 7 to 12 V meets both.
     pins: [vin]
     cites:
@@ -96,7 +96,7 @@ gotchas:
     severity: caution
     title: With a voltage on AREF, use only the external reference
     body: >-
-      If a voltage source feeds AREF, set the analog reference to external in code and keep it there. The
+      If a voltage source feeds [[AREF]], set the analog reference to external in code and keep it there. The
       chip's other references, AVCC, 1.1 V and 2.56 V, would be shorted to that source. With nothing on AREF,
       the code may switch between AVCC, 1.1 V and 2.56 V.
     pins: [aref]
@@ -107,7 +107,7 @@ gotchas:
     severity: info
     title: Four serial ports, and only port 0 is shared with USB
     body: >-
-      The Mega has four hardware serial ports. Port 0 is on D0 (RX0) and D1 (TX0) and is shared with the USB
+      The Mega has four hardware [[serial ports]]. Port 0 is on D0 (RX0) and D1 (TX0) and is shared with the USB
       link. Port 1 is on D19 (RX1) and D18 (TX1), port 2 on D17 (RX2) and D16 (TX2), and port 3 on D15 (RX3)
       and D14 (TX3). Ports 1 to 3 do not reach the USB serial chip.
     pins: [d0, d1, d14, d15, d16, d17, d18, d19]

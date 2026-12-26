@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="glossary_title">Glossary</string>
+    <string name="glossary_empty">No terms in this pack yet.</string>
+</resources>

@@ -13,15 +13,16 @@ object LicenceRules {
 
     private val NON_COMMERCIAL_OR_NO_CHANGES = Regex("(^|-)(NC|ND)(-|$)")
 
-    fun check(content: Content, d: Diagnostics) = content.parts.flatMap { it.sources }.forEach { source ->
-        licenceProblem(source.license)?.let { d.error(source.pos, "source ${source.id}: $it") }
-        if (source.type in PDF_TYPES && (source.version == null || source.sha256 == null)) {
-            d.error(
-                source.pos,
-                "source ${source.id} is a ${source.type}: add version and the sha256 of the exact PDF",
-            )
+    fun check(content: Content, d: Diagnostics) =
+        (content.parts.flatMap { it.sources } + content.glossary?.sources.orEmpty()).forEach { source ->
+            licenceProblem(source.license)?.let { d.error(source.pos, "source ${source.id}: $it") }
+            if (source.type in PDF_TYPES && (source.version == null || source.sha256 == null)) {
+                d.error(
+                    source.pos,
+                    "source ${source.id} is a ${source.type}: add version and the sha256 of the exact PDF",
+                )
+            }
         }
-    }
 
     private fun licenceProblem(licence: String): String? = when {
         licence in ALLOWED -> null

@@ -2,6 +2,7 @@ package dev.partlore.core.content
 
 import dev.partlore.core.model.CategoryPage
 import dev.partlore.core.model.ContentResult
+import dev.partlore.core.model.GlossaryTerm
 import dev.partlore.core.model.LibraryHome
 import dev.partlore.core.model.PartCard
 import dev.partlore.core.model.PartPage
@@ -20,6 +21,9 @@ interface ContentRepository {
 
     /** What the pack holds for [text], as typed. Blank text finds nothing. */
     suspend fun search(text: String): ContentResult<SearchResults>
+
+    /** Every glossary term, A to Z. A pack without terms gives an empty list. */
+    suspend fun glossary(): ContentResult<List<GlossaryTerm>>
 
     /** Cards for [ids] in that order. IDs the pack doesn't have are skipped. */
     suspend fun cards(ids: List<String>): ContentResult<List<PartCard>>

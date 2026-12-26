@@ -34,6 +34,7 @@ fun PlGotchaCard(
     pins: List<String> = emptyList(),
     sources: List<String> = emptyList(),
     onSource: (Int) -> Unit = {},
+    onTerm: ((String) -> Unit)? = null,
 ) {
     val colors = PartloreTheme.colors
     val spacing = PartloreTheme.spacing
@@ -58,7 +59,7 @@ fun PlGotchaCard(
                 Text(stringResource(severity.labelRes()), style = PartloreTheme.typography.label, color = accent)
             }
             Text(title, style = PartloreTheme.typography.title, color = colors.textPrimary)
-            Text(body, style = PartloreTheme.typography.bodyM, color = colors.textPrimary)
+            PlTermText(body, onTerm = onTerm)
             if (pins.isNotEmpty()) {
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(spacing.space4),

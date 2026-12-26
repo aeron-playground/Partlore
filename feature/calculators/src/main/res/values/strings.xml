@@ -35,6 +35,9 @@
     <string name="calc_tools_picker_detail">Answer 4 questions, see the boards that fit.</string>
     <string name="calc_tools_led_detail">The resistor for an LED, from supply, LED voltage and current.</string>
     <string name="calc_tools_divider_detail">V out from two resistors, or the pair for a target voltage.</string>
+    <string name="calc_tools_learn">Learn</string>
+    <string name="calc_glossary_title">Glossary</string>
+    <string name="calc_tools_glossary_detail">Short meanings of words like strapping pin, each with a source.</string>
 
     <!-- LED resistor -->
     <string name="calc_led_title">LED resistor</string>

@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=../schema/sources.schema.json
+sources:
+  - id: s1
+    type: web-doc
+    title: "ESP-IDF Programming Guide, GPIO & RTC GPIO (ESP32)"
+    publisher: Espressif Systems
+    url: https://docs.espressif.com/projects/esp-idf/en/v6.1.1/esp32/api-reference/peripherals/gpio.html
+    version: "v6.1.1"
+    retrieved: 2026-12-26
+    license: link-only
+  - id: s2
+    type: web-doc
+    title: "ESP-IDF Programming Guide, Analog to Digital Converter (ESP32)"
+    publisher: Espressif Systems
+    url: https://docs.espressif.com/projects/esp-idf/en/v6.1.1/esp32/api-reference/peripherals/adc/index.html
+    version: "v6.1.1"
+    retrieved: 2026-12-26
+    license: link-only
+  - id: s3
+    type: web-doc
+    title: "ESP Hardware Design Guidelines, Schematic Checklist (ESP32)"
+    publisher: Espressif Systems
+    url: https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html
+    version: "latest, source commit 8f537c0"
+    retrieved: 2026-12-26
+    license: link-only
+  - id: s4
+    type: web-doc
+    title: "Arduino Language Reference, analogReference()"
+    publisher: Arduino
+    url: https://docs.arduino.cc/language-reference/en/functions/analog-io/analogReference/
+    version: "last changed 2025-05-09"
+    retrieved: 2026-12-26
+    license: link-only
+  - id: s5
+    type: web-doc
+    title: "Powering Alternatives for Arduino Boards"
+    publisher: Arduino
+    url: https://docs.arduino.cc/learn/electronics/power-pins/
+    version: "latest, source commit 35a348a"
+    retrieved: 2026-12-26
+    license: link-only
+  - id: s6
+    type: web-doc
+    title: "Raspberry Pi Documentation, Pico microcontroller boards"
+    publisher: Raspberry Pi Ltd
+    url: https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html
+    version: "latest, source commit 691dd27"
+    retrieved: 2026-12-26
+    license: link-only
+  - id: s7
+    type: web-doc
+    title: "Inter-Integrated Circuit (I2C) Protocol"
+    publisher: Arduino
+    url: https://docs.arduino.cc/learn/communication/wire/
+    version: "latest, source commit 35a348a"
+    retrieved: 2026-12-26
+    license: link-only
+  - id: s8
+    type: web-doc
+    title: "Arduino & Serial Peripheral Interface (SPI)"
+    publisher: Arduino
+    url: https://docs.arduino.cc/learn/communication/spi/
+    version: "latest, source commit 35a348a"
+    retrieved: 2026-12-26
+    license: link-only
+  - id: s9
+    type: web-doc
+    title: "Universal Asynchronous Receiver-Transmitter (UART)"
+    publisher: Arduino
+    url: https://docs.arduino.cc/learn/communication/uart/
+    version: "latest, source commit 35a348a"
+    retrieved: 2026-12-26
+    license: link-only
+  - id: s10
+    type: web-doc
+    title: "Basics of PWM (Pulse Width Modulation)"
+    publisher: Arduino
+    url: https://docs.arduino.cc/learn/microcontrollers/analog-output/
+    version: "latest, source commit 35a348a"
+    retrieved: 2026-12-26
+    license: link-only
+  - id: s11
+    type: datasheet
+    title: "Raspberry Pi Pico Datasheet"
+    publisher: "Raspberry Pi Ltd"
+    url: "https://pip-assets.raspberrypi.com/categories/610-raspberry-pi-pico/documents/RP-008307-DS-3-pico-datasheet.pdf"
+    version: "build d9d02bdfeecd, 2026-11-19"
+    retrieved: "2026-12-22"
+    sha256: "bc6c12c43cba947c61e76331fc6c0a9f979545ff50699b8934adcbc39d4410eb"
+    license: link-only

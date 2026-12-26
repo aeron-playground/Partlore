@@ -34,12 +34,17 @@ import dev.partlore.core.designsystem.components.PlSectionTitle
 import dev.partlore.core.designsystem.components.PlSpecRow
 import dev.partlore.core.designsystem.components.PlSpecTable
 import dev.partlore.core.designsystem.components.PlStatusBadge
+import dev.partlore.core.designsystem.components.PlTermDefinition
+import dev.partlore.core.designsystem.components.PlTermText
 import dev.partlore.core.designsystem.components.plCompareLayout
 import dev.partlore.core.designsystem.components.plMatchStyle
 import dev.partlore.core.designsystem.theme.PartloreTheme
+import dev.partlore.core.model.Cite
 import dev.partlore.core.model.ContentProblem
 import dev.partlore.core.model.ContentResult
+import dev.partlore.core.model.GlossaryTerm
 import dev.partlore.core.model.Severity
+import dev.partlore.core.model.SourceItem
 import dev.partlore.core.model.VerificationLevel
 
 /** The components that show content, with made-up sample values. */
@@ -52,6 +57,7 @@ fun ContentCatalog(modifier: Modifier = Modifier) {
     ) {
         ListSamples()
         PartPageSamples()
+        TermSamples()
         CompareSamples()
         PlErrorState(ContentResult.Failed(ContentProblem.Damaged, "sample"))
     }
@@ -168,5 +174,39 @@ private fun PartPageSamples(modifier: Modifier = Modifier) {
             sources = listOf("Datasheet · p. 13"),
         )
         PlGotchaCard("Boot plus Reset starts download mode", "Hold Boot and press Reset.", Severity.Info)
+    }
+}
+
+private val sampleTerm =
+    GlossaryTerm(
+        "strapping-pin",
+        "strapping pin",
+        listOf("strapping pins"),
+        "A pin the chip reads at reset to choose how it starts, " +
+            "such as running your program or waiting for new firmware.",
+        listOf(Cite("g1", null, "Strapping pins", null)),
+        listOf(
+            SourceItem(
+                "g1",
+                "web-doc",
+                "Example Glossary Guide",
+                "Example Labs",
+                "https://example.com/glossary",
+                null,
+                "2026-10-04",
+                "link-only",
+            ),
+        ),
+    )
+
+// A glossary link in running text, and the definition its sheet shows.
+@Composable
+private fun TermSamples(modifier: Modifier = Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(PartloreTheme.spacing.space12)) {
+        PlTermText(
+            "Keep IO0 high at reset. It is one of the chip's [[strapping pins]], read once at power-up.",
+            onTerm = {},
+        )
+        PlTermDefinition(sampleTerm, onOpenSource = {})
     }
 }

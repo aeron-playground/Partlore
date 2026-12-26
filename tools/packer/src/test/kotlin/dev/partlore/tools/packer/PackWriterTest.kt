@@ -6,6 +6,7 @@ import dev.partlore.tools.content.ship.Mode
 import dev.partlore.tools.content.testing.ContentFixture
 import dev.partlore.tools.content.testing.ContentFixture.Companion.BOARD
 import dev.partlore.tools.content.testing.ContentFixture.Companion.BOARD_DIR
+import dev.partlore.tools.content.testing.ContentFixture.Companion.GLOSSARY_TERMS
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
@@ -42,6 +43,49 @@ class PackWriterTest {
             single(pack, "SELECT value FROM meta WHERE key = 'schema_version'"),
         )
         assertEquals("test-hash", single(pack, "SELECT value FROM meta WHERE key = 'content_sha256'"))
+    }
+
+    @Test
+    fun aCheckedGlossaryGoesIntoThePack() {
+        fixture.addGlossary()
+        val pack = pack()
+        assertEquals(
+            listOf(listOf("adc", "ADC"), listOf("gpio", "GPIO")),
+            query(pack, "SELECT id, name FROM term ORDER BY id"),
+        )
+        assertEquals(
+            listOf(listOf("gpio", "0", "GPIO pins")),
+            query(pack, "SELECT term_id, seq, alias FROM term_alias"),
+        )
+        assertEquals(
+            listOf(listOf("adc", "0", "s1", "Analog"), listOf("gpio", "0", "s1", "Pins")),
+            query(pack, "SELECT term_id, seq, source_id, section FROM term_cite ORDER BY term_id"),
+        )
+        assertEquals(
+            listOf(listOf("s1", "web-doc", "Test Glossary Guide", "link-only")),
+            query(pack, "SELECT id, type, title, license FROM term_source"),
+        )
+    }
+
+    @Test
+    fun aDraftGlossaryStaysOutOfReleasePacks() {
+        fixture.addGlossary()
+        fixture.edit(GLOSSARY_TERMS) { it.replace("level: checked", "level: draft") }
+        assertEquals("0", single(pack(Mode.RELEASE), "SELECT count(*) FROM term"))
+    }
+
+    @Test
+    fun aDisputedGlossaryStaysOutOfReleasePacks() {
+        fixture.addGlossary()
+        fixture.edit(GLOSSARY_TERMS) { it.replace("level: checked", "level: disputed\n  note: Two guides disagree.") }
+        assertEquals("0", single(pack(Mode.RELEASE), "SELECT count(*) FROM term"))
+    }
+
+    @Test
+    fun previewPacksCarryADraftGlossary() {
+        fixture.addGlossary()
+        fixture.edit(GLOSSARY_TERMS) { it.replace("level: checked", "level: draft") }
+        assertEquals("2", single(pack(Mode.PREVIEW), "SELECT count(*) FROM term"))
     }
 
     @Test
