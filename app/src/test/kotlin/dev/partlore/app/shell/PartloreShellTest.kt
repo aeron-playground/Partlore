@@ -69,6 +69,16 @@ class PartloreShellTest {
     }
 
     @Test
+    fun glossaryOpensFromTools() {
+        compose.setContent { PartloreTheme { PartloreShell(screens = fakeScreens()) } }
+        compose.onNodeWithText("Tools").performClick()
+        compose.onNodeWithText("Open glossary").performClick()
+        compose.onNodeWithText("Glossary page").assertExists()
+        compose.onNodeWithText("Close glossary").performClick()
+        compose.onNodeWithText("Tools page").assertExists()
+    }
+
+    @Test
     fun aPartOpenedFromCompareKeepsCompareBelowIt() {
         compose.setContent { PartloreTheme { PartloreShell(screens = fakeScreens()) } }
         compose.onNodeWithText("Open boards").performClick()

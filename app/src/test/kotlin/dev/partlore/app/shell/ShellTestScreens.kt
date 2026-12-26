@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import dev.partlore.app.navigation.DividerKey
+import dev.partlore.app.navigation.GlossaryKey
 import dev.partlore.app.navigation.PickerKey
 import dev.partlore.core.designsystem.components.PlButton
 import dev.partlore.core.model.ContentResult
@@ -87,7 +88,8 @@ internal fun sampleScreens() = ShellScreens(
         },
         settings = {},
     ),
-    tools = ToolsScreens(home = {}, ledResistor = { _, _ -> }, divider = {}, compare = { _, _ -> }, picker = {}),
+    tools = ToolsScreens(home = {
+    }, ledResistor = { _, _ -> }, divider = {}, compare = { _, _ -> }, picker = {}, glossary = {}),
 )
 
 private fun fakeTools() = ToolsScreens(
@@ -98,6 +100,7 @@ private fun fakeTools() = ToolsScreens(
             PlButton("Open divider", onClick = { nav.openTool(DividerKey) })
             PlButton("Open compare", onClick = { nav.openCompare(null) })
             PlButton("Open picker", onClick = { nav.openTool(PickerKey) })
+            PlButton("Open glossary", onClick = { nav.openTool(GlossaryKey) })
         }
     },
     ledResistor = { partId, nav ->
@@ -123,6 +126,12 @@ private fun fakeTools() = ToolsScreens(
         Column {
             Text("Picker page")
             PlButton("Close picker", onClick = nav::back)
+        }
+    },
+    glossary = { nav ->
+        Column {
+            Text("Glossary page")
+            PlButton("Close glossary", onClick = nav::back)
         }
     },
 )

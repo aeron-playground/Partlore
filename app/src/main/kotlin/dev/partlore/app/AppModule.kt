@@ -7,6 +7,7 @@ import dev.partlore.core.userdata.userDataModule
 import dev.partlore.feature.bench.benchModule
 import dev.partlore.feature.calculators.calculatorsModule
 import dev.partlore.feature.compare.compareModule
+import dev.partlore.feature.glossary.glossaryModule
 import dev.partlore.feature.library.libraryModule
 import dev.partlore.feature.onboarding.onboardingModule
 import dev.partlore.feature.part.partModule
@@ -48,5 +49,6 @@ val appModules =
         calculatorsModule,
         compareModule,
         pickerModule,
+        glossaryModule,
         appModule,
     )

@@ -32,6 +32,7 @@ class ToolsHomeScreenTest {
                     onOpenDivider = { opened += "divider" },
                     onOpenCompare = {},
                     onOpenPicker = {},
+                    onOpenGlossary = {},
                 )
             }
         }
@@ -46,7 +47,9 @@ class ToolsHomeScreenTest {
     fun compareRowOpensCompare() {
         var opened = false
         compose.setContent {
-            PartloreTheme { ToolsHomeRoute({}, {}, onOpenCompare = { opened = true }, onOpenPicker = {}) }
+            PartloreTheme {
+                ToolsHomeRoute({}, {}, onOpenCompare = { opened = true }, onOpenPicker = {}, onOpenGlossary = {})
+            }
         }
         compose.onNodeWithText("Parts").assert(isHeading())
         compose.onNodeWithText("Compare parts").performClick()
@@ -57,9 +60,24 @@ class ToolsHomeScreenTest {
     fun pickerRowOpensThePicker() {
         var opened = false
         compose.setContent {
-            PartloreTheme { ToolsHomeRoute({}, {}, onOpenCompare = {}, onOpenPicker = { opened = true }) }
+            PartloreTheme {
+                ToolsHomeRoute({}, {}, onOpenCompare = {}, onOpenPicker = { opened = true }, onOpenGlossary = {})
+            }
         }
         compose.onNodeWithText("Pick a board").performClick()
+        assertTrue(opened)
+    }
+
+    @Test
+    fun glossaryRowOpensTheGlossary() {
+        var opened = false
+        compose.setContent {
+            PartloreTheme {
+                ToolsHomeRoute({}, {}, onOpenCompare = {}, onOpenPicker = {}, onOpenGlossary = { opened = true })
+            }
+        }
+        compose.onNodeWithText("Learn").assert(isHeading())
+        compose.onNodeWithText("Glossary").performScrollTo().performClick()
         assertTrue(opened)
     }
 }

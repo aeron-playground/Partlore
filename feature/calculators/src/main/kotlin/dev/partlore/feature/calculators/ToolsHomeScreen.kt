@@ -25,6 +25,7 @@ fun ToolsHomeRoute(
     onOpenDivider: () -> Unit,
     onOpenCompare: () -> Unit,
     onOpenPicker: () -> Unit,
+    onOpenGlossary: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier.fillMaxSize().background(PartloreTheme.colors.bg)) {
@@ -36,6 +37,8 @@ fun ToolsHomeRoute(
             SectionTitle(R.string.calc_tools_calculators)
             ToolRow(R.string.calc_led_title, R.string.calc_tools_led_detail, onOpenLedResistor)
             ToolRow(R.string.calc_divider_title, R.string.calc_tools_divider_detail, onOpenDivider)
+            SectionTitle(R.string.calc_tools_learn)
+            ToolRow(R.string.calc_glossary_title, R.string.calc_tools_glossary_detail, onOpenGlossary)
         }
     }
 }

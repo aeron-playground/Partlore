@@ -65,6 +65,7 @@ class ToolsScreens(
     val divider: @Composable (nav: ShellNav) -> Unit,
     val compare: @Composable (partId: String?, nav: ShellNav) -> Unit,
     val picker: @Composable (nav: ShellNav) -> Unit,
+    val glossary: @Composable (nav: ShellNav) -> Unit,
 )
 
 /** The Bench tab's pages. Settings opens from the Bench tab. */

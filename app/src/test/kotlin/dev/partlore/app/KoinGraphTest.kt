@@ -10,6 +10,7 @@ import dev.partlore.feature.bench.BenchViewModel
 import dev.partlore.feature.calculators.DividerViewModel
 import dev.partlore.feature.calculators.LedResistorViewModel
 import dev.partlore.feature.compare.CompareViewModel
+import dev.partlore.feature.glossary.GlossaryViewModel
 import dev.partlore.feature.library.CategoryViewModel
 import dev.partlore.feature.library.LibraryHomeViewModel
 import dev.partlore.feature.onboarding.OnboardingViewModel
@@ -70,6 +71,7 @@ class KoinGraphTest {
         assertNotNull(koin.get<CompareViewModel> { parametersOf(null) })
         assertNotNull(koin.get<CompareViewModel> { parametersOf("example/devboard-v1") })
         assertNotNull(koin.get<PickerViewModel>())
+        assertNotNull(koin.get<GlossaryViewModel>())
     }
 
     @Test
