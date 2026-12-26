@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../schema/gotchas.schema.json
 status:
   level: checked
-  checked_on: 2026-12-25
-  against: [s1, s2, s3, s4, s5, s6, s7, s8]
+  checked_on: 2026-12-26
+  against: [s1, s2, s3, s4, s5, s6, s7, s8, s9]
 gotchas:
   - id: not-5v-tolerant
     severity: danger
@@ -49,16 +49,18 @@ gotchas:
       - { source: s1, page: 14 }
   - id: vin-range
     severity: caution
-    title: VIN takes 6 to 21 V
+    title: VIN takes 6 to 18 V
     body: >-
-      [[VIN]] feeds the MP2322GQH step-down converter that makes the board's 3.3 V rail. The manual's range is 6
-      to 21 V. Do not go above 21 V.
+      [[VIN]] feeds the MP2322GQH step-down converter that makes the board's 3.3 V rail. Arduino's PDF
+      manual gives 6 to 21 V, but its web manual warns that the converter may be damaged outside 5 to
+      18 V. Staying within 6 to 18 V meets both.
     pins: [vin]
     cites:
       - { source: s1, page: 5 }
       - { source: s1, page: 12 }
       - { source: s1, page: 13 }
       - { source: s1, page: 14 }
+      - { source: s9, section: "Power Considerations" }
   - id: pin-current
     severity: caution
     title: Each pin sources up to 40 mA and sinks up to 28 mA
