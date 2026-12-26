@@ -20,7 +20,8 @@ specs:
   - { key: radio.wifi, value: "802.11 b/g/n, 2.4 GHz", source: s5, page: 7 }
   - { key: radio.bluetooth, value: "Bluetooth LE (Bluetooth 5.0)", source: s5, page: 7 }
   - { key: usb.connector, value: "USB-C", source: s1, page: 12 }
-  - { key: input.voltage, unit: V, min: 6, typ: 7, max: 21, condition: "VIN pin", source: s1, page: 5 }
+  - { key: input.voltage, unit: V, min: 5, max: 18, condition: "VIN pin, Arduino's web manual", source: s9, section: "Power Considerations" }
+  - { key: input.voltage, unit: V, min: 6, typ: 7, max: 21, condition: "VIN pin, Arduino's PDF manual", source: s1, page: 5 }
   - { key: input.voltage, unit: V, min: 4.8, typ: 5, max: 5.5, condition: "USB-C port", source: s1, page: 5 }
   - key: temperature.operating
     unit: °C
@@ -33,5 +34,5 @@ absolute_max:
   - { key: temperature.storage, unit: °C, min: -40, max: 85, condition: "NORA-W106-10B module", source: s5, page: 20 }
 status:
   level: checked
-  checked_on: 2026-12-23
-  against: [s1, s2, s3, s4, s5, s6, s7]
+  checked_on: 2026-12-26
+  against: [s1, s2, s3, s4, s5, s6, s7, s9]

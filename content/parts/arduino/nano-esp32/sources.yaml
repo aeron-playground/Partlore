@@ -70,3 +70,11 @@ sources:
     version: "v6.1.1"
     retrieved: 2026-12-25
     license: link-only
+  - id: s9
+    type: web-doc
+    title: Arduino Nano ESP32 User Manual (web page)
+    publisher: Arduino
+    url: https://docs.arduino.cc/tutorials/nano-esp32/cheat-sheet/
+    version: "source commit dab66ec, 2026-09-22"
+    retrieved: 2026-12-26
+    license: link-only

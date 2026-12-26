@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../schema/pins.schema.json
 status:
   level: checked
-  checked_on: 2026-12-23
-  against: [s1, s2, s3, s4, s5, s6, s7]
+  checked_on: 2026-12-26
+  against: [s1, s2, s3, s4, s5, s6, s7, s9]
 headers:
   - id: jp1
     label: JP1
@@ -431,13 +431,14 @@ pins:
     board_label: VIN
     direction: power
     safe: caution
-    note: "Power input to the MP2322GQH step-down converter, 6 to 21 V."
+    note: "Power input to the MP2322GQH step-down converter. Keep it within 6 to 18 V."
     cites:
       - { source: s2, page: 1 }
       - { source: s3, page: 1 }
       - { source: s7, ref: "PCB.PcbDoc JP1 pad 15, net VIN" }
       - { source: s1, page: 5 }
       - { source: s1, page: 12 }
+      - { source: s9, section: "Power Considerations" }
   - id: d1
     header: jp2
     row: 1
