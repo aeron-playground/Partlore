@@ -4,6 +4,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -11,30 +14,48 @@ import androidx.compose.ui.semantics.semantics
 import dev.partlore.core.designsystem.components.PlButton
 import dev.partlore.core.designsystem.components.PlSheet
 import dev.partlore.core.designsystem.components.PlStatusBadge
+import dev.partlore.core.designsystem.components.PlTermDefinition
 import dev.partlore.core.designsystem.components.citePlace
 import dev.partlore.core.designsystem.components.rememberLinkOpener
 import dev.partlore.core.designsystem.theme.PartloreTheme
 import dev.partlore.core.model.Cite
 import dev.partlore.core.model.FileStatus
+import dev.partlore.core.model.GlossaryTerm
 import dev.partlore.core.model.PartPage
 import dev.partlore.core.model.SourceItem
+import dev.partlore.core.model.termFor
 
 internal sealed interface PartSheet {
     data object Status : PartSheet
 
     data class Source(val cite: Cite) : PartSheet
+
+    /** The glossary word that was tapped, as the gotcha spells it. */
+    data class Term(val text: String) : PartSheet
 }
 
 @Composable
 internal fun PartSheetHost(sheet: PartSheet?, page: PartPage, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
-    if (sheet != null) {
+    val currentOnDismiss by rememberUpdatedState(onDismiss)
+    val term = (sheet as? PartSheet.Term)?.let { page.terms.termFor(it.text) }
+    if (sheet is PartSheet.Term && term == null) {
+        // A word the pack doesn't explain has nothing to show, so the page forgets the tap.
+        LaunchedEffect(sheet) { currentOnDismiss() }
+    } else if (sheet != null) {
         PlSheet(onDismiss = onDismiss, modifier = modifier) {
             when (sheet) {
                 PartSheet.Status -> StatusSheetContent(page)
                 is PartSheet.Source -> SourceSheetContent(sheet.cite, page.sources)
+                is PartSheet.Term -> term?.let { TermSheetContent(it) }
             }
         }
     }
+}
+
+/** What a glossary word means, with links to where that is written down. */
+@Composable
+internal fun TermSheetContent(term: GlossaryTerm, modifier: Modifier = Modifier) {
+    PlTermDefinition(term, onOpenSource = rememberLinkOpener(), modifier = modifier)
 }
 
 /** What each file's level means for this part, who checked it, when and against what. */

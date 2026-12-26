@@ -120,6 +120,7 @@ private fun GotchasBlock(page: PartPage, actions: PartActions, modifier: Modifie
                 pins = gotcha.pins,
                 sources = gotcha.cites.map { citeChip(it, page.sources) },
                 onSource = { actions.showSource(gotcha.cites[it]) },
+                onTerm = actions.showTerm,
             )
         }
     }

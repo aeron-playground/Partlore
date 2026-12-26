@@ -24,6 +24,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performFirstLinkClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
@@ -300,5 +301,38 @@ class PartScreenTest {
     fun aMissingPartHasNoStar() {
         show(ContentResult.NotFound)
         compose.onNodeWithContentDescription("Save part").assertDoesNotExist()
+    }
+
+    @Test
+    fun aGotchaLinkOpensItsDefinition() {
+        show()
+        val body = "Low at reset starts download mode. IO0 is a strapping pin."
+        scrollTo(hasText(body))
+        compose.onNodeWithText(body).performFirstLinkClick()
+        compose.onNodeWithText(SampleContent.strappingPin.definition).assertExists()
+    }
+
+    @Test
+    fun aDangerBannerLinkOpensItsDefinition() {
+        val danger = SampleContent.devBoard.gotchas.first()
+        val linked = danger.copy(
+            body = "USB, the 5V pin or the 3V3 pin: never two at once, and never the [[GPIO pins]].",
+        )
+        show(ContentResult.Ok(SampleContent.devBoard.copy(gotchas = listOf(linked), terms = SampleContent.glossary)))
+        // The banner merges its text for TalkBack, so the link sits in the unmerged body text.
+        val shown = "USB, the 5V pin or the 3V3 pin: never two at once, and never the GPIO pins."
+        compose.onAllNodesWithText(shown, useUnmergedTree = true)
+            .onFirst()
+            .performFirstLinkClick()
+        compose.onNodeWithText("A pin your program can read as an input or drive as an output.").assertExists()
+    }
+
+    @Test
+    fun anUnknownTermOpensNoSheet() {
+        val boot = SampleContent.devBoard.gotchas[1].copy(body = "Read the [[flux capacitor]] note.")
+        show(ContentResult.Ok(SampleContent.devBoard.copy(gotchas = listOf(boot))))
+        scrollTo(hasText("Read the flux capacitor note."))
+        compose.onNodeWithText("Read the flux capacitor note.").performFirstLinkClick()
+        compose.onNodeWithContentDescription("Drag handle").assertDoesNotExist()
     }
 }

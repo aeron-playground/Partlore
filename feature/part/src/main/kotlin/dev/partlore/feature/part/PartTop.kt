@@ -29,7 +29,9 @@ internal fun PartTop(page: PartPage, actions: PartActions, modifier: Modifier = 
         Hero(page, actions)
         val glance = glanceItems(page, onDanger = { actions.goTo(PartSection.Gotchas) })
         if (glance.isNotEmpty()) PlGlanceGrid(glance)
-        page.gotchas.filter { it.severity == Severity.Danger }.forEach { PlDangerBanner(it.title, it.body) }
+        page.gotchas.filter { it.severity == Severity.Danger }.forEach {
+            PlDangerBanner(it.title, it.body, onTerm = actions.showTerm)
+        }
     }
 }
 

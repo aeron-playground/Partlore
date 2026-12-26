@@ -18,7 +18,7 @@ import dev.partlore.core.designsystem.theme.PartloreTheme
 
 /** A danger gotcha, pinned above the specs. */
 @Composable
-fun PlDangerBanner(title: String, body: String, modifier: Modifier = Modifier) {
+fun PlDangerBanner(title: String, body: String, modifier: Modifier = Modifier, onTerm: ((String) -> Unit)? = null) {
     val colors = PartloreTheme.colors
     val spacing = PartloreTheme.spacing
     Column(
@@ -43,6 +43,6 @@ fun PlDangerBanner(title: String, body: String, modifier: Modifier = Modifier) {
             )
         }
         Text(title, style = PartloreTheme.typography.title, color = colors.danger)
-        Text(body, style = PartloreTheme.typography.bodyM, color = colors.textPrimary)
+        PlTermText(body, onTerm = onTerm)
     }
 }

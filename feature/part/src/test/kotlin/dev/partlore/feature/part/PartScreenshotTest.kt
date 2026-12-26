@@ -72,6 +72,18 @@ class PartScreenshotTest {
         Sheet { SourceSheetContent(datasheetPage, SampleContent.devBoard.sources) }
     }
 
+    @Test fun termSheetLight() = shot("part_term_sheet_light", Light) {
+        Sheet { TermSheetContent(SampleContent.strappingPin) }
+    }
+
+    @Test fun termSheetDark() = shot("part_term_sheet_dark", Dark) {
+        Sheet { TermSheetContent(SampleContent.strappingPin) }
+    }
+
+    @Test fun termSheetLightFont200() = shot("part_term_sheet_200_light", Light, fontScale = 2f) {
+        Sheet { TermSheetContent(SampleContent.strappingPin) }
+    }
+
     @Composable
     private fun Page(state: ContentResult<PartPage>) = PartScreen(state, onBack = {}, onOpenPart = {})
 
