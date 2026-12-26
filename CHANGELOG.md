@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.0.8](https://github.com/aeron-playground/Partlore/compare/app-v0.0.7...app-v0.0.8) (2026-12-26)
+
+
+### Features
+
+* **app:** add a board picker ([#98](https://github.com/aeron-playground/Partlore/issues/98)) ([55a00e1](https://github.com/aeron-playground/Partlore/commit/55a00e1dda99350a4d4461f41c4c5623b9545bf7))
+* **app:** add a glossary ([#100](https://github.com/aeron-playground/Partlore/issues/100)) ([1dd6a87](https://github.com/aeron-playground/Partlore/commit/1dd6a8781b6563f1778dfeb6f103b052327ad6e8))
+* **app:** add saved and recent parts ([#93](https://github.com/aeron-playground/Partlore/issues/93)) ([ef35ff4](https://github.com/aeron-playground/Partlore/commit/ef35ff47527f44bdc824ec3a2880f8364300669e))
+* **app:** compare parts side by side ([#96](https://github.com/aeron-playground/Partlore/issues/96)) ([de19e7d](https://github.com/aeron-playground/Partlore/commit/de19e7d4e1cd90cccabfe15ccf2c4b86b7f14e9f))
+
 ## [0.0.7](https://github.com/aeron-playground/Partlore/compare/app-v0.0.6...app-v0.0.7) (2026-12-23)
 
 
