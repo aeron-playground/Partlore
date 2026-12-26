@@ -55,6 +55,7 @@ class PackFormatTest {
                 "header_edge", "i2c_address",
                 "meta", "part", "part_alias", "part_related", "part_tag", "pin", "pin_alias", "pin_cite",
                 "pin_function", "search", "source", "spec", "status", "tag",
+                "term", "term_alias", "term_cite", "term_source",
             )
     }
 }
