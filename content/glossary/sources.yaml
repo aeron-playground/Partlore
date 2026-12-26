@@ -80,3 +80,12 @@ sources:
     version: "latest, source commit 35a348a"
     retrieved: 2026-12-26
     license: link-only
+  - id: s11
+    type: datasheet
+    title: "Raspberry Pi Pico Datasheet"
+    publisher: "Raspberry Pi Ltd"
+    url: "https://pip-assets.raspberrypi.com/categories/610-raspberry-pi-pico/documents/RP-008307-DS-3-pico-datasheet.pdf"
+    version: "build d9d02bdfeecd, 2026-11-19"
+    retrieved: "2026-12-22"
+    sha256: "bc6c12c43cba947c61e76331fc6c0a9f979545ff50699b8934adcbc39d4410eb"
+    license: link-only
