@@ -172,6 +172,17 @@ class PartScreenTest {
     }
 
     @Test
+    fun shareSendsThePart() {
+        show()
+        compose.onNodeWithContentDescription("Share part").performClick()
+        val sheet = shadowOf(ApplicationProvider.getApplicationContext<Application>()).nextStartedActivity
+        assertEquals(Intent.ACTION_CHOOSER, sheet?.action)
+        val send = sheet?.getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java)
+        assertEquals("Example DevBoard V1", send?.getStringExtra(Intent.EXTRA_SUBJECT))
+        assertEquals("Example DevBoard V1", send?.getStringExtra(Intent.EXTRA_TEXT)?.lines()?.first())
+    }
+
+    @Test
     fun longPressCopiesTheValue() {
         show()
         scrollTo(hasContentDescription(SUPPLY))

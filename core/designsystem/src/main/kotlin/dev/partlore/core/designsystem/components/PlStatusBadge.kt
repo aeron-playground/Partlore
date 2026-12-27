@@ -58,7 +58,7 @@ private fun statusLook(level: VerificationLevel, colors: PartloreColors): Status
 
 /** The words for each level. Who checked, when and against what is on the Part page, not on the badge. */
 @StringRes
-private fun statusLabel(level: VerificationLevel): Int = when (level) {
+fun statusLabel(level: VerificationLevel): Int = when (level) {
     VerificationLevel.Draft -> R.string.pl_status_draft
     VerificationLevel.Imported -> R.string.pl_status_imported
     VerificationLevel.Checked -> R.string.pl_status_checked

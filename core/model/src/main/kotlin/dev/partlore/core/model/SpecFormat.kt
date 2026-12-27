@@ -5,6 +5,9 @@ import java.math.BigDecimal
 /** The words for a spec value: "3 – 3.6 V (typ 3.3)", "≤ 240 mA", "3.3 V", or the text as written. */
 fun formatSpec(row: SpecRow): String = row.text ?: formatNumbers(row)
 
+/** The value with its condition: "5 V (USB)" and "3.3 V (3V3 pin)" are different facts. */
+fun formatSpecWithCondition(row: SpecRow): String = row.condition?.let { "${formatSpec(row)} ($it)" } ?: formatSpec(row)
+
 private fun formatNumbers(row: SpecRow): String {
     val unit = row.unit?.let { " $it" }.orEmpty()
     val number = row.number

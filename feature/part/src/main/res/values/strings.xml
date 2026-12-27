@@ -59,6 +59,10 @@
     <string name="part_help_needs_review">A source changed or a problem was reported. It is being checked again.</string>
     <string name="part_help_disputed">The sources disagree. Check the datasheet before you rely on this.</string>
     <string name="part_checked_line">Checked on %1$s, against %2$s.</string>
+    <string name="part_share_danger">DANGER: %s</string>
+    <string name="part_share_status">Status: %s</string>
+    <string name="part_share_details">Details and sources: %s</string>
+    <string name="part_share_from">From Partlore, CC BY-SA 4.0</string>
     <string name="part_section_pinout">Pinout</string>
     <string name="part_open_pinout">Open pinout</string>
     <string name="part_pinout_size">%1$s · %2$s</string>
