@@ -26,6 +26,7 @@ import dev.partlore.core.designsystem.components.PlProgressDots
 import dev.partlore.core.designsystem.components.PlResult
 import dev.partlore.core.designsystem.components.PlSaveButton
 import dev.partlore.core.designsystem.components.PlSegmented
+import dev.partlore.core.designsystem.components.PlShareButton
 import dev.partlore.core.designsystem.components.PlSwitchRow
 import dev.partlore.core.designsystem.components.PlTextButton
 import dev.partlore.core.designsystem.components.PlTopBar
@@ -38,6 +39,7 @@ fun ComponentsCatalog(modifier: Modifier = Modifier) {
         PlTopBar(title = "Library", large = true)
         PlTopBar(title = "Settings", onBack = {})
         PlTopBar(title = "ESP32 DevKitC", onBack = {}) {
+            PlShareButton(onClick = {})
             PlSaveButton(saved = false, onToggle = {})
             PlSaveButton(saved = true, onToggle = {})
         }

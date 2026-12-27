@@ -22,4 +22,6 @@ object PlIcons {
     @DrawableRes val Star: Int = R.drawable.pl_ic_star
 
     @DrawableRes val StarFilled: Int = R.drawable.pl_ic_star_filled
+
+    @DrawableRes val Share: Int = R.drawable.pl_ic_share
 }
