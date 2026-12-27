@@ -72,6 +72,7 @@ class KoinGraphTest {
         assertNotNull(koin.get<CompareViewModel> { parametersOf("example/devboard-v1") })
         assertNotNull(koin.get<PickerViewModel>())
         assertNotNull(koin.get<GlossaryViewModel>())
+        assertNotNull(koin.get<AppShortcuts>())
     }
 
     @Test

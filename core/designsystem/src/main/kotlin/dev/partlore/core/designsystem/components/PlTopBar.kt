@@ -22,6 +22,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import dev.partlore.core.designsystem.R
 import dev.partlore.core.designsystem.theme.PartloreTheme
 
@@ -61,6 +62,7 @@ fun PlTopBar(
                 style = if (large) PartloreTheme.typography.displayM else PartloreTheme.typography.title,
                 color = PartloreTheme.colors.textPrimary,
                 maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
                 modifier = titleModifier.semantics { heading() },
             )
         }

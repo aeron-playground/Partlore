@@ -30,4 +30,9 @@ class SpecFormatTest {
     @Test fun noUnitMeansNoTrailingSpace() = assertEquals("26", formatSpec(row(number = 26.0, unit = null)))
 
     @Test fun bigNumbersHaveNoExponent() = assertEquals("240000000 Hz", formatSpec(row(number = 2.4e8, unit = "Hz")))
+
+    @Test fun aConditionStaysWithItsValue() =
+        assertEquals("5 V (USB)", formatSpecWithCondition(row(typ = 5.0).copy(condition = "USB")))
+
+    @Test fun noConditionMeansNoBrackets() = assertEquals("5 V", formatSpecWithCondition(row(typ = 5.0)))
 }

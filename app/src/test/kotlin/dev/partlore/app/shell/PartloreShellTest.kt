@@ -3,6 +3,7 @@ package dev.partlore.app.shell
 import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.junit4.StateRestorationTester
@@ -10,9 +11,11 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import dev.partlore.app.navigation.OpenRequest
 import dev.partlore.core.designsystem.components.PlButton
 import dev.partlore.core.designsystem.theme.PartloreTheme
 import dev.partlore.core.testing.registerComponentActivity
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
@@ -166,5 +169,27 @@ class PartloreShellTest {
         compose.onNodeWithText("Part example/devboard-v1 at its gotchas").assertExists()
         compose.onNodeWithText("Go back").performClick()
         compose.onNodeWithText("Search page").assertExists()
+    }
+
+    @Test
+    fun aRequestOpensItsPageOnce() {
+        var request by mutableStateOf<OpenRequest?>(OpenRequest.PartPinout("example/devboard-v1"))
+        var opened = 0
+        compose.setContent {
+            PartloreTheme {
+                PartloreShell(screens = fakeScreens(), request = request, onOpen = {
+                    opened++
+                    request = null
+                })
+            }
+        }
+        compose.onNodeWithText("Pinout example/devboard-v1").assertExists()
+        assertEquals(1, opened)
+        compose.onNodeWithText("Close pinout").performClick()
+        compose.onNodeWithText("Open boards").assertExists()
+
+        request = OpenRequest.Search
+        compose.onNodeWithText("Search page").assertExists()
+        assertEquals(2, opened)
     }
 }

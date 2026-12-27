@@ -12,6 +12,7 @@ import dev.partlore.core.model.GotchaHit
 import dev.partlore.core.model.GotchaItem
 import dev.partlore.core.model.HeaderRun
 import dev.partlore.core.model.LibraryHome
+import dev.partlore.core.model.PackInfo
 import dev.partlore.core.model.PartCard
 import dev.partlore.core.model.PartHit
 import dev.partlore.core.model.PartPage
@@ -35,6 +36,8 @@ import dev.partlore.core.model.VerificationLevel
 
 /** Made-up parts for tests and screenshots. They look real but describe no real product. */
 object SampleContent {
+    val packInfo = PackInfo("0.1.0", "a1b2c3d", partCount = 13, termCount = 12, isPreview = false)
+
     private val wifi = Tag("wifi", "Wi-Fi")
     private val bluetooth = Tag("bluetooth", "Bluetooth")
     private val logic33 = Tag("3v3-logic", "3.3 V logic")

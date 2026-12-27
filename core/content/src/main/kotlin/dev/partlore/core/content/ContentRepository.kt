@@ -4,6 +4,7 @@ import dev.partlore.core.model.CategoryPage
 import dev.partlore.core.model.ContentResult
 import dev.partlore.core.model.GlossaryTerm
 import dev.partlore.core.model.LibraryHome
+import dev.partlore.core.model.PackInfo
 import dev.partlore.core.model.PartCard
 import dev.partlore.core.model.PartPage
 import dev.partlore.core.model.Pinout
@@ -27,4 +28,7 @@ interface ContentRepository {
 
     /** Cards for [ids] in that order. IDs the pack doesn't have are skipped. */
     suspend fun cards(ids: List<String>): ContentResult<List<PartCard>>
+
+    /** Which content the app carries, for Settings. */
+    suspend fun packInfo(): ContentResult<PackInfo>
 }

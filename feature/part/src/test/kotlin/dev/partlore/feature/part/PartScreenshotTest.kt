@@ -50,6 +50,13 @@ class PartScreenshotTest {
     @Config(qualifiers = PHONE_XTALL)
     fun partLightFont200() = shot("part_light_font200", Light, fontScale = 2f) { Page(ready) }
 
+    // Opened at its gotchas, the page is scrolled, so the name shares the top bar with both buttons.
+    @Test
+    fun partLongNameFont200() = shot("part_long_name_200_light", Light, fontScale = 2f) {
+        val longName = SampleContent.devBoard.copy(name = "ESP32-DevKitC V4 (ESP32-WROOM-32E)")
+        PartScreen(ContentResult.Ok(longName), onBack = {}, onOpenPart = {}, openGotchas = true)
+    }
+
     @Test
     @Config(qualifiers = TABLET)
     fun partTabletLight() = shot("part_tablet_light", Light) { Page(ready) }

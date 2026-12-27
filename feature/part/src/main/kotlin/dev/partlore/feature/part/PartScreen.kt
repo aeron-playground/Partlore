@@ -25,6 +25,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.toClipEntry
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -32,7 +33,9 @@ import dev.partlore.core.designsystem.components.PlEmptyState
 import dev.partlore.core.designsystem.components.PlErrorState
 import dev.partlore.core.designsystem.components.PlSaveButton
 import dev.partlore.core.designsystem.components.PlSectionChips
+import dev.partlore.core.designsystem.components.PlShareButton
 import dev.partlore.core.designsystem.components.PlTopBar
+import dev.partlore.core.designsystem.components.rememberTextSharer
 import dev.partlore.core.designsystem.theme.PartloreSprings
 import dev.partlore.core.designsystem.theme.PartloreTheme
 import dev.partlore.core.model.Cite
@@ -169,8 +172,11 @@ private fun PartContent(
     val current by remember(sections) { derivedStateOf { currentSection(list, sections.size) } }
     var sheet by remember { mutableStateOf<PartSheet?>(null) }
     val actions = rememberPartActions(list, sections, onOpenPart, onOpen, onSheet = { sheet = it })
+    val resources = LocalResources.current
+    val share = rememberTextSharer()
     Column(modifier) {
         PlTopBar(title = if (scrolled) page.name else "", onBack = chrome.onBack) {
+            PlShareButton(onClick = { share(page.name, shareText(resources, page)) })
             PlSaveButton(saved = chrome.saved, onToggle = chrome.onToggleSave)
         }
         SectionChipsBar(scrolled, sections, current, onSelect = actions.goTo)

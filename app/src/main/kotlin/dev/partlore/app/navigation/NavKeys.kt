@@ -5,7 +5,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object LibraryHomeKey : NavKey
 
-@Serializable data object SearchHomeKey : NavKey
+/** A new [visit] is a new, empty search page. */
+@Serializable data class SearchHomeKey(val visit: Int = 0) : NavKey
 
 @Serializable data object ToolsHomeKey : NavKey
 

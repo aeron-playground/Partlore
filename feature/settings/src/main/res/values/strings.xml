@@ -13,6 +13,21 @@
     <string name="settings_haptics">Haptics</string>
     <string name="settings_sounds">Sounds</string>
     <string name="settings_sounds_subtitle">Off by default</string>
+    <string name="settings_content">Content</string>
+    <string name="settings_pack">Content pack %1$s (%2$s)</string>
+    <string name="settings_pack_size">%1$s, %2$s</string>
+    <plurals name="settings_parts">
+        <item quantity="one">%d part</item>
+        <item quantity="other">%d parts</item>
+    </plurals>
+    <plurals name="settings_terms">
+        <item quantity="one">%d glossary term</item>
+        <item quantity="other">%d glossary terms</item>
+    </plurals>
+    <string name="settings_pack_preview">Preview: includes drafts</string>
+    <string name="settings_pack_updates">New content comes with app updates.</string>
+    <string name="settings_pack_licence">Licence: CC BY-SA 4.0</string>
+    <string name="settings_pack_failed">The content pack can\'t be read. The Library shows the details.</string>
     <string name="settings_privacy">Privacy</string>
     <string name="settings_privacy_body">Partlore collects nothing. No account, no ads, no analytics.</string>
     <string name="settings_about">About</string>

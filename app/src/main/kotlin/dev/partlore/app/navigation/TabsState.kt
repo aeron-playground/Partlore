@@ -42,6 +42,23 @@ class TabsState(
         }
     }
 
+    /** Shows [tab] at its start page, with [page] on top of it. The other tabs keep their pages. */
+    fun open(tab: Tab, page: NavKey) {
+        val stack = stacks.getValue(tab)
+        while (stack.size > 1) stack.removeAt(stack.lastIndex)
+        stack.add(page)
+        currentTab.value = tab
+    }
+
+    /** Shows an empty search page with the keyboard up, even if an older search is still open. */
+    fun openNewSearch() {
+        val stack = stacks.getValue(Tab.Search)
+        val visit = (stack.first() as? SearchHomeKey)?.visit ?: 0
+        stack.add(SearchHomeKey(visit + 1))
+        while (stack.size > 1) stack.removeAt(0) // Added first, so the stack is never empty.
+        currentTab.value = Tab.Search
+    }
+
     fun back(): Boolean {
         val stack = stacks.getValue(current)
         return when {
