@@ -8,7 +8,7 @@ import dev.partlore.core.designsystem.components.PlIcons
 
 enum class Tab(val root: NavKey, @StringRes val label: Int, @DrawableRes val icon: Int) {
     Library(LibraryHomeKey, R.string.tab_library, PlIcons.Library),
-    Search(SearchHomeKey, R.string.tab_search, PlIcons.Search),
+    Search(SearchHomeKey(), R.string.tab_search, PlIcons.Search),
     Tools(ToolsHomeKey, R.string.tab_tools, PlIcons.Tools),
     Bench(BenchHomeKey, R.string.tab_bench, PlIcons.Bench),
 }

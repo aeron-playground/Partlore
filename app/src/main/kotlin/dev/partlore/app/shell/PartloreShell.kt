@@ -120,7 +120,7 @@ private fun OpenRequested(request: OpenRequest?, tabs: TabsState, onOpen: () -> 
     LaunchedEffect(request, tabs) {
         when (request) {
             null -> return@LaunchedEffect
-            OpenRequest.Search -> tabs.open(Tab.Search)
+            OpenRequest.Search -> tabs.openNewSearch()
             is OpenRequest.PartPinout -> tabs.open(Tab.Library, PinoutKey(request.partId))
         }
         opened()

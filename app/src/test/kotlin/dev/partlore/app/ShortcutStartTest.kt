@@ -4,13 +4,18 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ShortcutInfo
 import android.content.pm.ShortcutManager
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
@@ -80,6 +85,20 @@ class ShortcutStartTest {
             app.onActivity { InstrumentationRegistry.getInstrumentation().callActivityOnNewIntent(it, search) }
             compose.waitForIdle()
             compose.onNode(hasText("Search") and isSelected()).assertExists()
+        }
+    }
+
+    @Test
+    fun theSearchShortcutStartsANewSearch() {
+        start(Intent(context, MainActivity::class.java)).use { app ->
+            waitForText("Starter boards")
+            compose.onNode(hasText("Search") and isSelectable()).performClick()
+            compose.onNode(hasSetTextAction()).performTextInput("old words")
+            compose.onNode(hasSetTextAction()).performImeAction() // Closes the keyboard.
+            app.onActivity { InstrumentationRegistry.getInstrumentation().callActivityOnNewIntent(it, search) }
+            compose.waitForIdle()
+            compose.onNodeWithText("old words").assertDoesNotExist()
+            compose.onNode(hasSetTextAction()).assertIsFocused()
         }
     }
 

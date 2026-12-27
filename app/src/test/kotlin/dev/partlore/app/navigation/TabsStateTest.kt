@@ -4,6 +4,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.navigation3.runtime.NavKey
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -85,9 +86,20 @@ class TabsStateTest {
         val tabs = newState()
         tabs.select(Tab.Tools)
         tabs.navigate(GlossaryKey)
-        tabs.open(Tab.Search)
+        tabs.openNewSearch()
         assertEquals(Tab.Search, tabs.current)
-        assertEquals(listOf(SearchHomeKey), tabs.currentStack)
         assertEquals(listOf(ToolsHomeKey, GlossaryKey), tabs.stack(Tab.Tools))
+    }
+
+    @Test
+    fun aNewSearchReplacesTheOldSearchPage() {
+        val tabs = newState()
+        tabs.select(Tab.Search)
+        val old = tabs.currentStack.single()
+        tabs.navigate(PartKey("a/one"))
+        tabs.openNewSearch()
+        val fresh = tabs.currentStack.single()
+        assertTrue(fresh is SearchHomeKey)
+        assertNotEquals(old, fresh)
     }
 }
