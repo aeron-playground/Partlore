@@ -88,7 +88,6 @@ fun ComponentsCatalog(modifier: Modifier = Modifier) {
     }
 }
 
-// Progress dots and radio rows, as the board picker shows them.
 @Composable
 private fun TopBarSamples() = Column {
     PlTopBar(title = "Library", large = true)
@@ -100,6 +99,7 @@ private fun TopBarSamples() = Column {
     }
 }
 
+// Progress dots and radio rows, as the board picker shows them.
 @Composable
 private fun ChoiceSamples() {
     PlProgressDots(count = 4, current = 1)
