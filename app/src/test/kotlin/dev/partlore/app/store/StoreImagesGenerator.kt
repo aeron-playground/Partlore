@@ -5,12 +5,11 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.material3.Text
@@ -18,10 +17,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.captureToImage
@@ -66,6 +65,7 @@ import javax.imageio.ImageIO
 
 private const val LOAD_TIMEOUT_MS = 10_000L
 private const val ICON_PX = 512
+private const val ICON_CROP = 108f / 72f // Launchers show the middle 72 of 108 dp.
 private const val BANNER_WIDTH_PX = 1024
 private const val BANNER_HEIGHT_PX = 500
 private val IMAGES = File("../fastlane/metadata/android/en-US/images")
@@ -224,12 +224,13 @@ private fun SemanticsNodeInteraction.save(name: String, keepAlpha: Boolean = fal
     ImageIO.write(image, "png", file)
 }
 
-/** The launcher icon's two layers, full-bleed. Play rounds the corners itself. */
+/** The launcher icon's two layers, cropped as launchers crop them. Play rounds the corners itself. */
 @Composable
-private fun AppIcon(modifier: Modifier = Modifier) =
-    Box(modifier.background(colorResource(R.color.ic_launcher_background))) {
-        Image(painterResource(R.drawable.ic_launcher_foreground), contentDescription = null, Modifier.fillMaxSize())
-    }
+private fun AppIcon(modifier: Modifier = Modifier) = BoxWithConstraints(modifier.clipToBounds(), Alignment.Center) {
+    val layer = Modifier.requiredSize(maxWidth * ICON_CROP) // Scaling a smaller drawing would blur its edges.
+    Image(painterResource(R.drawable.ic_launcher_background), contentDescription = null, layer)
+    Image(painterResource(R.drawable.ic_launcher_foreground), contentDescription = null, layer)
+}
 
 @Composable
 private fun Banner(modifier: Modifier = Modifier) = Row(

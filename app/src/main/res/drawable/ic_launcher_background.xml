@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher icon only. In-app colours come from design tokens. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M0,0H108V108H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endColor="#4A2BC9"
+                android:endX="82"
+                android:endY="90"
+                android:startColor="#8468FF"
+                android:startX="26"
+                android:startY="18"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+</vector>
