@@ -11,7 +11,9 @@ import dev.partlore.core.model.Pinout
 import dev.partlore.core.testing.FakeBenchRepository
 import dev.partlore.core.testing.FakeContentRepository
 import dev.partlore.core.testing.SampleContent
+import dev.partlore.core.userdata.BenchRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -38,7 +40,7 @@ class AppShortcutsTest {
         id to ContentResult.Ok(SampleContent.devBoardPinout.copy(partId = id, partName = name))
 
     private fun TestScope.publish(
-        bench: FakeBenchRepository,
+        bench: BenchRepository,
         pinouts: Map<String, ContentResult<Pinout>> = mapOf(pinout(NANO, "Arduino Nano"), pinout(PICO, "Pico")),
     ) {
         val content = FakeContentRepository(pinouts = pinouts.toMutableMap())
@@ -67,6 +69,21 @@ class AppShortcutsTest {
         publish(bench)
         bench.markOpened(PICO)
         assertEquals(listOf("search", "last_pinout"), shortcuts.map { it.id })
+        assertEquals("Pinout: Pico", shortcuts.last().longLabel)
+    }
+
+    // Saved parts and settings share one file with the recent list, so the list is sent again unchanged.
+    @Test
+    fun anUnchangedListIsNotPublishedAgain() = runTest {
+        val sent = MutableSharedFlow<List<String>>()
+        publish(object : BenchRepository by FakeBenchRepository() {
+            override val recent = sent
+        })
+        sent.emit(listOf(NANO))
+        context.getSystemService(ShortcutManager::class.java).removeAllDynamicShortcuts()
+        sent.emit(listOf(NANO))
+        assertEquals(emptyList<ShortcutInfo>(), shortcuts)
+        sent.emit(listOf(PICO))
         assertEquals("Pinout: Pico", shortcuts.last().longLabel)
     }
 

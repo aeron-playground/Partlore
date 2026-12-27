@@ -12,6 +12,7 @@ import dev.partlore.core.model.Pinout
 import dev.partlore.core.userdata.BenchRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.withContext
 
 // Fixed IDs: a shortcut the user pinned to the home screen keeps getting updates.
@@ -28,7 +29,7 @@ class AppShortcuts(
     /** Publishes the shortcuts, and again each time another part is opened. Runs until cancelled. */
     suspend fun keepUpdated() = withContext(dispatcher) {
         val manager = context.getSystemService(ShortcutManager::class.java)
-        bench.recent.collect { recent ->
+        bench.recent.distinctUntilChanged().collect { recent ->
             manager.dynamicShortcuts = listOfNotNull(search(), lastPinout(recent)?.let(::pinout))
         }
     }
