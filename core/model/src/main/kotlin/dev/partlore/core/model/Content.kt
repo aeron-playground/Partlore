@@ -139,6 +139,15 @@ data class Glance(
     val bluetooth: String?,
 )
 
+/** What the content pack in the app is. */
+data class PackInfo(
+    val version: String,
+    val fingerprint: String, // Changes whenever the content does, even if the version doesn't.
+    val partCount: Int,
+    val termCount: Int,
+    val isPreview: Boolean,
+)
+
 data class PartPage(
     val id: String,
     val name: String,

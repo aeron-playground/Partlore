@@ -4,11 +4,11 @@ import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.sqlite.driver.bundled.SQLITE_OPEN_READONLY
 import dev.partlore.core.model.CategoryPage
-import dev.partlore.core.model.CategoryTile
 import dev.partlore.core.model.ContentProblem
 import dev.partlore.core.model.ContentResult
 import dev.partlore.core.model.GlossaryTerm
 import dev.partlore.core.model.LibraryHome
+import dev.partlore.core.model.PackInfo
 import dev.partlore.core.model.PartCard
 import dev.partlore.core.model.PartPage
 import dev.partlore.core.model.Pinout
@@ -16,41 +16,11 @@ import dev.partlore.core.model.SearchResults
 import dev.partlore.core.packformat.PackFormat
 import java.io.File
 
-/** Reads one content pack. Not thread-safe: [PackContentRepository] uses it from one thread at a time. */
+/** Reads one content pack. Not thread-safe: [PackSession] uses it from one thread at a time. */
 class PackReader private constructor(private val db: SQLiteConnection) : AutoCloseable {
-    fun library(): LibraryHome {
-        val categories = categories()
-        val counts = directCounts()
-        return LibraryHome(
-            isPreview = db.meta("preview") == "1",
-            partCount = counts.values.sum(),
-            starterBoards = CardQueries(db).where("kind = 'board'", limit = STARTER_BOARDS),
-            categories = categories.filter {
-                it.parentId == null
-            }.sortedWith(CATEGORY_ORDER).map { tile(it, categories, counts) },
-        )
-    }
+    fun library(): LibraryHome = CategoryQueries(db).library(isPreview = db.meta("preview") == "1")
 
-    fun category(id: String): CategoryPage? {
-        val categories = categories()
-        val category = categories.firstOrNull { it.id == id } ?: return null
-        val counts = directCounts()
-        val children = categories.filter { it.parentId == id }.sortedWith(CATEGORY_ORDER)
-        val ids = subtree(id, categories)
-        val parts = CardQueries(db).where("category_id IN (${ids.joinToString { "?" }})", ids)
-        return CategoryPage(
-            id = category.id,
-            name = category.name,
-            children = children.map { tile(it, categories, counts) },
-            tags = parts.flatMap { it.tags }.distinct().sortedBy { it.label.lowercase() },
-            parts = parts,
-            partsByChild =
-            children.associate { child ->
-                val under = subtree(child.id, categories).toSet()
-                child.id to parts.filter { it.categoryId in under }.map { it.id }.toSet()
-            },
-        )
-    }
+    fun category(id: String): CategoryPage? = CategoryQueries(db).category(id)
 
     fun part(id: String): PartPage? = PartQueries(db).part(id, db.meta("pack_version").orEmpty())
 
@@ -63,38 +33,18 @@ class PackReader private constructor(private val db: SQLiteConnection) : AutoClo
     /** Cards for [ids] in that order. IDs the pack doesn't have are skipped. */
     fun cards(ids: List<String>): List<PartCard> = CardQueries(db).byIds(ids)
 
+    fun packInfo(): PackInfo = PackInfo(
+        version = db.meta("pack_version").orEmpty(),
+        fingerprint = db.meta("content_sha256").orEmpty().take(FINGERPRINT_LENGTH),
+        partCount = db.meta("part_count")?.toIntOrNull() ?: 0,
+        termCount = db.query("SELECT count(*) FROM term") { it.int() }.single(),
+        isPreview = db.meta("preview") == "1",
+    )
+
     override fun close() = db.close()
 
-    private fun categories(): List<CategoryRow> = db.query("SELECT id, parent_id, name, sort FROM category") {
-        CategoryRow(it.text(), it.textOrNull(), it.text(), it.intOrNull())
-    }
-
-    private fun directCounts(): Map<String, Int> =
-        db.query("SELECT category_id, count(*) FROM part GROUP BY category_id") {
-            it.text() to it.int()
-        }
-            .toMap()
-
-    private data class CategoryRow(val id: String, val parentId: String?, val name: String, val sort: Int?)
-
     companion object {
-        private const val STARTER_BOARDS = 12
-        private val CATEGORY_ORDER = compareBy<CategoryRow>({ it.sort ?: Int.MAX_VALUE }, { it.name.lowercase() })
-
-        /** The category and everything below it. Guarded against parent loops. */
-        private fun subtree(
-            id: String,
-            all: List<CategoryRow>,
-            seen: MutableSet<String> = mutableSetOf(),
-        ): List<String> = if (!seen.add(id)) {
-            emptyList()
-        } else {
-            listOf(id) +
-                all.filter { it.parentId == id }.flatMap { subtree(it.id, all, seen) }
-        }
-
-        private fun tile(row: CategoryRow, all: List<CategoryRow>, counts: Map<String, Int>) =
-            CategoryTile(row.id, row.name, subtree(row.id, all).sumOf { counts[it] ?: 0 })
+        private const val FINGERPRINT_LENGTH = 7
 
         /** Opens [file] read-only and checks that this app understands its format. */
         fun open(file: File): ContentResult<PackReader> {

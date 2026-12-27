@@ -9,8 +9,10 @@ import dev.partlore.core.designsystem.theme.PartloreThemeMode
 import dev.partlore.core.designsystem.theme.PartloreThemeMode.Bench
 import dev.partlore.core.designsystem.theme.PartloreThemeMode.Dark
 import dev.partlore.core.designsystem.theme.PartloreThemeMode.Light
+import dev.partlore.core.model.ContentResult
 import dev.partlore.core.model.ThemeSetting
 import dev.partlore.core.model.UserSettings
+import dev.partlore.core.testing.SampleContent
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -46,6 +48,7 @@ class SettingsScreenshotTest {
                         versionName = "0.0.2",
                         onBack = {},
                         onChange = {},
+                        content = ContentResult.Ok(SampleContent.packInfo.copy(isPreview = true)),
                     )
                 }
             }

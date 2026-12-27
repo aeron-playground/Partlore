@@ -10,6 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -20,7 +21,9 @@ import dev.partlore.core.designsystem.components.PlTextButton
 import dev.partlore.core.designsystem.components.PlTopBar
 import dev.partlore.core.designsystem.components.rememberLinkOpener
 import dev.partlore.core.designsystem.theme.PartloreTheme
+import dev.partlore.core.model.ContentResult
 import dev.partlore.core.model.MotionSetting
+import dev.partlore.core.model.PackInfo
 import dev.partlore.core.model.ThemeSetting
 import dev.partlore.core.model.UserSettings
 import org.koin.compose.viewmodel.koinViewModel
@@ -35,12 +38,14 @@ fun SettingsRoute(
     viewModel: SettingsViewModel = koinViewModel(),
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val content by viewModel.content.collectAsStateWithLifecycle()
     SettingsScreen(
         settings = settings,
         versionName = versionName,
         onBack = onBack,
         onChange = viewModel::onChange,
         modifier = modifier,
+        content = content,
     )
 }
 
@@ -51,6 +56,7 @@ fun SettingsScreen(
     onBack: () -> Unit,
     onChange: (SettingsChange) -> Unit,
     modifier: Modifier = Modifier,
+    content: ContentResult<PackInfo>? = null,
 ) {
     val spacing = PartloreTheme.spacing
     val themes = ThemeSetting.entries
@@ -81,6 +87,7 @@ fun SettingsScreen(
                 checked = settings.sounds,
                 onCheckedChange = { onChange(SettingsChange.Sounds(it)) },
             )
+            if (content != null) ContentSection(content)
             SectionLabel(stringResource(R.string.settings_privacy))
             BodyText(stringResource(R.string.settings_privacy_body))
             SectionLabel(stringResource(R.string.settings_about))
@@ -88,6 +95,24 @@ fun SettingsScreen(
             val openLink = rememberLinkOpener()
             PlTextButton(stringResource(R.string.settings_source_code), onClick = { openLink(SOURCE_URL) })
         }
+    }
+}
+
+/** Which content the app carries. A pack that can't be read must not take the settings down with it. */
+@Composable
+private fun ContentSection(content: ContentResult<PackInfo>) = Column {
+    SectionLabel(stringResource(R.string.settings_content))
+    if (content is ContentResult.Ok) {
+        val pack = content.value
+        val parts = pluralStringResource(R.plurals.settings_parts, pack.partCount, pack.partCount)
+        val terms = pluralStringResource(R.plurals.settings_terms, pack.termCount, pack.termCount)
+        BodyText(stringResource(R.string.settings_pack, pack.version, pack.fingerprint))
+        BodyText(stringResource(R.string.settings_pack_size, parts, terms))
+        if (pack.isPreview) BodyText(stringResource(R.string.settings_pack_preview))
+        BodyText(stringResource(R.string.settings_pack_updates))
+        BodyText(stringResource(R.string.settings_pack_licence))
+    } else {
+        BodyText(stringResource(R.string.settings_pack_failed))
     }
 }
 
