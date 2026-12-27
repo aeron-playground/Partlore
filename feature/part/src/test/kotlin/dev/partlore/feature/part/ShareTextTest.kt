@@ -33,11 +33,15 @@ class ShareTextTest {
         DANGER: Power the board from one source only
         USB, the 5V pin or the 3V3 pin: never two at once.
 
+        Cautions
+        - Keep IO0 high at reset
+
         Key specs
         Input voltage: 5 V (USB or the 5V pin)
 
         Absolute maximum
         Supply voltage: -0.3 – 3.6 V
+        Going past these values can damage the part.
 
         Status: Checked
         Details and sources: https://github.com/aeron-playground/Partlore/tree/main/content/parts/${part.id}
@@ -50,7 +54,7 @@ class ShareTextTest {
     fun emptySectionsAreLeftOut() {
         val text =
             shareText(resources, part.copy(specs = emptyList(), absoluteMax = emptyList(), gotchas = emptyList()))
-        listOf("Key specs", "Absolute maximum", "DANGER", "\n\n\n").forEach { assertFalse(it, it in text) }
+        listOf("Key specs", "Absolute maximum", "DANGER", "Cautions", "\n\n\n").forEach { assertFalse(it, it in text) }
         assertEquals(2, text.split("\n\n").size) // Only the name and the status blocks are left.
     }
 

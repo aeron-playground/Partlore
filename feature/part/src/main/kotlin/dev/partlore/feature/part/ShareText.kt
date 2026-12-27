@@ -10,15 +10,19 @@ import dev.partlore.core.model.TermLinks
 import dev.partlore.core.model.VerificationLevel
 import dev.partlore.core.model.formatSpecWithCondition
 
-/** The part as plain text. Its danger notes and checking status always go along with the numbers. */
+/** The part as plain text. Its warnings and checking status always go along with the numbers. */
 internal fun shareText(resources: Resources, page: PartPage): String = buildList {
     add(listOf(page.name, "${page.manufacturer} · ${resources.getString(kindLabel(page.kind))}"))
     page.gotchas.filter { it.severity == Severity.Danger }.forEach {
         val title = resources.getString(R.string.part_share_danger, TermLinks.plain(it.title))
         add(listOf(title, TermLinks.plain(it.body).trim()))
     }
-    addSpecs(resources.getString(R.string.part_key_specs), page.specs)
-    addSpecs(resources.getString(R.string.part_absolute_max), page.absoluteMax)
+    val cautions = page.gotchas.filter { it.severity == Severity.Caution }.map { "- ${TermLinks.plain(it.title)}" }
+    addBlock(resources.getString(R.string.part_share_cautions), cautions)
+    addBlock(resources.getString(R.string.part_key_specs), page.specs.map(::specLine))
+    val limits = page.absoluteMax.map(::specLine)
+    val limitsNote = resources.getString(R.string.part_absolute_max_note)
+    addBlock(resources.getString(R.string.part_absolute_max), limits, limitsNote)
     add(
         statusLines(resources, page.weakestStatus().level) +
             resources.getString(R.string.part_share_details, ContentLinks.editOnGithub(page.id)) +
@@ -26,9 +30,11 @@ internal fun shareText(resources: Resources, page: PartPage): String = buildList
     )
 }.joinToString("\n\n") { block -> block.joinToString("\n") }
 
-private fun MutableList<List<String>>.addSpecs(title: String, rows: List<SpecRow>) {
-    if (rows.isNotEmpty()) add(listOf(title) + rows.map { "${it.label}: ${formatSpecWithCondition(it)}" })
+private fun MutableList<List<String>>.addBlock(title: String, lines: List<String>, note: String? = null) {
+    if (lines.isNotEmpty()) add(listOf(title) + lines + listOfNotNull(note))
 }
+
+private fun specLine(row: SpecRow): String = "${row.label}: ${formatSpecWithCondition(row)}"
 
 /** A part that isn't fully checked also says what that means. */
 private fun statusLines(resources: Resources, level: VerificationLevel): List<String> {
