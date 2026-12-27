@@ -2,6 +2,8 @@ package dev.partlore.app
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ShortcutInfo
+import android.content.pm.ShortcutManager
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
@@ -16,6 +18,7 @@ import dev.partlore.app.navigation.OpenRequest
 import dev.partlore.core.content.ContentRepository
 import dev.partlore.core.testing.FakeContentRepository
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -77,6 +80,18 @@ class ShortcutStartTest {
             app.onActivity { InstrumentationRegistry.getInstrumentation().callActivityOnNewIntent(it, search) }
             compose.waitForIdle()
             compose.onNode(hasText("Search") and isSelected()).assertExists()
+        }
+    }
+
+    @Test
+    fun shortcutsAppearAfterOnboarding() {
+        val manager = context.getSystemService(ShortcutManager::class.java)
+        ActivityScenario.launch<MainActivity>(Intent(context, MainActivity::class.java)).use {
+            waitForText("Skip")
+            assertEquals(emptyList<ShortcutInfo>(), manager.dynamicShortcuts)
+            compose.onNodeWithText("Skip").performClick()
+            waitForText("Starter boards") // Asking the screen lets the main thread run.
+            compose.waitUntil(LOAD_TIMEOUT_MS) { manager.dynamicShortcuts.map { it.id } == listOf("search") }
         }
     }
 

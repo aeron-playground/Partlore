@@ -5,4 +5,8 @@
     <string name="tab_search">Search</string>
     <string name="tab_tools">Tools</string>
     <string name="tab_bench">Bench</string>
+    <string name="shortcut_search">Search</string>
+    <string name="shortcut_search_long">Search parts and pins</string>
+    <string name="shortcut_pinout">Last pinout</string>
+    <string name="shortcut_pinout_long">Pinout: %s</string>
 </resources>

@@ -22,7 +22,11 @@ import java.io.File
 
 private const val PACK_DIR = "content"
 
-private val appModule = module { viewModelOf(::MainViewModel) }
+private val appModule =
+    module {
+        viewModelOf(::MainViewModel)
+        single { AppShortcuts(androidContext(), get(), get()) }
+    }
 
 // The bundled pack is copied into app storage on first use; the repository waits for the copy.
 private val contentModule =
