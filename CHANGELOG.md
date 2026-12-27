@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.0.9](https://github.com/aeron-playground/Partlore/compare/app-v0.0.8...app-v0.0.9) (2026-12-27)
+
+
+### Features
+
+* **app:** add part sharing, app shortcuts and content info ([#107](https://github.com/aeron-playground/Partlore/issues/107)) ([35fc35a](https://github.com/aeron-playground/Partlore/commit/35fc35ace170c5665e46ba069adb5a73e359b025))
+* **app:** give the app a chip icon ([#105](https://github.com/aeron-playground/Partlore/issues/105)) ([c662109](https://github.com/aeron-playground/Partlore/commit/c662109135d18d6fd5f2d7c1d8374f853af8ab72))
+
+
+### Bug Fixes
+
+* **content:** keep the nano esp32 vin within 18 v ([#102](https://github.com/aeron-playground/Partlore/issues/102)) ([f8a9e15](https://github.com/aeron-playground/Partlore/commit/f8a9e152c885bc9039db14dc3e67a50254eaeafe))
+
 ## [0.0.8](https://github.com/aeron-playground/Partlore/compare/app-v0.0.7...app-v0.0.8) (2026-12-26)
 
 
