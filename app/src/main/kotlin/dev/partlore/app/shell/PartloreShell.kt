@@ -9,8 +9,11 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
@@ -28,6 +31,7 @@ import dev.partlore.app.navigation.DividerKey
 import dev.partlore.app.navigation.GlossaryKey
 import dev.partlore.app.navigation.LedResistorKey
 import dev.partlore.app.navigation.LibraryHomeKey
+import dev.partlore.app.navigation.OpenRequest
 import dev.partlore.app.navigation.PartKey
 import dev.partlore.app.navigation.PickerKey
 import dev.partlore.app.navigation.PinoutKey
@@ -49,7 +53,14 @@ private const val UNDER_ALPHA = 0.85f
 private const val BELOW = -1f
 
 @Composable
-fun PartloreShell(screens: ShellScreens, modifier: Modifier = Modifier, tabs: TabsState = rememberTabsState()) {
+fun PartloreShell(
+    screens: ShellScreens,
+    modifier: Modifier = Modifier,
+    tabs: TabsState = rememberTabsState(),
+    request: OpenRequest? = null,
+    onOpen: () -> Unit = {},
+) {
+    OpenRequested(request, tabs, onOpen)
     val nav = rememberShellNav(tabs)
     val provider =
         entryProvider<NavKey> {
@@ -99,6 +110,20 @@ fun PartloreShell(screens: ShellScreens, modifier: Modifier = Modifier, tabs: Ta
                 predictivePopTransitionSpec = { _ -> pageTransition(motion, forward = false) },
             )
         }
+    }
+}
+
+/** Opens the requested page once, then reports it, so nothing opens it again. */
+@Composable
+private fun OpenRequested(request: OpenRequest?, tabs: TabsState, onOpen: () -> Unit) {
+    val opened by rememberUpdatedState(onOpen)
+    LaunchedEffect(request, tabs) {
+        when (request) {
+            null -> return@LaunchedEffect
+            OpenRequest.Search -> tabs.open(Tab.Search)
+            is OpenRequest.PartPinout -> tabs.open(Tab.Library, PinoutKey(request.partId))
+        }
+        opened()
     }
 }
 

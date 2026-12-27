@@ -42,6 +42,14 @@ class TabsState(
         }
     }
 
+    /** Shows [tab] at its start page, with [page] on top of it. The other tabs keep their pages. */
+    fun open(tab: Tab, page: NavKey? = null) {
+        val stack = stacks.getValue(tab)
+        while (stack.size > 1) stack.removeAt(stack.lastIndex)
+        page?.let(stack::add)
+        currentTab.value = tab
+    }
+
     fun back(): Boolean {
         val stack = stacks.getValue(current)
         return when {

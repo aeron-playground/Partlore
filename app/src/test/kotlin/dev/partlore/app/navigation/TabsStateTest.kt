@@ -68,4 +68,26 @@ class TabsStateTest {
         tabs.navigate(PartKey("a/one"))
         assertEquals(listOf(LibraryHomeKey, PartKey("a/one")), tabs.currentStack)
     }
+
+    @Test
+    fun openCutsTheTabToItsStartPage() {
+        val tabs = newState()
+        tabs.navigate(CategoryKey("boards"))
+        tabs.navigate(PartKey("a/one"))
+        tabs.open(Tab.Library, PinoutKey("a/b", null))
+        assertEquals(listOf(LibraryHomeKey, PinoutKey("a/b", null)), tabs.currentStack)
+        assertTrue(tabs.back())
+        assertEquals(listOf(LibraryHomeKey), tabs.currentStack)
+    }
+
+    @Test
+    fun openKeepsTheOtherTabs() {
+        val tabs = newState()
+        tabs.select(Tab.Tools)
+        tabs.navigate(GlossaryKey)
+        tabs.open(Tab.Search)
+        assertEquals(Tab.Search, tabs.current)
+        assertEquals(listOf(SearchHomeKey), tabs.currentStack)
+        assertEquals(listOf(ToolsHomeKey, GlossaryKey), tabs.stack(Tab.Tools))
+    }
 }

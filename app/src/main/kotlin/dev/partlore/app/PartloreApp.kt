@@ -22,7 +22,8 @@ fun PartloreApp(modifier: Modifier = Modifier, viewModel: MainViewModel = koinVi
     ) {
         if (settings.onboardingDone) {
             val screens = remember { appScreens(BuildConfig.VERSION_NAME) }
-            PartloreShell(screens = screens, modifier = modifier)
+            val request by viewModel.request.collectAsStateWithLifecycle()
+            PartloreShell(screens = screens, modifier = modifier, request = request, onOpen = viewModel::opened)
         } else {
             OnboardingRoute(modifier = modifier)
         }
