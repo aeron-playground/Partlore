@@ -1,35 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Also the monochrome layer, so keep it to one colour. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Header body -->
+    <!-- Legs -->
     <path
-        android:fillColor="#1C1B22"
-        android:pathData="M34,38H74A4,4 0,0 1,78 42V66A4,4 0,0 1,74 70H34A4,4 0,0 1,30 66V42A4,4 0,0 1,34 38Z" />
-    <!-- Copper pins. Pin 1 (top left) is square. -->
+        android:fillColor="#FFFFFF"
+        android:pathData="M39,41.3H32.2A2.7,2.7 0,0 0,32.2 46.7H39Z M39,51.3H32.2A2.7,2.7 0,0 0,32.2 56.7H39Z M39,61.3H32.2A2.7,2.7 0,0 0,32.2 66.7H39Z M69,41.3H75.8A2.7,2.7 0,0 1,75.8 46.7H69Z M69,51.3H75.8A2.7,2.7 0,0 1,75.8 56.7H69Z M69,61.3H75.8A2.7,2.7 0,0 1,75.8 66.7H69Z" />
+    <!-- Chip body. The hole is the pin 1 mark. -->
     <path
-        android:fillColor="#F0A060"
-        android:pathData="M34,42h8v8h-8z" />
-    <path
-        android:fillColor="#F0A060"
-        android:pathData="M54,42m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
-    <path
-        android:fillColor="#F0A060"
-        android:pathData="M38,62m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
-    <path
-        android:fillColor="#F0A060"
-        android:pathData="M54,62m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
-    <path
-        android:fillColor="#F0A060"
-        android:pathData="M70,62m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
-    <!-- Glowing mint pin -->
-    <path
-        android:fillAlpha="0.35"
-        android:fillColor="#5FD39A"
-        android:pathData="M70,46m-7,0a7,7 0,1 1,14 0a7,7 0,1 1,-14 0" />
-    <path
-        android:fillColor="#5FD39A"
-        android:pathData="M70,46m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M43.5,35H64.5A6.5,6.5 0,0 1,71 41.5V66.5A6.5,6.5 0,0 1,64.5 73H43.5A6.5,6.5 0,0 1,37 66.5V41.5A6.5,6.5 0,0 1,43.5 35Z M42.4,44a3.6,3.6 0,1 0,7.2 0a3.6,3.6 0,1 0,-7.2 0Z" />
 </vector>
